@@ -229,6 +229,24 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .yacht__preis--gross { font-size: 26px; margin: 18px 0 4px; }
 #anfrage { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
 #anfrage h2 { margin-bottom: 2px; }
+/* Gutschein */
+.kachel--breit { grid-column: 1 / -1; grid-template-columns: 42% 1fr; }
+.kachel--breit img { aspect-ratio: auto; height: 100%; }
+.kachel--breit span { align-self: center; }
+.gutschein__bild { margin: 0 0 4px; border-radius: var(--r-lg); overflow: hidden; }
+.gutschein__bild img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+#gform [data-art] { margin-top: 4px; }
+#gform [aria-invalid="true"] { border-color: #b3261e; }
+#gform .check input[aria-invalid="true"] { outline: 2px solid #b3261e; outline-offset: 2px; }
+.gsum { display: grid; gap: 12px; }
+.gsum__liste { margin: 0; display: grid; gap: 8px; }
+.gsum__liste div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+.gsum__liste dt { color: var(--muted); font-size: 14px; }
+.gsum__liste dd { margin: 0; font-weight: 500; }
+.gsum__preis { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
+.gsum__preis strong { font: 500 26px/1 var(--f-display); }
+.fehler { color: #b3261e; margin: 0; }
+.fehler:empty { display: none; }
 .danke { padding-top: 20px; }
 .danke h1 { margin-bottom: 12px; }
 

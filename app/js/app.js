@@ -4,6 +4,7 @@ import { planeToern, windName, windLage, sm } from './planer.js';
 import { CHARTER } from './charter-adapter.js';
 import { RESTAURANT_STAND } from './restaurants.js';
 import { PLACES, bewertung } from './google-places.js';
+import { GUTSCHEIN, KURSE, ZAHLUNG, gutscheinWert, gutscheinTitel, bestellen } from './gutschein.js';
 
 /* ---------- Zustand (nur auf dem Gerät) ---------- */
 const KEY = 'segelprofi-app-v2';
@@ -85,7 +86,8 @@ const routes = [
   [/^#\/charter$/, charter, 'charter'],
   [/^#\/charter\/(\w+)$/, yachtDetail, 'charter'],
   [/^#\/revier$/, revier, 'revier'],
-  [/^#\/hafen\/(\w+)$/, hafenDetail, 'revier']
+  [/^#\/hafen\/(\w+)$/, hafenDetail, 'revier'],
+  [/^#\/gutschein$/, gutschein, 'start']
 ];
 let karte = null;
 function route() {
@@ -142,6 +144,7 @@ function start() {
   <section class="sec kacheln">
     <a class="kachel" href="#/toern"><img src="img/cockpit-bucht.webp" alt=""><span><strong>Törnplaner</strong>Route für eine Woche, nach Wetter und Geschmack</span></a>
     <a class="kachel" href="#/charter"><img src="img/yacht-marina.webp" alt=""><span><strong>Yacht chartern</strong>Segelyacht, Katamaran oder Motorboot</span></a>
+    <a class="kachel kachel--breit" href="#/gutschein"><img src="img/sonnenuntergang.webp" alt=""><span><strong>Kurs verschenken</strong>Gutschein für einen Kurs oder einen Betrag, 5 Jahre gültig</span></a>
   </section>`;
 
   $('#toern-datum').addEventListener('change', e => { S.toernDatum = e.target.value; speichern(); start(); });
@@ -535,6 +538,100 @@ function yachtDetail(id) {
     </section>`;
     window.scrollTo(0, 0);
   });
+}
+
+/* ---------- Gutschein ---------- */
+function gutschein() {
+  const g = { art: 'kurs', kurs: 'fb2', betrag: '250', zustellung: 'pdf', zahlung: 'paypal' };
+  view.innerHTML = `
+  <a class="back" href="#/start">${icon('zurueck')}Start</a>
+  <figure class="gutschein__bild"><img src="img/sonnenuntergang.webp" alt="Segelyacht im Sonnenuntergang vor der Küste"></figure>
+  <header class="pagehead pagehead--tight">
+    <p class="kicker">Geschenk</p>
+    <h1>Einen Segelkurs verschenken</h1>
+    <p class="lead">Für Freunde, Partner oder die Crew vom letzten Törn: als Gutschein für einen bestimmten Kurs oder als Betrag für Kurs, Training oder Zimmer. Den Termin suchen sich die Beschenkten selbst aus, der Gutschein gilt ${GUTSCHEIN.gueltig}.</p>
+  </header>
+  <form class="form" id="gform" novalidate>
+    <fieldset><legend><span class="q">1</span>Welcher Gutschein?</legend>
+      <div class="chips">${chips('art', { kurs: 'Für einen Kurs', wert: 'Wertgutschein' }, [g.art], 'radio')}</div>
+      <div class="chips" data-art="kurs">${Object.entries(KURSE).map(([id, k]) => `<label class="chip"><input type="radio" name="kurs" value="${id}" ${id === g.kurs ? 'checked' : ''}><span>${esc(k.kurz)}, ${euro(k.preis)}</span></label>`).join('')}</div>
+      <div data-art="wert" hidden>
+        <div class="chips">${chips('betrag', { ...Object.fromEntries(GUTSCHEIN.betraege.map(b => [b, euro(b)])), frei: 'Eigener Betrag' }, [g.betrag], 'radio')}</div>
+        <label data-frei hidden style="margin-top:12px">Betrag in Euro, ab ${GUTSCHEIN.mindest} €<input type="number" name="frei" min="${GUTSCHEIN.mindest}" step="10" inputmode="numeric"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend><span class="q">2</span>Für wen?</legend>
+      <label>Name auf dem Gutschein<input name="fuer" autocomplete="off" required></label>
+      <label>Persönlicher Gruß<textarea name="gruss" rows="3" maxlength="240" placeholder="z. B. Alles Gute zum 50er, Leinen los!"></textarea></label>
+      <p class="small muted">Höchstens 240 Zeichen. Er steht so auf dem Gutschein.</p>
+    </fieldset>
+    <fieldset><legend><span class="q">3</span>Zustellung und Zahlung</legend>
+      <div class="chips">${chips('zustellung', { pdf: 'Als PDF zum Ausdrucken', post: 'Gedruckt per Post' }, [g.zustellung], 'radio')}</div>
+      <label data-post hidden>Postadresse<textarea name="adresse" rows="3" autocomplete="street-address"></textarea></label>
+      <div class="chips">${chips('zahlung', ZAHLUNG, [g.zahlung], 'radio')}</div>
+    </fieldset>
+    <fieldset><legend><span class="q">4</span>Deine Daten</legend>
+      <label>Dein Name<input name="name" autocomplete="name" required></label>
+      <label>E-Mail<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <label class="check"><input type="checkbox" name="agb" required><span>Ich akzeptiere die <a href="https://www.segelprofi.at/assets/img/PDF/agb-segelprofi.pdf" target="_blank" rel="noopener">AGB</a> und habe die <a href="https://www.segelprofi.at/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</span></label>
+    </fieldset>
+    <div class="card gsum">
+      <dl class="gsum__liste" data-sum></dl>
+      <p class="gsum__preis"><span>Preis</span><strong data-preis></strong></p>
+      <p class="fehler small" role="status" data-status></p>
+      <button class="btn btn--primary btn--wide" type="submit">Gutschein bestellen</button>
+      <p class="small muted">Du zahlst per PayPal oder per Rechnung vorab. Nach Zahlungseingang kommt der Gutschein als PDF, meist am selben Werktag, oder gedruckt per Post.</p>
+    </div>
+  </form>`;
+  const f = $('#gform');
+  const daten = () => Object.fromEntries(new FormData(f));
+  const update = () => {
+    const d = daten();
+    f.querySelector('[data-art="kurs"]').hidden = d.art !== 'kurs';
+    f.querySelector('[data-art="wert"]').hidden = d.art !== 'wert';
+    f.querySelector('[data-frei]').hidden = !(d.art === 'wert' && d.betrag === 'frei');
+    f.querySelector('[data-post]').hidden = d.zustellung !== 'post';
+    const zeilen = [
+      ['Gutschein', d.art === 'kurs' ? `${esc(KURSE[d.kurs].name)}<br><small class="muted">${esc(KURSE[d.kurs].info)}, Termin frei wählbar</small>` : 'Wertgutschein für Kurse, Trainings und Zimmer'],
+      ['Für', esc(d.fuer?.trim() || 'noch offen')],
+      ['Zustellung', d.zustellung === 'post' ? 'gedruckt per Post' : 'als PDF'],
+      ['Gültig', GUTSCHEIN.gueltig]
+    ];
+    f.querySelector('[data-sum]').innerHTML = zeilen.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    f.querySelector('[data-preis]').textContent = euro(gutscheinWert(d));
+  };
+  const neu = () => { f.querySelector('[data-status]').textContent = ''; f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid')); update(); };
+  f.addEventListener('input', neu);
+  f.addEventListener('change', neu);
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = daten(), fehlt = [];
+    if (d.art === 'wert' && d.betrag === 'frei' && !(+d.frei >= GUTSCHEIN.mindest)) fehlt.push(['frei', `einen Betrag ab ${GUTSCHEIN.mindest} €`]);
+    if (!d.fuer?.trim()) fehlt.push(['fuer', 'für wen der Gutschein ist']);
+    if (d.zustellung === 'post' && !d.adresse?.trim()) fehlt.push(['adresse', 'die Postadresse']);
+    if (!d.name?.trim()) fehlt.push(['name', 'deinen Namen']);
+    if (!/^\S+@\S+\.\S+$/.test(d.email || '')) fehlt.push(['email', 'eine E-Mail-Adresse mit @']);
+    if (!d.agb) fehlt.push(['agb', 'die Bestätigung der AGB']);
+    f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+    if (fehlt.length) {
+      fehlt.forEach(([n]) => f.elements[n]?.setAttribute('aria-invalid', 'true'));
+      f.querySelector('[data-status]').textContent = 'Bitte ergänze ' + fehlt.map(x => x[1]).join(', ') + '.';
+      f.elements[fehlt[0][0]]?.focus();
+      return;
+    }
+    const res = bestellen(d, euro);
+    view.innerHTML = `
+    <section class="danke">
+      <h1>Danke, ${esc(d.name.trim().split(' ')[0])}.</h1>
+      <p class="lead">Deine Bestellung: ${esc(gutscheinTitel(d, euro))} für ${esc(d.fuer.trim())}${d.art === 'kurs' ? ', ' + euro(gutscheinWert(d)) : ''}.</p>
+      <p>${d.zahlung === 'rechnung' ? `Die Rechnung kommt per E-Mail an ${esc(d.email)}.` : `Den PayPal-Zahlungslink bekommst du per E-Mail an ${esc(d.email)}.`} Nach Zahlungseingang schicken wir dir den Gutschein ${d.zustellung === 'post' ? 'gedruckt per Post' : 'als PDF zum Ausdrucken'}.</p>
+      ${res.paypal ? `<a class="btn btn--primary btn--wide" href="${res.paypal}" target="_blank" rel="noopener">Jetzt mit PayPal zahlen</a>` : ''}
+      ${res.demo ? '<p class="card small">Prototyp: Es wurde nichts verschickt. Im Livebetrieb geht die Bestellung direkt ans Segelprofi-Büro.</p>' : ''}
+      <div class="aktionen"><a class="btn btn--secondary" href="#/start">Zum Start</a></div>
+    </section>`;
+    window.scrollTo(0, 0);
+  });
+  update();
 }
 
 route();
