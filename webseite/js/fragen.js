@@ -6,7 +6,7 @@ const $ = s => document.querySelector(s);
 const FRAGEN = [
   ['Kurse und Prüfung', [
     ['welcherkurs', 'Welcher Kurs passt zu mir?', 'Für Kroatien reicht das Küstenpatent. Zum Chartern im Mittelmeer empfehlen wir FB 2 mit IC. Der Kursfinder auf der Kursseite hilft in drei Fragen.'],
-    ['anerkennung', 'Wird der österreichische Schein in Kroatien und beim Charter anerkannt?', 'Ja. FB 2 und FB 3 führen zum amtlichen International Certificate (IC). Ab 2027 bekommst du zusätzlich das kroatische Küstenpatent.'],
+    ['anerkennung', 'Wird der österreichische Schein in Kroatien und beim Charter anerkannt?', 'Ja. FB 2 und FB 3 führen zum amtlichen International Certificate (IC). Ab 2027 beantragst du das IC direkt über Segelprofi und bekommst zusätzlich das kroatische Küstenpatent.'],
     ['kuestenpatent', 'Wie läuft die Küstenpatent-Prüfung in Šibenik ab?', 'Eine Prüfung vor der Kommission im Hafenamt Šibenik, vor allem mündlich: Navigation, Vorschriften, Wetter, Seemannschaft, dazu Kartenarbeit und Knoten. Wir bereiten dich vor und fahren gemeinsam hin.'],
     ['vorkenntnisse', 'Brauche ich Vorkenntnisse?', 'Für Küstenpatent und Skipperstart nicht. Für FB 2 solltest du schon ein paar Tage auf einer Yacht verbracht haben, die Voraussetzungen stehen im Infoblatt.'],
     ['durchfallen', 'Was passiert, wenn ich die Prüfung nicht bestehe?', 'Du kannst die Prüfung wiederholen. Wann und zu welchen Kosten, besprechen wir persönlich mit dir.'],
