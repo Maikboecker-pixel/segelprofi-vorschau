@@ -1,0 +1,258 @@
+/* Segelprofi-App. Farben und Schrift wie der Website-Entwurf (Palette linen-harbour, Red Hat). */
+:root {
+  --bg: #f3f1ec; --surface: #e6e2d9; --card: #fbfaf7; --ink: #1d2530; --muted: #5a6270;
+  --accent: #2c5877; --accent-ink: #fff; --line: rgba(29, 37, 48, .14);
+  --ok: #2f6b4f; --warn: #9a4b16; --warn-bg: #f4e6d8;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-btn: 10px;
+  --f-display: "Red Hat Display", system-ui, sans-serif; --f-text: "Red Hat Text", system-ui, sans-serif;
+  --tab: 64px; --top: 52px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--f-text); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; letter-spacing: -0.02em; margin: 0; }
+h1 { font-size: clamp(30px, 7vw, 40px); line-height: 1.08; letter-spacing: -0.03em; }
+h2 { font-size: 22px; line-height: 1.2; }
+h3 { font-size: 18px; line-height: 1.3; font-weight: 500; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.center { text-align: center; }
+.zahl { font-family: var(--f-display); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap { max-width: 640px; margin: 0 auto; padding: calc(var(--top) + 16px) 16px calc(var(--tab) + 40px + env(safe-area-inset-bottom)); }
+
+/* Kopf und Tableiste */
+.topbar { position: fixed; inset: 0 0 auto; height: var(--top); z-index: 1000; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; background: rgba(243, 241, 236, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; text-decoration: none; }
+.logo img { height: 38px; width: auto; }
+.topbar__link { font-size: 14px; color: var(--muted); text-decoration: none; }
+.tabbar { position: fixed; inset: auto 0 0; z-index: 1000; display: grid; grid-template-columns: repeat(5, 1fr); height: calc(var(--tab) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom); background: var(--card); border-top: 1px solid var(--line); }
+.tabbar a { display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 12px; font-weight: 500; color: var(--muted); text-decoration: none; }
+.tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar a[aria-current="page"] { color: var(--accent); }
+@media (min-width: 720px) { .tabbar { left: 50%; right: auto; width: 640px; transform: translateX(-50%); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; } }
+
+.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Buttons und Links */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: var(--r-btn);
+  font: 500 16px/1.2 var(--f-text); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .15s, transform .1s; }
+.btn:active { transform: scale(.98); }
+.btn--primary { background: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: #244a65; }
+.btn--secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn--secondary:hover { background: var(--surface); }
+.btn--wide { width: 100%; }
+.link { color: var(--accent); font-weight: 500; text-decoration: none; font-size: 15px; }
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: 15px; margin-bottom: 12px; }
+.aktionen { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 16px; }
+.aktionen .btn { flex: 1 1 200px; }
+
+/* Bausteine */
+.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; }
+.sec { margin-top: 32px; }
+.sec > h2 { margin-bottom: 12px; }
+.sec__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.kicker { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .02em; margin: 0 0 6px; }
+.pagehead { margin: 8px 0 20px; }
+.pagehead h1 { margin-bottom: 10px; }
+.pagehead--tight { margin-top: 0; }
+.lead { font-size: 17px; color: var(--muted); }
+
+/* Start */
+.hero { position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3.4; margin-bottom: 14px; }
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.hero__text { position: absolute; inset: auto 0 0; padding: 60px 18px 18px; color: #fff; background: linear-gradient(to top, rgba(18, 24, 32, .72), rgba(18, 24, 32, 0)); }
+.hero__text .kicker { color: rgba(255, 255, 255, .85); }
+.hero h1 { font-size: clamp(28px, 7vw, 38px); max-width: 14ch; }
+.toerncard { display: grid; gap: 10px; }
+.lbl { font-size: 14px; font-weight: 500; color: var(--muted); }
+.toerncard__info { margin: 0; }
+.toerncard__info .zahl { font-size: 28px; margin-right: 2px; }
+.wind { display: flex; gap: 18px; align-items: center; }
+.wind__now { display: flex; align-items: center; gap: 8px; line-height: 1.1; font-size: 14px; }
+.wind__now .zahl { font-size: 40px; }
+.wind__now .pfeil { width: 30px; height: 30px; }
+.wind__txt { display: grid; gap: 2px; font-size: 15px; }
+.pfeil { width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kachel { display: grid; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; text-decoration: none; }
+.kachel img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.kachel span { padding: 12px 14px 14px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+.kachel strong { display: block; color: var(--ink); font: 500 17px/1.3 var(--f-display); margin-bottom: 2px; }
+
+/* Listen */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rows li { border-bottom: 1px solid var(--line); }
+.row { display: flex; align-items: center; gap: 14px; padding: 14px 2px; text-decoration: none; min-height: 60px; }
+.row__nr { font: 400 15px/1 var(--f-display); color: var(--muted); width: 22px; font-variant-numeric: tabular-nums; }
+.row__name { flex: 1; font-weight: 500; display: grid; gap: 2px; }
+.row__name small { font-weight: 400; font-size: 14px; color: var(--muted); }
+.row .ic { color: var(--muted); }
+.tick { color: var(--ok); font-weight: 600; }
+.progress { height: 6px; background: var(--surface); border-radius: 3px; overflow: hidden; margin: 6px 0 6px; }
+.progress span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.pdfall { display: flex; gap: 14px; align-items: center; margin-top: 24px; text-decoration: none; }
+.pdfall .ic { width: 26px; height: 26px; color: var(--accent); }
+.pdfall span { display: grid; }
+.pdfall small { color: var(--muted); font-size: 14px; }
+
+/* Wissensliste mit Vorschaubild */
+.row--thema { gap: 14px; padding: 10px 2px; }
+.row__bild { position: relative; width: 64px; height: 64px; border-radius: var(--r-md); overflow: hidden; flex: none; background: var(--surface); }
+.row__bild img { width: 100%; height: 100%; object-fit: cover; }
+.row__bild span { position: absolute; left: 4px; bottom: 4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px; background: var(--bg); color: var(--ink); font: 500 12px/20px var(--f-display); text-align: center; }
+
+/* Bildergalerie Yacht */
+.galerie { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: var(--r-lg); scrollbar-width: none; margin-bottom: 6px; }
+.galerie::-webkit-scrollbar { display: none; }
+.galerie img { flex: 0 0 100%; aspect-ratio: 620 / 415; object-fit: cover; scroll-snap-align: start; border-radius: var(--r-lg); }
+.galerie__hinweis { margin: 0 0 16px; }
+
+/* Thema */
+.themabild { margin: 0 0 18px; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 9; }
+.themabild img { width: 100%; height: 100%; object-fit: cover; }
+.abschnitt { margin: 22px 0; }
+.abschnitt h2 { font-size: 20px; margin-bottom: 8px; }
+.abschnitt ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.abschnitt li::marker { color: var(--accent); }
+.tipp { border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 14px 16px; margin: 26px 0; }
+.tipp__kopf { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.tipp p:last-child { margin: 0; }
+.quiz { margin-top: 30px; }
+.quiz h2 { margin-bottom: 14px; }
+.frage { border: 0; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
+.frage legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
+.antwort { text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; cursor: pointer; min-height: 46px; }
+.antwort:hover:not(:disabled) { border-color: var(--accent); }
+.antwort:disabled { cursor: default; }
+.antwort.is-ok { border-color: var(--ok); background: #e4efe8; }
+.antwort.is-falsch { border-color: var(--warn); background: var(--warn-bg); }
+.quiz__ergebnis { font-weight: 500; }
+
+/* Formulare */
+.form { display: grid; gap: 14px; }
+.form fieldset { border: 0; padding: 0; margin: 0 0 10px; display: grid; gap: 12px; }
+.form legend { font: 500 19px/1.3 var(--f-display); margin-bottom: 10px; padding: 0; display: flex; align-items: center; gap: 10px; }
+.q { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); font: 500 13px/1 var(--f-text); color: var(--muted); }
+.form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
+input, select, textarea { font: 400 16px/1.3 var(--f-text); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 11px 12px; min-height: 46px; width: 100%; }
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%235a6270' stroke-width='1.4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px; padding-right: 32px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 380px) { .two { grid-template-columns: 1fr; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex !important; }
+.chip input, .segopt input { position: absolute; opacity: 0; pointer-events: none; width: 1px; }
+.chip span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 500; font-size: 15px; cursor: pointer; }
+.chip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chip input:focus-visible + span, .segopt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; }
+.check input { width: 20px; min-height: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+
+/* Segmentschalter */
+.seg { display: flex; background: var(--surface); border-radius: var(--r-md); padding: 3px; gap: 2px; margin: 10px 0 8px; }
+.seg button, .segopt span { flex: 1; font: 500 14px/1.2 var(--f-text); color: var(--muted); background: transparent; border: 0; border-radius: 9px; padding: 10px 6px; cursor: pointer; text-align: center; display: block; }
+.segopt { flex: 1; display: block !important; position: relative; }
+.seg button[aria-selected="true"], .segopt input:checked + span { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(29, 37, 48, .12); }
+.seg--small { margin: 14px 0 6px; }
+
+/* Plan */
+.planhead { margin: 34px 0 14px; padding-top: 24px; border-top: 1px solid var(--line); }
+.planhead h2 { font-size: 26px; margin-bottom: 6px; }
+.map { height: 300px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: var(--surface); z-index: 0; }
+.map--small { height: 200px; margin: 18px 0; }
+.tage { list-style: none; padding: 0; margin: 18px 0 0; }
+.tag { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.tag__datum { font: 500 14px/1.3 var(--f-display); color: var(--muted); padding-top: 2px; }
+.tag__body h3 { margin-bottom: 4px; }
+.tag__body h3 a { color: var(--accent); text-decoration: none; }
+.tag__body p { font-size: 15px; margin-bottom: 6px; }
+.tag__meta { color: var(--muted); }
+.tag__wind { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.tag__hinweis { color: var(--warn); }
+.tag--wind .tag__wind strong { color: var(--warn); }
+.tag--basis .tag__body h3 { font-weight: 400; }
+.warn { background: var(--warn-bg); border-color: transparent; color: var(--warn); }
+
+/* Revier */
+.woche { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
+.woche__legende { grid-column: 1 / -1; margin: 4px 0 0; }
+.wtag { display: grid; justify-items: center; gap: 4px; padding: 10px 2px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); font-variant-numeric: tabular-nums; }
+.wtag__d { font-size: 12px; color: var(--muted); font-weight: 500; }
+.wtag__kn { font: 500 18px/1 var(--f-display); }
+.wtag__b { font-size: 12px; color: var(--muted); }
+.wtag.is-stark { background: var(--warn-bg); border-color: transparent; }
+.wtag.is-sehrstark { background: var(--warn); border-color: transparent; color: #fff; }
+.wtag.is-sehrstark .wtag__d, .wtag.is-sehrstark .wtag__b { color: rgba(255, 255, 255, .85); }
+.wtag.is-sehrstark .pfeil { stroke: #fff; }
+.windy, .cam { position: relative; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); aspect-ratio: 4 / 3; margin: 0 0 10px; }
+.windy iframe, .cam iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cam { aspect-ratio: 16 / 9; }
+.cam iframe { inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); } /* Rand des Kamera-Widgets abschneiden */
+.cam figcaption { position: absolute; left: 10px; bottom: 10px; background: var(--ink); color: var(--bg); font-size: 13px; padding: 5px 10px; border-radius: 8px; }
+.camlist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.camlist a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); text-decoration: none; font-weight: 500; font-size: 15px; min-height: 48px; }
+.camlist .ic { color: var(--muted); width: 16px; height: 16px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; margin: 0; }
+.facts div { background: var(--card); padding: 12px 14px; }
+.facts dt { font-size: 13px; color: var(--muted); }
+.facts dd { margin: 2px 0 0; font-weight: 500; }
+.facts a { color: var(--accent); }
+.essen { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.essen li { display: grid; gap: 2px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); font-size: 15px; }
+.essen small { color: var(--muted); }
+.essen__kopf { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.essen__maps { font-size: 14px; color: var(--accent); margin-top: 4px; }
+.bew { white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--ink); }
+.bew .muted { font-weight: 400; }
+.tag__essen a { color: var(--accent); }
+
+/* Charter */
+.form--filter { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px; gap: 10px; }
+.form--filter .seg { margin: 2px 0; }
+#ctreffer { margin: 12px 2px; }
+.yachten { display: grid; gap: 14px; }
+.yacht { display: grid; grid-template-columns: 132px 1fr; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; text-decoration: none; }
+.yacht img { width: 100%; height: 100%; object-fit: cover; min-height: 140px; }
+.yacht__body { padding: 12px 14px; }
+.yacht__body h3 { margin-bottom: 4px; }
+.yacht__body p { margin-bottom: 6px; }
+.yacht__preis { font: 500 19px/1.2 var(--f-display); margin: 4px 0 0; }
+.yacht__preis small { font: 400 13px/1 var(--f-text); color: var(--muted); }
+.yacht__preis--gross { font-size: 26px; margin: 18px 0 4px; }
+#anfrage { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+#anfrage h2 { margin-bottom: 2px; }
+.danke { padding-top: 20px; }
+.danke h1 { margin-bottom: 12px; }
+
+/* Leaflet an die App anpassen */
+.leaflet-container { font-family: var(--f-text); }
+.leaflet-tooltip { font-size: 13px; }
+
+/* Drucken (Wochenplan als PDF) */
+@media print {
+  .topbar, .tabbar, .form, .pagehead, .aktionen, .back, #plankarte { display: none !important; }
+  .wrap { padding: 0; max-width: none; }
+  body { background: #fff; font-size: 12pt; }
+  .planhead { border: 0; margin: 0; padding: 0; }
+  .tag { break-inside: avoid; }
+  a { text-decoration: none; color: inherit; }
+}
+
+/* Ausgangshafen-Auswahl */
+.weitere { margin-top: 8px; }
+.weitere summary { cursor: pointer; color: var(--accent); font-weight: 500; font-size: 15px; padding: 6px 0; list-style: none; }
+.weitere summary::-webkit-details-marker { display: none; }
+.weitere summary::after { content: ' +'; }
+.weitere[open] summary::after { content: ' –'; }
+.weitere .chips { margin-top: 6px; }
+#revierwahl { margin: 4px 0 8px; }
+.cam--start { margin-top: 10px; }
+.form--filter .lbl { margin: 0 0 8px; }
