@@ -37,7 +37,8 @@ export async function sendeBuchung(buchung, mailText) {
     if (!r.ok) return { ok: false, nachricht: 'Die Buchung ist nicht angekommen. Bitte versuche es noch einmal oder ruf uns an.' };
     return { ok: true, nachricht: buchung.warteliste ? 'Du stehst auf der Warteliste. Wird ein Platz frei, melden wir uns per E-Mail.' : 'Deine Buchung ist eingegangen. Die Bestätigung kommt per E-Mail.' };
   }
-  const betreff = `${buchung.warteliste ? 'Warteliste' : 'Kursbuchung'} ${buchung.kurs} ${buchung.termin}`;
+  const termin = String(buchung.termin || '').replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, d) => `${+d}.${+m}.${y}`).replace('/', ' bis ');
+  const betreff = `${buchung.warteliste ? 'Warteliste' : 'Kursbuchung'} ${buchung.kurs}${termin ? ' ' + termin : ''}`;
   window.location.href = `mailto:${CONFIG.mail}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(mailText)}`;
   return { ok: null, nachricht: 'Dein E-Mail-Programm öffnet sich mit der fertigen Buchung. Du musst sie dort nur noch absenden.' };
 }

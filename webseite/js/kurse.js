@@ -6,15 +6,16 @@ const EMP = {
   ss:  ['Skipperstart International', 'Fünf Tage Segel und Motor mit Funkkurs und Küstenpatent, 1.699 €. Der schnellste Weg zum ersten eigenen Törn.', 'ss'],
   fb2: ['FB 2 Segel und Motor mit IC', 'Vier Tage, 1.999 €. Amtliches International Certificate, das jede Charterfirma im Mittelmeer kennt.', 'fb2'],
   fb3: ['FB 3 Segel und Motor', 'Viereinhalb Tage, 1.099 €. Für küstennahes Fahren, Praxis über deinen Seemeilennachweis.', 'fb3'],
+  ssm: ['Skipperstart International Motor', 'Fünf Tage Motorboot mit Funkkurs und Küstenpatent, 1.499 €.', 'ssm'],
   tr:  ['Skipper-Training', 'Zwei Tage reine Praxis, 380 €. Hafenmanöver und Segeltrimm, bis es sitzt.', 'tr'],
   fb4: ['FB 4 Hochsee', 'Für Überfahrten und Hochsee. Wir planen Termin und Ablauf mit dir persönlich.', null]
 };
 function empfehlung({ boot, erf, ziel }) {
   if (erf === 'schein' && ziel === 'weit') return 'fb4';
   if (erf === 'schein') return 'tr';
-  if (ziel === 'kroatien') return boot === 'segel' ? 'ss' : 'kp';
-  if (ziel === 'weit') return 'fb2';
-  if (erf === 'keine') return 'ss';
+  if (ziel === 'kroatien') return boot === 'motor' ? 'kp' : 'ss';
+  if (ziel === 'weit' || ziel === 'charter') return 'fb2'; // Chartern im Mittelmeer: nur mit IC
+  if (erf === 'keine') return boot === 'motor' ? 'ssm' : 'ss';
   return boot === 'motor' ? 'fb3' : 'fb2';
 }
 form?.addEventListener('change', () => {

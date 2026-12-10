@@ -20,6 +20,8 @@ function chips(el, name, items, current, onPick) {
 
 async function ladeKurs() {
   state.termin = null;
+  $('[data-warteliste]').hidden = true;
+  $('[data-submit]').textContent = 'Kurs verbindlich buchen';
   const wunsch = KURSE[state.kurs].rhythmus === 'anfrage';
   $('[data-termin-bereich]').hidden = wunsch;
   $('[data-wunschtermin]').hidden = !wunsch;
@@ -48,7 +50,7 @@ function zeichneKalender() {
     const inKurs = state.termine.find(t => iso >= t.von && iso <= t.bis);
     const sel = state.termin && iso >= state.termin.von && iso <= state.termin.bis;
     if (start) {
-      const [label, , farbe] = STATUS[start.status];
+      const [label, , farbe] = STATUS[start.status] || STATUS.frei;
       html += `<button type="button" class="cal__day is-course is-start ${sel ? 'is-sel' : ''} ${start.status === 'voll' ? 'is-full' : ''}" style="--st:${farbe}" data-pick="${start.von}" aria-label="Kursbeginn ${fmtDatum(iso)}, ${label}">${d}</button>`;
     } else {
       html += `<span class="cal__day ${inKurs ? 'is-course' : ''} ${sel ? 'is-sel' : ''}">${d}</span>`;
@@ -59,7 +61,7 @@ function zeichneKalender() {
 
 function zeichneListe() {
   $('[data-dates]').innerHTML = state.termine.map(t => {
-    const [label, cls] = STATUS[t.status];
+    const [label, cls] = STATUS[t.status] || STATUS.frei;
     const on = state.termin && state.termin.von === t.von;
     return `<li><button type="button" class="date-opt" data-pick="${t.von}" aria-pressed="${on}">
       <span>${fmtKurz(t.von)} bis ${fmtDatum(t.bis)}${t.hinweis ? `<small>${t.hinweis}</small>` : ''}</span>
@@ -79,9 +81,11 @@ function waehle(von) {
 
 const istWarteliste = () => state.termin?.status === 'voll';
 
+const naechteVon = t => Math.round((Date.parse(t.bis) - Date.parse(t.von)) / 864e5);
+// Ohne gewählten Termin: Nächte wie beim ersten Termin des Kurses (ganze Nächte), sonst die Kurstage aufgerundet
 function naechte() {
-  if (!state.termin) return KURSE[state.kurs].tage;
-  return Math.round((Date.parse(state.termin.bis) - Date.parse(state.termin.von)) / 864e5);
+  if (state.termin) return naechteVon(state.termin);
+  return state.termine[0] ? naechteVon(state.termine[0]) : Math.ceil(KURSE[state.kurs].tage);
 }
 
 function rechne() {
@@ -126,6 +130,7 @@ function mailText(d) {
 
 chips($('[data-kurse]'), 'kurs', KURSE, state.kurs, v => { state.kurs = v; ladeKurs(); });
 chips($('[data-ausbilder]'), 'ausbilder', AUSBILDER, state.ausbilder, v => { state.ausbilder = v; $('[data-ausbilder-feld]').hidden = v !== 'wunsch'; if (v === 'wunsch') $('#f-ausbilder').focus(); zusammenfassung(); });
+$('[data-ausbilder-feld]').hidden = state.ausbilder !== 'wunsch';
 $('#f-ausbilder').addEventListener('input', zusammenfassung);
 const ausbilderText = () => state.ausbilder === 'wunsch' ? ($('#f-ausbilder').value.trim() || 'Wunsch folgt') : 'kein Wunsch';
 chips($('[data-zimmer]'), 'zimmer', ZIMMER, state.zimmer, v => { state.zimmer = v; zusammenfassung(); });

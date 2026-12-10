@@ -47,21 +47,24 @@ function text() {
   const teile = [an, ''];
   if (fragen.length) teile.push('ich habe die Antworten auf der Website gelesen und möchte zu diesen Punkten noch mehr wissen:', ...fragen, '');
   if (d.get('text')?.trim()) teile.push(d.get('text').trim(), '');
-  if (!fragen.length && !d.get('text')?.trim()) teile.push('(Hake oben Fragen an oder schreib deine eigene.)', '');
+
   teile.push('Viele Grüße', d.get('name') || '', d.get('email') || '');
   return teile.join('\n');
 }
 function betreff() {
   return new FormData(form).get('an') === 'helmut' ? 'Persönliche Frage an Helmut Blaschek' : 'Frage zu den Kursen';
 }
+const leer = () => { const d = new FormData(form); return !d.getAll('q').length && !d.get('text')?.trim(); };
 function update() {
   const t = text();
-  $('[data-preview]').textContent = t;
+  $('[data-preview]').textContent = leer() ? 'Hake oben Fragen an oder schreib deine eigene.' : t;
+  $('[data-wa]').toggleAttribute('aria-disabled', leer());
   $('[data-wa]').href = `https://wa.me/${KONTAKT.whatsapp}?text=${encodeURIComponent(t)}`;
   $('[data-an-hinweis]').textContent = new FormData(form).get('an') === 'helmut'
     ? 'Helmut liest persönliche Nachrichten selbst. Auf dem Wasser kann die Antwort ein, zwei Tage dauern.'
     : 'Das Büro beantwortet Fragen zu Terminen, Zimmern und Rechnungen meist am selben Werktag.';
 }
+$('[data-wa]').addEventListener('click', e => { if (leer()) { e.preventDefault(); $('[data-status]').textContent = 'Hake mindestens eine Frage an oder schreib deine eigene.'; } });
 form.addEventListener('input', update);
 form.addEventListener('change', update);
 form.addEventListener('submit', e => {
@@ -69,6 +72,7 @@ form.addEventListener('submit', e => {
   const d = Object.fromEntries(new FormData(form));
   const errs = [];
   const set = (id, bad) => { const f = $('#' + id); f.setAttribute('aria-invalid', bad); $('#' + id + '-err').hidden = !bad; if (bad) errs.push(f); };
+  if (leer()) { $('[data-status]').textContent = 'Hake mindestens eine Frage an oder schreib deine eigene.'; return; }
   set('q-name', !d.name?.trim());
   set('q-email', !/^\S+@\S+\.\S+$/.test(d.email || ''));
   if (errs.length) { $('[data-status]').textContent = `Bitte prüfe ${errs.length} ${errs.length === 1 ? 'Angabe' : 'Angaben'}.`; errs[0].focus(); return; }

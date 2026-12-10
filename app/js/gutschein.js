@@ -11,7 +11,8 @@ export const GUTSCHEIN = {
   paypalMe: '',
   gueltig: '5 Jahre ab Kauf',
   betraege: [100, 250, 500],
-  mindest: 50
+  mindest: 50,
+  hoechst: 5000
 };
 
 export const KURSE = {

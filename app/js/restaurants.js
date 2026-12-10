@@ -80,7 +80,7 @@ export const RESTAURANTS = {
   ],
   stoncica: [
     {"name": "Konoba Stončica", "tags": ["fisch", "urig"], "hinweis": "Eigener Steg für Gäste, die Bojen sind nicht reservierbar", "g": 4.5, "n": 398},
-    {"name": "KONOBA MAGIĆ VIS", "tags": ["peka", "urig"], "hinweis": "Lamm und Oktopus aus der Peka", "g": 4.4, "n": 292},
+    {"name": "Konoba Magić", "tags": ["peka", "urig"], "hinweis": "Lamm und Oktopus aus der Peka", "g": 4.4, "n": 292},
   ],
   komiza: [
     {"name": "Konoba Bako", "tags": ["fisch", "urig"], "hinweis": "Tische direkt am Wasser, Hummer", "g": 4.3, "n": 821},

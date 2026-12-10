@@ -16,11 +16,11 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const view = $('#view');
 const fmtDatum = d => d.toLocaleDateString('de-AT', { weekday: 'short', day: 'numeric', month: 'short' });
-const euro = n => n.toLocaleString('de-AT') + ' €';
+const euro = n => n.toLocaleString('de-DE') + ' €'; // 1.999 € wie auf der Webseite
 const hafen = id => HAEFEN.find(h => h.id === id);
 /* Restaurant: Google-Bewertung und Link zu Google Maps */
 const mapsUrl = (r, h) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.name + ', ' + h.name.split(',')[0]);
-const sterneHtml = (g, n) => g ? `★ ${g.toLocaleString('de-AT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${n ? ` <span class="muted">(${n.toLocaleString('de-AT')})</span>` : ''}` : '';
+const sterneHtml = (g, n) => g ? `★ ${g.toLocaleString('de-AT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${n ? ` <span class="muted">(${n.toLocaleString('de-DE')})</span>` : ''}` : '';
 /* Feste Werte sofort zeigen; mit Places-Schlüssel danach live ersetzen (siehe livebewertungen) */
 const sterne = (r, h) => r.allgemein ? '' : `<span class="bew" data-name="${esc(r.name)}" data-lat="${h.lat}" data-lon="${h.lon}" title="Google-Bewertung, Stand ${RESTAURANT_STAND}">${sterneHtml(r.g, r.n)}</span>`;
 function livebewertungen(root = view) {
@@ -49,7 +49,7 @@ const hafenWahl = (name, gewaehlt, mitAlle = false) => `
 const wetterCache = {};
 async function ladeWetter(lat, lon) {
   const k = lat + ',' + lon;
-  if (wetterCache[k]) return wetterCache[k];
+  if (wetterCache[k] && Date.now() - wetterCache[k].zeit < 30 * 60e3) return wetterCache[k];
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,weather_code,temperature_2m_max&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m&wind_speed_unit=kn&timezone=Europe%2FZagreb&forecast_days=16`;
   const r = await fetch(url);
   if (!r.ok) throw new Error('Wetter ' + r.status);
@@ -58,7 +58,7 @@ async function ladeWetter(lat, lon) {
     datum: t, kn: Math.round(j.daily.wind_speed_10m_max[i]), boe: Math.round(j.daily.wind_gusts_10m_max[i]),
     dir: j.daily.wind_direction_10m_dominant[i], code: j.daily.weather_code[i], temp: Math.round(j.daily.temperature_2m_max[i])
   }));
-  return (wetterCache[k] = { jetzt: j.current, tage });
+  return (wetterCache[k] = { jetzt: j.current, tage, zeit: Date.now() });
 }
 const himmel = c => c === 0 ? 'klar' : c <= 3 ? 'wolkig' : c <= 48 ? 'Nebel' : c <= 67 ? 'Regen' : c <= 77 ? 'Schnee' : c <= 82 ? 'Schauer' : 'Gewitter';
 const pfeil = dir => `<svg class="pfeil" viewBox="0 0 16 16" style="transform:rotate(${dir + 180}deg)" aria-hidden="true"><path d="M8 2v12M4 6l4-4 4 4"/></svg>`;
@@ -103,14 +103,14 @@ function route() {
       return;
     }
   }
-  location.hash = '#/start';
+  location.replace('#/start');
 }
 window.addEventListener('hashchange', route);
 
 /* ---------- Start ---------- */
 function start() {
-  const datum = S.toernDatum ? new Date(S.toernDatum) : null;
-  const tage = datum ? Math.ceil((datum - new Date().setHours(0, 0, 0, 0)) / 864e5) : null;
+  const datum = S.toernDatum ? new Date(S.toernDatum + 'T00:00') : null;
+  const tage = datum ? Math.round((datum - new Date().setHours(0, 0, 0, 0)) / 864e5) : null;
   const offen = WISSEN.filter(w => !S.gelesen[w.id]);
   view.innerHTML = `
   <section class="hero">
@@ -147,7 +147,7 @@ function start() {
     <a class="kachel kachel--breit" href="#/gutschein"><img src="img/sonnenuntergang.webp" alt=""><span><strong>Kurs verschenken</strong>Gutschein für einen Kurs oder einen Betrag, 5 Jahre gültig</span></a>
   </section>`;
 
-  $('#toern-datum').addEventListener('change', e => { S.toernDatum = e.target.value; speichern(); start(); });
+  $('#toern-datum').addEventListener('change', e => { S.toernDatum = e.target.value; S.toernDatumNeu = true; speichern(); start(); });
   ladeWetter(43.526, 15.963).then(w => {
     const j = w.jetzt, heute = w.tage[0];
     $('#wind-jetzt').innerHTML = `
@@ -180,7 +180,7 @@ function wissenListe() {
 
 function wissenThema(id) {
   const w = WISSEN.find(x => x.id === id);
-  if (!w) return (location.hash = '#/wissen');
+  if (!w) return location.replace('#/wissen');
   const i = WISSEN.indexOf(w), next = WISSEN[i + 1];
   view.innerHTML = `
   <a class="back" href="#/wissen">${icon('zurueck')}Wissen</a>
@@ -210,14 +210,16 @@ function wissenThema(id) {
       fs.querySelectorAll('.antwort').forEach(x => { x.disabled = true; if (+x.dataset.i === ok) x.classList.add('is-ok'); });
       if (+b.dataset.i === ok) richtig++; else b.classList.add('is-falsch');
       if (beantwortet === w.quiz.length) {
-        S.gelesen[w.id] = true; S.quiz[w.id] = richtig; speichern();
-        $('.quiz__ergebnis').textContent = richtig === 3 ? 'Alle drei richtig. Thema abgehakt.' : `${richtig} von 3 richtig. Lies die markierten Punkte oben noch einmal.`;
+        S.quiz[w.id] = richtig; if (richtig === w.quiz.length) S.gelesen[w.id] = true; speichern();
+        $('.quiz__ergebnis').textContent = richtig === w.quiz.length ? 'Alle drei richtig. Thema abgehakt.' : `${richtig} von ${w.quiz.length} richtig. Die richtigen Antworten sind grün markiert. Lies das Thema noch einmal und versuch es dann erneut.`;
+        if (richtig < w.quiz.length) $('.quiz__ergebnis').insertAdjacentHTML('afterend', `<button type="button" class="btn btn--secondary" onclick="location.reload()">Quiz wiederholen</button>`);
       }
     });
   });
 }
 
 /* ---------- Törnplaner ---------- */
+const heuteIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 function naechsterSamstag() {
   const d = new Date(); d.setHours(0, 0, 0, 0);
   d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7));
@@ -227,8 +229,10 @@ const chips = (name, obj, gewaehlt, typ = 'checkbox') => Object.entries(obj).map
   `<label class="chip"><input type="${typ}" name="${name}" value="${k}" ${gewaehlt.includes(k) ? 'checked' : ''}><span>${esc(v)}</span></label>`).join('');
 
 function toern() {
-  const f = S.fragen || { ausgang: S.ausgang, start: S.toernDatum || naechsterSamstag(), maxSm: '25',
+  const f = S.fragen ? { ...S.fragen } : { ausgang: S.ausgang, start: S.toernDatum || naechsterSamstag(), maxSm: '25',
     buchten: ['einsam', 'boje'], haefen: ['klein'], kueche: ['fisch', 'urig'] };
+  // Neues Törndatum von der Startseite gilt auch hier
+  if (S.fragen && S.toernDatum && S.toernDatum !== S.fragen.start && S.toernDatumNeu) { f.start = S.toernDatum; S.fragen.start = S.toernDatum; S.toernDatumNeu = false; speichern(); }
   view.innerHTML = `
   <header class="pagehead">
     <h1>Törnplaner</h1>
@@ -266,11 +270,14 @@ function toern() {
     S.ausgang = S.fragen.ausgang; speichern();
     await zeigePlan(S.fragen);
   });
-  if (S.fragen) zeigePlan(S.fragen);
+  if (S.fragen) zeigePlan(f);
 }
 
+let planLauf = 0;
 async function zeigePlan(f) {
+  const lauf = ++planLauf;
   const box = $('#plan');
+  if (karte) { karte.remove(); karte = null; }
   box.innerHTML = '<p class="muted center">Route wird berechnet …</p>';
   const start = new Date(f.start + 'T00:00');
   const a = ausgang(f.ausgang), b0 = basisVon(a);
@@ -283,12 +290,13 @@ async function zeigePlan(f) {
       wetter = Array.from({ length: 8 }, (_, i) => w.tage[idx + i] || null);
       const bis = wetter.filter(Boolean).length;
       wetterHinweis = bis >= 8 ? 'Windvorhersage für alle Tage eingerechnet (Modell über Open-Meteo).'
-        : `Windvorhersage für die ersten ${bis} Tage eingerechnet. Die übrigen Tage plant die App nach typischem Sommerwetter.`;
+        : `Windvorhersage für ${bis === 1 ? 'den ersten Tag' : `die ersten ${bis} Tage`} eingerechnet. Die übrigen Tage plant die App nach typischem Sommerwetter.`;
     } else {
-      wetterHinweis = new Date(f.start) < new Date() ? 'Das Datum liegt in der Vergangenheit. Geplant ohne Wetter.'
+      wetterHinweis = start < new Date().setHours(0, 0, 0, 0) ? 'Das Datum liegt in der Vergangenheit. Geplant ohne Wetter.'
         : 'Für dieses Datum gibt es noch keine Vorhersage. Geplant nach typischem Sommerwetter. Öffne den Planer 5 bis 7 Tage vor dem Start noch einmal, dann rechnet er mit dem echten Wind.';
     }
   } catch { wetterHinweis = 'Wetterdienst nicht erreichbar. Geplant ohne Vorhersage.'; }
+  if (lauf !== planLauf || !box.isConnected) return; // inzwischen neu geplant oder Seite gewechselt
 
   const eingabe = { basis: b0.id, start, maxSm: +f.maxSm,
     buchten: new Set(f.buchten), haefen: new Set(f.haefen), kueche: new Set(f.kueche), wetter };
@@ -297,19 +305,24 @@ async function zeigePlan(f) {
     plan = planeToern({ ...eingabe, maxSm: eingabe.maxSm + 10 });
     if (!plan.fehler) wetterHinweis += ` Von dieser Basis aus reichen ${f.maxSm} sm pro Tag nicht für eine Runde. Der Plan rechnet mit bis zu ${+f.maxSm + 10} sm.`;
   }
+  if (plan.fehler && wetter) {
+    const ohne = planeToern({ ...eingabe, wetter: null, maxSm: Math.max(eingabe.maxSm, 25) });
+    if (!ohne.fehler) { plan = ohne; wetterHinweis = 'Achtung: Die Vorhersage zeigt für mehrere Tage starken Wind. Mit diesem Wind findet der Planer keine sinnvolle Runde. Unten ein Plan für normales Wetter. Plan die Woche vor Ort mit dem aktuellen Wetterbericht, rechne mit Hafentagen und frag in der Charterbasis nach.'; wetter = null; }
+  }
   if (plan.fehler) { box.innerHTML = `<p class="card warn">${plan.fehler}</p>`; return; }
 
+  const ende = new Date(start); ende.setDate(ende.getDate() + 7);
   box.innerHTML = `
   <section class="planhead">
     <h2>Dein Wochenplan</h2>
-    <p class="lead">${esc(plan.basis.name)} · ${fmtDatum(start)} bis ${fmtDatum(new Date(start.getTime() + 7 * 864e5))} · rund ${Math.round(plan.gesamt)} sm</p>
+    <p class="lead">${esc(plan.basis.name)} · ${fmtDatum(start)} bis ${fmtDatum(ende)} · rund ${Math.round(plan.gesamt)} sm</p>
     <p class="small ${wetter ? '' : 'muted'}">${wetterHinweis}${start.getDay() !== 6 ? ' Hinweis: Die meisten Charterwochen beginnen am Samstag.' : ''}</p>
   </section>
   <div class="map" id="plankarte" aria-label="Karte der Route"></div>
   <ol class="tage">
     <li class="tag tag--basis"><div class="tag__datum">${fmtDatum(start)}</div><div class="tag__body"><h3>Anreise in ${esc(plan.basis.name)}</h3><p class="muted">Check-in meist ab 17 Uhr. Erst Einweisung, dann Einkauf. Am Abend Crew-Briefing: Rettungsmittel, Funk, MOB.</p></div></li>
     ${plan.tage.map(tagKarte).join('')}
-    <li class="tag tag--basis"><div class="tag__datum">${fmtDatum(new Date(start.getTime() + 7 * 864e5))}</div><div class="tag__body"><h3>Check-out</h3><p class="muted">Rückgabe meist bis 9 Uhr. Schäden ehrlich melden, Kaution klären.</p></div></li>
+    <li class="tag tag--basis"><div class="tag__datum">${fmtDatum(ende)}</div><div class="tag__body"><h3>Check-out</h3><p class="muted">Rückgabe meist bis 9 Uhr. Schäden ehrlich melden, Kaution klären.</p></div></li>
   </ol>
   <div class="aktionen">
     <button class="btn btn--secondary" type="button" id="drucken">${icon('pdf')}Plan als PDF</button>
@@ -403,7 +416,7 @@ const schutzTxt = n => ['offen', 'mäßig', 'geschützt'][n];
 
 function hafenDetail(id) {
   const h = hafen(id);
-  if (!h) return (location.hash = '#/revier');
+  if (!h) return location.replace('#/revier');
   const naechste = HAEFEN.filter(x => x.id !== h.id)
     .map(x => [x, sm(h, x)]).sort((a, b) => a[1] - b[1]).slice(0, 4);
   view.innerHTML = `
@@ -429,6 +442,7 @@ function hafenDetail(id) {
   </section>
   <p class="small muted">Angaben ohne Gewähr. Hafenhandbuch und Seekarte gehen vor.</p>`;
   livebewertungen();
+  if (!window.L) { $('#hafenkarte').innerHTML = '<p class="muted center">Karte nicht verfügbar.</p>'; return; }
   karte = L.map('hafenkarte', { scrollWheelZoom: false, zoomControl: false }).setView([h.lat, h.lon], 13);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 16, attribution: '© OpenStreetMap' }).addTo(karte);
   L.circleMarker([h.lat, h.lon], { radius: 8, weight: 2, color: '#1d2530', fillColor: '#2c5877', fillOpacity: 1 }).addTo(karte);
@@ -444,7 +458,7 @@ function charter() {
   </header>
   <form id="cfilter" class="form form--filter">
     <div><p class="lbl">Ausgangshafen</p>${hafenWahl('ausgang', f.ausgang, true)}</div>
-    <label>Woche ab<input type="date" name="start" value="${f.start}"></label>
+    <label>Woche ab<input type="date" name="start" value="${f.start}" min="${heuteIso()}" required></label>
     <div class="seg" role="radiogroup">${[['alle', 'Alle'], ...Object.entries(YACHTTYP)].map(([k, v]) => `<label class="segopt"><input type="radio" name="typ" value="${k}" ${k === f.typ ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div>
     <div class="two">
       <label>Kabinen<select name="kabinen">${[['0', 'egal'], ['2', 'ab 2'], ['3', 'ab 3'], ['4', 'ab 4']].map(([k, v]) => `<option value="${k}" ${k === f.kabinen ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
@@ -456,7 +470,9 @@ function charter() {
   const form = $('#cfilter');
   const render = () => {
     const fd = new FormData(form);
-    const g = Object.fromEntries(fd); S.charterFilter = g; speichern();
+    const g = Object.fromEntries(fd);
+    if (!g.start) { g.start = naechsterSamstag(); form.elements.start.value = g.start; }
+    S.charterFilter = g; speichern();
     const saison = saisonFaktor(g.start);
     const basen = g.ausgang === 'alle' ? null : ausgang(g.ausgang).basen;
     const list = YACHTEN.filter(y => !basen || basen.includes(y.basis))
@@ -486,8 +502,8 @@ function saisonFaktor(iso) {
 
 function yachtDetail(id) {
   const y = YACHTEN.find(x => x.id === id);
-  if (!y) return (location.hash = '#/charter');
-  const g = S.charterFilter || { start: naechsterSamstag() };
+  if (!y) return location.replace('#/charter');
+  const g = S.charterFilter?.start ? S.charterFilter : { start: naechsterSamstag() };
   const preis = Math.round((y.preisVon + (y.preisBis - y.preisVon) * saisonFaktor(g.start)) / 50) * 50;
   const b = hafen(y.basis);
   view.innerHTML = `
@@ -510,7 +526,7 @@ function yachtDetail(id) {
   <form class="form" id="anfrage">
     <h2>Unverbindlich anfragen</h2>
     <div class="two">
-      <label>Woche ab<input type="date" name="start" value="${g.start}" required></label>
+      <label>Woche ab<input type="date" name="start" value="${g.start}" min="${heuteIso()}" required></label>
       <label>Personen<input type="number" name="personen" min="1" max="${y.kojen}" value="${Math.min(4, y.kojen)}" required></label>
     </div>
     <div class="chips">${chips('extras', { skipper: 'Skipper', hostess: 'Hostess', sup: 'SUP-Board', aussenborder: 'Außenborder fürs Beiboot' }, [])}</div>
@@ -530,7 +546,7 @@ function yachtDetail(id) {
     const res = await CHARTER.anfrage({ yacht: y, basis: b.name, ...d });
     view.innerHTML = `
     <section class="danke">
-      <h1>Danke, ${esc(d.name.split(' ')[0])}.</h1>
+      <h1>Danke, ${esc(d.name.trim().split(/\s+/)[0])}.</h1>
       <p class="lead">Deine Anfrage für die ${esc(y.modell)} ab ${fmtDatum(new Date(d.start + 'T00:00'))} ist angekommen.</p>
       <p>Unser Charterpartner <strong>${esc(CHARTER.partner)}</strong> prüft die Verfügbarkeit und schickt dir innerhalb von 24 Stunden ein verbindliches Angebot an ${esc(d.email)}. Gezahlt wird erst, wenn du das Angebot annimmst.</p>
       ${res.demo ? '<p class="card small">Prototyp: Es wurde nichts verschickt. Im Livebetrieb geht die Anfrage direkt an den Charterpartner.</p>' : ''}
@@ -557,7 +573,7 @@ function gutschein() {
       <div class="chips" data-art="kurs">${Object.entries(KURSE).map(([id, k]) => `<label class="chip"><input type="radio" name="kurs" value="${id}" ${id === g.kurs ? 'checked' : ''}><span>${esc(k.kurz)}, ${euro(k.preis)}</span></label>`).join('')}</div>
       <div data-art="wert" hidden>
         <div class="chips">${chips('betrag', { ...Object.fromEntries(GUTSCHEIN.betraege.map(b => [b, euro(b)])), frei: 'Eigener Betrag' }, [g.betrag], 'radio')}</div>
-        <label data-frei hidden style="margin-top:12px">Betrag in Euro, ab ${GUTSCHEIN.mindest} €<input type="number" name="frei" min="${GUTSCHEIN.mindest}" step="10" inputmode="numeric"></label>
+        <label data-frei hidden style="margin-top:12px">Betrag in Euro, ab ${GUTSCHEIN.mindest} €<input type="number" name="frei" min="${GUTSCHEIN.mindest}" max="${GUTSCHEIN.hoechst}" step="10" inputmode="numeric"></label>
       </div>
     </fieldset>
     <fieldset><legend><span class="q">2</span>Für wen?</legend>
@@ -606,7 +622,7 @@ function gutschein() {
   f.addEventListener('submit', e => {
     e.preventDefault();
     const d = daten(), fehlt = [];
-    if (d.art === 'wert' && d.betrag === 'frei' && !(+d.frei >= GUTSCHEIN.mindest)) fehlt.push(['frei', `einen Betrag ab ${GUTSCHEIN.mindest} €`]);
+    if (d.art === 'wert' && d.betrag === 'frei' && !(Number.isInteger(+d.frei) && +d.frei >= GUTSCHEIN.mindest && +d.frei <= GUTSCHEIN.hoechst)) fehlt.push(['frei', `einen ganzen Betrag von ${GUTSCHEIN.mindest} bis ${euro(GUTSCHEIN.hoechst)}`]);
     if (!d.fuer?.trim()) fehlt.push(['fuer', 'für wen der Gutschein ist']);
     if (d.zustellung === 'post' && !d.adresse?.trim()) fehlt.push(['adresse', 'die Postadresse']);
     if (!d.name?.trim()) fehlt.push(['name', 'deinen Namen']);
@@ -622,7 +638,7 @@ function gutschein() {
     const res = bestellen(d, euro);
     view.innerHTML = `
     <section class="danke">
-      <h1>Danke, ${esc(d.name.trim().split(' ')[0])}.</h1>
+      <h1>Danke, ${esc(d.name.trim().split(/\s+/)[0])}.</h1>
       <p class="lead">Deine Bestellung: ${esc(gutscheinTitel(d, euro))} für ${esc(d.fuer.trim())}${d.art === 'kurs' ? ', ' + euro(gutscheinWert(d)) : ''}.</p>
       <p>${d.zahlung === 'rechnung' ? `Die Rechnung kommt per E-Mail an ${esc(d.email)}.` : `Den PayPal-Zahlungslink bekommst du per E-Mail an ${esc(d.email)}.`} Nach Zahlungseingang schicken wir dir den Gutschein ${d.zustellung === 'post' ? 'gedruckt per Post' : 'als PDF zum Ausdrucken'}.</p>
       ${res.paypal ? `<a class="btn btn--primary btn--wide" href="${res.paypal}" target="_blank" rel="noopener">Jetzt mit PayPal zahlen</a>` : ''}
