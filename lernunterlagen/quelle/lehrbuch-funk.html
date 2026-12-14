@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Segelprofi Lehrbuch Funk · SRC</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&family=Red+Hat+Mono:wght@400..500&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 18mm 17mm 20mm; }
+@page :first { margin: 0; }
+:root { --ink:#1d2530; --muted:#5a6270; --accent:#2c5877; --line:rgba(29,37,48,.16); --card:#f6f4ef; --warn:#9a4b16; --warn-bg:#f4e6d8; --ok:#2f6b4f; --ok-bg:#e3eee7; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; font: 400 10.2pt/1.5 "Red Hat Text", system-ui, sans-serif; color: var(--ink); }
+h1, h2, h3, h4 { font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 500; letter-spacing: -.01em; margin: 0; }
+h2 { font-size: 21pt; line-height: 1.12; color: var(--accent); margin: 2px 0 10px; font-weight: 450; }
+h3 { font-size: 12.6pt; margin: 16px 0 6px; }
+h4 { font-size: 10.6pt; margin: 12px 0 4px; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 18px; }
+li { margin: 0 0 3px; }
+strong { font-weight: 600; }
+small, .muted { color: var(--muted); }
+.kicker { font-size: 8.4pt; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0; }
+
+/* Titelseite */
+.titel { height: 297mm; padding: 26mm 22mm 22mm; display: flex; flex-direction: column; background: #f3f1ec; break-after: page; }
+.titel img.logo { width: 54mm; }
+.titel .pikto { width: 64mm; height: 64mm; color: var(--accent); margin: 34mm 0 12mm -3mm; }
+.titel h1 { font-size: 40pt; line-height: 1.02; font-weight: 450; letter-spacing: -.03em; }
+.titel .unter { font-size: 14pt; color: var(--muted); margin-top: 8px; font-family: "Red Hat Display", sans-serif; }
+.titel .fuss { margin-top: auto; display: flex; justify-content: space-between; font-size: 9pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+
+/* Teile und Kapitel */
+.teil { break-before: page; }
+.teilkopf { background: var(--accent); color: #fff; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
+.teilkopf .kicker { color: rgba(255,255,255,.75); }
+.teilkopf h1 { font-size: 24pt; font-weight: 450; }
+.teilkopf p { margin: 4px 0 0; color: rgba(255,255,255,.88); }
+.kap { margin-top: 20px; }
+.kicker, h2, h3, h4, .teilkopf { break-after: avoid; }
+.kopfblock { break-inside: avoid; break-after: avoid; }
+.kap.neu { break-before: page; margin-top: 0; }
+
+/* Kästen */
+.box { border-radius: 9px; padding: 9px 12px; margin: 10px 0; break-inside: avoid; }
+.box > :last-child { margin-bottom: 0; }
+.box .k { font-size: 8.2pt; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 3px; }
+.merke { background: var(--ok-bg); border-left: 4px solid var(--ok); }
+.merke .k { color: var(--ok); }
+.gut { background: var(--card); border-left: 4px solid #b9b2a3; }
+.gut .k { color: var(--muted); }
+.achtung { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+.achtung .k { color: var(--warn); }
+.kroatien { background: #e4edf4; border-left: 4px solid var(--accent); }
+.kroatien .k { color: var(--accent); }
+
+/* Auf einen Blick */
+.blick { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; border: 1px solid var(--line); border-radius: 9px; margin: 6px 0 12px; break-inside: avoid; overflow: hidden; }
+.blick div { padding: 7px 10px; border-left: 1px solid var(--line); }
+.blick div:first-child { border-left: 0; }
+.blick span { display: block; font-size: 7.8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.blick b { font-weight: 600; }
+
+/* Funksprüche */
+.spruch { border: 1.5px solid var(--accent); border-radius: 9px; margin: 10px 0; break-inside: avoid; overflow: hidden; }
+.spruch .kopf { background: var(--accent); color: #fff; padding: 6px 11px; display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; }
+.spruch .kopf strong { font-family: "Red Hat Display", sans-serif; font-weight: 600; font-size: 10.6pt; margin-right: auto; }
+.spruch .kopf span { font-size: 8.6pt; color: rgba(255,255,255,.9); }
+.spruch ol { list-style: none; padding: 8px 12px 9px; margin: 0; font-family: "Red Hat Mono", ui-monospace, "DejaVu Sans Mono", monospace; font-size: 9.3pt; line-height: 1.55; }
+.spruch li { margin: 0; }
+.spruch em { font-style: normal; color: var(--warn); font-family: "Red Hat Text", sans-serif; }
+.spruch .antwort { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 4px; }
+
+/* Tabellen */
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.6pt; break-inside: auto; }
+th { text-align: left; font-weight: 600; border-bottom: 2px solid var(--accent); padding: 5px 7px; }
+td { padding: 5px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr { break-inside: avoid; }
+td.zahl, th.zahl { white-space: nowrap; }
+.zwei { columns: 2; column-gap: 18px; }
+.zwei > * { break-inside: avoid; }
+
+/* Schritte */
+.schritte { counter-reset: s; list-style: none; padding: 0; }
+.schritte > li { counter-increment: s; position: relative; padding-left: 30px; margin-bottom: 7px; break-inside: avoid; }
+.schritte > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 50%; background: var(--accent); color: #fff; font: 600 9pt/21px "Red Hat Display", sans-serif; text-align: center; }
+
+/* Inhalt */
+.inhalt { columns: 2; column-gap: 22px; }
+.inhalt .t { break-inside: avoid; margin-bottom: 10px; }
+.inhalt h4 { color: var(--accent); margin: 0 0 3px; }
+.inhalt ol { padding-left: 22px; margin: 0; }
+.inhalt li { display: list-item; }
+.inhalt .pn { float: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Übungen */
+.uebung { border-bottom: 1px solid var(--line); padding: 6px 0; break-inside: avoid; display: grid; grid-template-columns: 24px 1fr; gap: 6px; }
+.uebung .n { font: 600 10pt "Red Hat Display", sans-serif; color: var(--accent); }
+.uebung code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; }
+.texte .t { break-inside: avoid; border-bottom: 1px solid var(--line); padding: 5px 0; }
+.texte .en { color: var(--muted); font-style: italic; }
+.frage { break-inside: avoid; margin-bottom: 6px; }
+
+.rueck { break-before: page; height: 250mm; display: flex; flex-direction: column; justify-content: flex-end; }
+.rueck img { width: 50mm; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<!-- ============ TITEL ============ -->
+<section class="titel">
+  <img class="logo" src="logo.png" alt="Segelprofi">
+  <svg class="pikto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="18" width="20" height="38" rx="4"/><path d="M26 18V6"/><rect x="25" y="24" width="10" height="8" rx="1.5"/><path d="M26 40h8M26 46h8M46 14c3 3 3 9 0 12M51 10c5 5 5 15 0 20"/></svg>
+  <p class="kicker">Lernunterlagen</p>
+  <h1>Lehrbuch Funk</h1>
+  <p class="unter">UKW-Sprechfunk und DSC für das Short Range Certificate (SRC)</p>
+  <div class="fuss"><span>Segelprofi · Näher am Wind</span><span>Ausgabe 2027</span><span>segelprofi.at</span></div>
+</section>
+
+<!-- ============ INHALT ============ -->
+<section>
+  <p class="kicker">Überblick</p>
+  <h2>Inhalt</h2>
+  <div class="inhalt">
+    <div class="t"><h4>Teil 1 · Grundlagen</h4><ol start="1"><li>GMDSS in Kürze<span class="pn" data-k="Kapitel 1"></span></li><li>UKW und die wichtigen Kanäle<span class="pn" data-k="Kapitel 2"></span></li><li>Das Funkgerät<span class="pn" data-k="Kapitel 3"></span></li><li>Schiffsname, Rufzeichen, MMSI<span class="pn" data-k="Kapitel 4"></span></li></ol></div>
+    <div class="t"><h4>Teil 2 · Funkverkehr</h4><ol start="5"><li>Buchstabieren, Zahlen, Position, Zeit<span class="pn" data-k="Kapitel 5"></span></li><li>Die Regeln im Funkverkehr<span class="pn" data-k="Kapitel 6"></span></li><li>Der DSC-Anruf<span class="pn" data-k="Kapitel 7"></span></li></ol></div>
+    <div class="t"><h4>Teil 3 · Die Verfahren</h4><ol start="8"><li>Notverkehr: MAYDAY<span class="pn" data-k="Kapitel 8"></span></li><li>Notruf weitergeben: MAYDAY RELAY<span class="pn" data-k="Kapitel 9"></span></li><li>Funkstille und Ende des Notverkehrs<span class="pn" data-k="Kapitel 10"></span></li><li>Fehlalarm widerrufen<span class="pn" data-k="Kapitel 11"></span></li><li>Dringlichkeit: PAN PAN<span class="pn" data-k="Kapitel 12"></span></li><li>Sicherheit: SECURITE<span class="pn" data-k="Kapitel 13"></span></li><li>Routineverkehr<span class="pn" data-k="Kapitel 14"></span></li></ol></div>
+    <div class="t"><h4>Teil 4 · Englisch</h4><ol start="15"><li>Standardwendungen<span class="pn" data-k="Kapitel 15"></span></li><li>Seefunktexte zum Üben<span class="pn" data-k="Kapitel 16"></span></li></ol></div>
+    <div class="t"><h4>Teil 5 · Üben für die Prüfung</h4><ol start="17"><li>Welche Meldung passt?<span class="pn" data-k="Kapitel 17"></span></li><li>Übungsbeispiele<span class="pn" data-k="Kapitel 18"></span></li><li>Lösungen<span class="pn" data-k="Kapitel 19"></span></li><li>Wiederholungsfragen<span class="pn" data-k="Kapitel 20"></span></li></ol></div>
+    <div class="t"><h4>Anhang</h4><ol type="A"><li>Funk in Kroatien<span class="pn" data-k="Anhang A"></span></li><li>Abkürzungen<span class="pn" data-k="Anhang B"></span></li></ol></div>
+  </div>
+
+  <h3>So arbeitest du mit diesem Heft</h3>
+  <p>Das Heft folgt dem Weg, den du auch im Kurs gehst. Erst lernst du dein Gerät und die Kanäle kennen, dann die Regeln. Danach kommen die Verfahren, und die sind das Herzstück der Prüfung. Jedes Verfahren ist gleich aufgebaut: wann du es brauchst, was du am DSC-Controller einstellst, auf welchem Kanal du sprichst und der Funkspruch zum Mitsprechen.</p>
+  <p>Im praktischen Teil der Prüfung stellst du zuerst den DSC-Anruf am Controller ein und sprichst danach die Meldung. Genau das übst du mit den Beispielen in Teil 5. Für den Englischteil sind die Standardwendungen und die Seefunktexte in Teil 4 da.</p>
+  <div class="box merke"><div class="k">Merke</div><p>Grüne Kästen enthalten Prüfungswissen. Das solltest du auswendig können.</p></div>
+  <div class="box gut"><div class="k">Gut zu wissen</div><p>Graue Kästen sind Hintergrund. Hilfreich für die Praxis, aber nicht entscheidend für die Prüfung.</p></div>
+  <div class="box kroatien"><div class="k">Im Kursrevier</div><p>Blaue Kästen zeigen, wie es in Kroatien läuft.</p></div>
+</section>
+
+<!-- ============ TEIL 1 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 1</p><h1>Grundlagen</h1><p>Das System, dein Gerät und wer du im Funk bist.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 1</p>
+    <h2>GMDSS in Kürze</h2>
+    <p>GMDSS steht für Global Maritime Distress and Safety System, das weltweite Seenot- und Sicherheitsfunksystem. Die Internationale Seeschifffahrts-Organisation (IMO) hat es eingeführt, seit 1.2.1999 ist es voll in Kraft. Die Idee dahinter: Ein Notfall wird schnell und möglichst automatisch an Land gemeldet. Dort koordiniert eine Rettungsleitstelle (MRCC, Maritime Rescue Coordination Centre) die Hilfe.</p>
+
+    <h3>Seegebiete und dein Funkzeugnis</h3>
+    <table>
+      <thead><tr><th>Seegebiet</th><th>Abgedeckt durch</th><th>Reichweite etwa</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A1</strong></td><td>UKW-Küstenfunkstellen mit DSC</td><td>20 bis 30 sm vor der Küste</td></tr>
+        <tr><td>A2</td><td>Grenzwellen-Küstenfunkstellen mit DSC</td><td>rund 100 bis 150 sm</td></tr>
+        <tr><td>A3</td><td>Satellitenfunk</td><td>fast weltweit</td></tr>
+        <tr><td>A4</td><td>Kurzwelle</td><td>Polargebiete</td></tr>
+      </tbody>
+    </table>
+    <div class="box merke"><div class="k">Merke</div><p>Das SRC berechtigt dich zum Sprechfunk und DSC auf UKW. Das reicht für die Küstenfahrt im Seegebiet A1, also für fast jeden Chartertörn. Für Grenz- und Kurzwelle oder Satellitenfunk braucht es das LRC (Long Range Certificate).</p></div>
+
+    <h3>Die Bausteine des GMDSS</h3>
+    <table>
+      <thead><tr><th>Baustein</th><th>Was er tut</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UKW mit DSC</strong></td><td>Sprechfunk auf Kanal 16 und digitaler Selektivruf auf Kanal 70. Dein wichtigstes Werkzeug.</td></tr>
+        <tr><td><strong>EPIRB</strong><br><small>Seenotfunkbake</small></td><td>Sendet im Notfall auf 406 MHz an die Satelliten des Cospas-Sarsat-Systems, mit Schiffskennung und, wenn eingebaut, GPS-Position. Löst schwimmend selbst aus oder wird von Hand aktiviert. Ein zusätzliches Signal auf 121,5 MHz dient nur den Rettern zur Peilung im Nahbereich.</td></tr>
+        <tr><td><strong>SART</strong><br><small>Radartransponder</small></td><td>Antwortet auf Radarsignale (9 GHz) und erscheint auf dem Radarschirm als Kette aus 12 Punkten. Die Kette zeigt vom Bildschirmmittelpunkt weg, der erste Punkt liegt beim SART.</td></tr>
+        <tr><td><strong>AIS-SART und AIS-MOB</strong></td><td>Senden ihre Position über AIS. Sie erscheinen als Symbol auf Plotter und AIS-Gerät. MOB-Sender an der Rettungsweste sind auf Yachten heute verbreitet, viele lösen zusätzlich einen DSC-Alarm aus.</td></tr>
+        <tr><td><strong>NAVTEX</strong></td><td>Empfänger für Warnungen und Wetter als Text, auf 518 kHz in Englisch und auf 490 kHz in der Landessprache.</td></tr>
+        <tr><td><strong>Satellitenfunk</strong></td><td>Inmarsat und Iridium. Für Yachten im Seegebiet A1 nicht vorgeschrieben.</td></tr>
+      </tbody>
+    </table>
+    <div class="box merke"><div class="k">Merke</div><p>Siehst du auf dem Radar eine Kette aus 12 Punkten, sendet ein SART. Dann ist jemand in Seenot und du leitest Notverkehr ein (Kapitel 9).</p></div>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Cospas-Sarsat nutzt drei Satellitenebenen: niedrige polumlaufende Satelliten, geostationäre Satelliten und Empfänger auf den Navigationssatelliten von Galileo und GPS. Ein Alarm ist damit fast sofort im MRCC, eine Bake mit GPS meldet ihre Position auf etwa 100 m genau.</p></div>
+  </div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 2</p>
+    <h2>UKW und die wichtigen Kanäle</h2>
+    <h3>Reichweite</h3>
+    <p>UKW breitet sich fast geradlinig aus. Die Antennen müssen einander sozusagen sehen können, man spricht von quasioptischer Reichweite. Deshalb hängt die Reichweite vor allem von der Antennenhöhe ab. Mit der Antenne im Masttopp erreichst du eine Küstenfunkstelle bis etwa 30 sm entfernt, denn ihre Antenne steht hoch an Land. Von Yacht zu Yacht ist es deutlich weniger. DSC kommt etwas weiter als Sprechfunk, weil das digitale Signal auch bei schwachem Empfang noch ankommt.</p>
+    <h3>Sendeleistung</h3>
+    <p>Fest eingebaute Geräte senden mit 25 Watt (Stellung HI) oder 1 Watt (LO). Handfunkgeräte schaffen meist 5 bis 6 Watt und haben wegen der niedrigen Antenne eine viel kleinere Reichweite. Im Hafen und für kurze Strecken nimmst du 1 Watt, damit du andere nicht unnötig störst.</p>
+
+    <h3>Kanäle statt Frequenzen</h3>
+    <p>Im UKW-Seefunk spricht man von Kanälen. Der Kanalplan umfasst die Kanäle 1 bis 28 und 60 bis 88. Diese Kanäle musst du kennen:</p>
+    <table>
+      <thead><tr><th class="zahl">Kanal</th><th>Wofür</th></tr></thead>
+      <tbody>
+        <tr><td class="zahl"><strong>16</strong></td><td>Not-, Dringlichkeits-, Sicherheits- und Anrufkanal (156,8 MHz). Wird an der Küste rund um die Uhr abgehört.</td></tr>
+        <tr><td class="zahl"><strong>70</strong></td><td>Nur DSC: Notalarme und digitale Anrufe. Auf Kanal 70 wird nie gesprochen.</td></tr>
+        <tr><td class="zahl"><strong>06</strong></td><td>Schiff-Schiff, auch für Such- und Rettungseinsätze mit Flugzeugen. In der Prüfung der Arbeitskanal bei PAN PAN.</td></tr>
+        <tr><td class="zahl"><strong>13</strong></td><td>Sicherheit der Schifffahrt, Schiff-Schiff. In der Prüfung der Arbeitskanal bei SECURITE.</td></tr>
+        <tr><td class="zahl"><strong>72, 69</strong></td><td>Schiff-Schiff für Sportboote, zum Beispiel zwischen den Yachten einer Flottille.</td></tr>
+        <tr><td class="zahl">10</td><td>Such- und Rettungsverkehr mit Luftfahrzeugen.</td></tr>
+      </tbody>
+    </table>
+    <div class="box merke"><div class="k">Merke</div><p>16 für Not und Anruf, 70 nur DSC, 06 für PAN PAN, 13 für SECURITE, 72 und 69 für die Yacht nebenan.</p></div>
+    <div class="box kroatien"><div class="k">Im Kursrevier</div><p>Viele kroatische Marinas hören auf Kanal 17 oder einem eigenen Kanal. Welcher es ist, steht im Hafenhandbuch. Dann musst du Kanal 16 nicht belegen.</p></div>
+  </div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 3</p>
+    <h2>Das Funkgerät</h2>
+    <p>Eine UKW-Anlage besteht aus dem Gerät mit Bedienteil, dem Mikrofon oder Handhörer, der Antenne und der Stromversorgung. Jedes Modell sieht etwas anders aus, die wichtigen Bedienelemente gibt es aber überall.</p>
+    <table>
+      <thead><tr><th>Taste</th><th>Funktion</th></tr></thead>
+      <tbody>
+        <tr><td><strong>POWER</strong></td><td>Gerät ein und aus.</td></tr>
+        <tr><td><strong>VOL</strong></td><td>Lautstärke. Wirkt nur auf den Lautsprecher, nicht auf den Handhörer.</td></tr>
+        <tr><td><strong>SQL</strong></td><td>Rauschsperre (Squelch). Damit prüfst du, ob der Kanal frei ist.</td></tr>
+        <tr><td><strong>CH</strong></td><td>Kanalwahl, mit Drehknopf oder Tasten.</td></tr>
+        <tr><td><strong>HI/LO</strong></td><td>Sendeleistung 25 Watt oder 1 Watt.</td></tr>
+        <tr><td><strong>16</strong></td><td>Springt sofort auf Kanal 16, egal welcher Kanal eingestellt ist.</td></tr>
+        <tr><td><strong>DUAL</strong></td><td>Überwacht zwei Kanäle im Wechsel, einer davon ist immer Kanal 16.</td></tr>
+        <tr><td><strong>DISTRESS</strong></td><td>Rote Taste unter einer Klappe. Löst den DSC-Notalarm aus (Kapitel 8).</td></tr>
+        <tr><td><strong>Sprechtaste</strong></td><td>Am Mikrofon. Gedrückt wird gesendet, losgelassen wird empfangen.</td></tr>
+      </tbody>
+    </table>
+    <h3>In sechs Schritten senden</h3>
+    <ol class="schritte">
+      <li>Gerät einschalten.</li>
+      <li>Kanal einstellen.</li>
+      <li>Rauschsperre aufdrehen. Rauscht es, ist der Kanal frei. Dann zurückdrehen, bis das Rauschen gerade verschwindet. Rauscht es nicht, sendet gerade jemand: Finger weg von der Sprechtaste.</li>
+      <li>Lautstärke einstellen.</li>
+      <li>Sendeleistung wählen.</li>
+      <li>Sprechtaste drücken, sprechen, mit OVER enden und die Taste sofort loslassen.</li>
+    </ol>
+    <div class="box merke"><div class="k">Merke</div><p>Beim Abnehmen des Mikrofons nicht schon die Sprechtaste drücken. Sonst sendest du ein leeres Signal und blockierst den Kanal für alle.</p></div>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Im Kurs übst du an einem Simulator. Er funktioniert wie ein echtes Gerät, einige Nebenfunktionen fehlen aber. Dein Ausbilder zeigt dir die Unterschiede. Sportboote haben meist einen DSC-Controller der Klasse D. Handfunkgeräte mit DSC sind Klasse H.</p></div>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Zum Funken brauchst du zwei Dinge: dein Funkzeugnis (das SRC) und für das Schiff eine Bewilligung der Schiffsfunkstelle mit Rufzeichen und MMSI. Auf Charteryachten liegt sie an Bord. Für die eigene Yacht ist in Österreich das Fernmeldebüro zuständig, Kontakt unter fb.gv.at.</p></div>
+  </div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 4</p>
+    <h2>Schiffsname, Rufzeichen, MMSI</h2>
+    <p>Wer funkt, muss erkennbar sein. Deine Funkstelle hat drei Kennungen:</p>
+    <table>
+      <thead><tr><th>Kennung</th><th>Beispiel</th><th>Wofür</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Schiffsname</strong></td><td>NIKA</td><td>Wird im Sprechfunk genannt, meist dreimal.</td></tr>
+        <tr><td><strong>Rufzeichen</strong><br><small>Callsign</small></td><td>OE 1234</td><td>Wird einmal buchstabiert. Die ersten Zeichen zeigen das Land: OE Österreich, 9A Kroatien, D Deutschland.</td></tr>
+        <tr><td><strong>MMSI</strong></td><td>203 123 456</td><td>Neunstellige Rufnummer für DSC. Wird im Notfall mitgesprochen.</td></tr>
+      </tbody>
+    </table>
+    <h3>So ist die MMSI aufgebaut</h3>
+    <p>Die ersten drei Ziffern heißen MID (Maritime Identification Digits) und nennen das Land. Österreich hat 203, Kroatien 238, Italien 247, Deutschland 211 und 218.</p>
+    <table>
+      <thead><tr><th>Funkstelle</th><th>Aufbau</th><th>Beispiel</th></tr></thead>
+      <tbody>
+        <tr><td>Schiff</td><td>MID + 6 Ziffern</td><td class="zahl">203 123 456</td></tr>
+        <tr><td>Küstenfunkstelle</td><td>00 + MID + 4 Ziffern</td><td class="zahl">00 238 0100 (Split Radio)</td></tr>
+        <tr><td>Gruppe</td><td>0 + MID + 5 Ziffern</td><td class="zahl">0 203 12345</td></tr>
+      </tbody>
+    </table>
+    <div class="box merke"><div class="k">Merke</div><p>Neun Stellen. Zwei Nullen vorne: Küstenfunkstelle. Eine Null vorne: Gruppe. Keine Null: Schiff. Die MMSI sprichst du in Dreiergruppen: "two zero three, one two three, four five six".</p></div>
+    <div class="box gut"><div class="k">Tipp vom Ausbilder</div><p>Schreib Schiffsname, Rufzeichen (buchstabiert) und MMSI auf einen Zettel neben das Funkgerät. Im Notfall liest du nur noch ab.</p></div>
+  </div>
+</section>
+
+<!-- ============ TEIL 2 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 2</p><h1>Funkverkehr</h1><p>Wie man spricht, was Vorrang hat und wie der DSC-Anruf funktioniert.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 5</p>
+    <h2>Buchstabieren, Zahlen, Position, Zeit</h2>
+    <h3>Internationale Buchstabiertafel</h3>
+    <table>
+      <tbody>
+        <tr><td><b>A</b> Alfa</td><td><b>B</b> Bravo</td><td><b>C</b> Charlie</td><td><b>D</b> Delta</td><td><b>E</b> Echo</td><td><b>F</b> Foxtrot</td><td><b>G</b> Golf</td></tr>
+        <tr><td><b>H</b> Hotel</td><td><b>I</b> India</td><td><b>J</b> Juliett</td><td><b>K</b> Kilo</td><td><b>L</b> Lima</td><td><b>M</b> Mike</td><td><b>N</b> November</td></tr>
+        <tr><td><b>O</b> Oscar</td><td><b>P</b> Papa</td><td><b>Q</b> Quebec</td><td><b>R</b> Romeo</td><td><b>S</b> Sierra</td><td><b>T</b> Tango</td><td><b>U</b> Uniform</td></tr>
+        <tr><td><b>V</b> Victor</td><td><b>W</b> Whiskey</td><td><b>X</b> X-Ray</td><td><b>Y</b> Yankee</td><td><b>Z</b> Zulu</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p>Ein Wort kündigst du mit "I spell" an: "Nika, I spell November India Kilo Alfa".</p>
+
+    <h3>Zahlen</h3>
+    <ul>
+      <li>Ziffern einzeln sprechen: 150 ist "one five zero", 2,5 ist "two decimal five" oder "two point five".</li>
+      <li>Lange Zahlen in Zweiergruppen, die MMSI in Dreiergruppen.</li>
+      <li>Entfernungen immer mit Einheit: nautical miles oder cables. Geschwindigkeit in knots.</li>
+    </ul>
+
+    <h3>Position</h3>
+    <p>Die Breite hat zwei Stellen, die Länge immer drei:</p>
+    <div class="spruch"><div class="kopf"><strong>43° 28,5' N 015° 57,6' E</strong></div><ol>
+      <li>four three degrees two eight decimal five minutes north</li>
+      <li>zero one five degrees five seven decimal six minutes east</li>
+    </ol></div>
+    <p>Kennst du die Koordinaten nicht, nennst du Peilung und Abstand von einer bekannten Landmarke: "two seven zero degrees true from Rogoznica lighthouse, two nautical miles". Die Peilung gibst du dabei immer von der Landmarke aus an.</p>
+
+    <h3>Uhrzeit</h3>
+    <p>Im Funk gilt immer UTC, die Weltzeit, vierstellig im 24-Stunden-Format. Kroatien und Österreich sind im Winter eine Stunde vor UTC (MEZ = UTC + 1), im Sommer zwei Stunden (MESZ = UTC + 2).</p>
+    <div class="box merke"><div class="k">Merke</div><p>Von MESZ zwei Stunden abziehen, von MEZ eine Stunde. 1430 MESZ ist 1230 UTC. Aufpassen um Mitternacht: 0015 MESZ ist 2215 UTC am Vortag.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 6</p>
+    <h2>Die Regeln im Funkverkehr</h2>
+    <h3>Rangfolge</h3>
+    <table>
+      <thead><tr><th>Rang</th><th>Verkehr</th><th>Zeichen</th><th>Kurz gesagt</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Notverkehr</strong></td><td><strong>MAYDAY</strong></td><td>Leben in unmittelbarer Gefahr</td></tr>
+        <tr><td>2</td><td><strong>Dringlichkeitsverkehr</strong></td><td><strong>PAN PAN</strong></td><td>Ernste Lage, aber noch keine unmittelbare Gefahr</td></tr>
+        <tr><td>3</td><td><strong>Sicherheitsverkehr</strong></td><td><strong>SECURITE</strong></td><td>Warnung für die Schifffahrt</td></tr>
+        <tr><td>4</td><td>Routineverkehr</td><td>kein Zeichen</td><td>Alles andere</td></tr>
+      </tbody>
+    </table>
+    <p>Vor jeder Aussendung vergewisserst du dich, dass du keinen Verkehr mit höherem Rang störst.</p>
+
+    <h3>Die drei Funkerregeln</h3>
+    <ol class="schritte">
+      <li><strong>Erst hören, dann senden.</strong> Laufender Verkehr wird nicht gestört.</li>
+      <li><strong>Keine Aussendung ohne Namen.</strong> Jede Aussendung nennt Schiffsname oder Rufzeichen, auch ein Test.</li>
+      <li><strong>Keine unnötigen Aussendungen.</strong> Kurz halten, die Kanäle sind oft voll.</li>
+    </ol>
+
+    <div class="box merke"><div class="k">Merke</div>
+      <ul>
+        <li>Anrufe auf Kanal 16 dauern höchstens eine Minute. Notmeldungen sind ausgenommen.</li>
+        <li>Einen unbeantworteten Anruf darfst du frühestens nach drei Minuten wiederholen.</li>
+        <li>Ein Test dauert höchstens 10 Sekunden, mit dem Wort "Test", dem Rufzeichen und kleiner Leistung.</li>
+        <li>Vor einer Notmeldung musst du nicht prüfen, ob Kanal 16 frei ist. Bei allen anderen Meldungen schon.</li>
+        <li>Not-, Dringlichkeits- und Sicherheitsmeldungen ordnet nur der Schiffsführer an.</li>
+      </ul>
+    </div>
+    <p>Die Funkdisziplin wird überwacht. Verstöße können bis zum Entzug des Funkzeugnisses führen.</p>
+  </div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 7</p>
+    <h2>Der DSC-Anruf</h2>
+    <p>DSC (Digital Selective Calling) ist der digitale Selektivruf auf Kanal 70. Ein DSC-Anruf klingelt bei der gerufenen Funkstelle, zeigt deine MMSI an und stellt den Kanal ein. Die eigentliche Meldung sprichst du danach im Sprechfunk. Die einzige Ausnahme ist der Notalarm: Er trägt die wichtigsten Angaben schon selbst, nämlich MMSI, Position, Uhrzeit und Art des Notfalls.</p>
+    <h3>Drei Dinge stellst du ein</h3>
+    <ol class="schritte">
+      <li><strong>Anruftyp:</strong> an eine bestimmte Funkstelle (Individual Call) oder an alle (All Ships Call).</li>
+      <li><strong>Kategorie:</strong> Distress, Urgency, Safety oder Routine.</li>
+      <li><strong>Arbeitskanal:</strong> auf dem danach gesprochen wird.</li>
+    </ol>
+    <table>
+      <thead><tr><th>Kategorie</th><th>Verkehr</th><th>Arbeitskanal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Distress</strong></td><td>Not (MAYDAY), über die Distress-Taste</td><td>16</td></tr>
+        <tr><td><strong>Urgency</strong></td><td>Dringlichkeit (PAN PAN)</td><td>16, lange Meldungen 06</td></tr>
+        <tr><td><strong>Safety</strong></td><td>Sicherheit (SECURITE)</td><td>Ankündigung 16, Meldung 13</td></tr>
+        <tr><td><strong>Routine</strong></td><td>Alles andere</td><td>72 oder 69</td></tr>
+      </tbody>
+    </table>
+    <div class="box merke"><div class="k">Merke</div><p>Den Arbeitskanal wählst du nur bei Anrufen an alle oder an ein Schiff. Rufst du eine Küstenfunkstelle, gibt sie den Kanal in ihrer Bestätigung vor.</p></div>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Dein DSC-Controller meldet Anrufe, die dich betreffen, auch wenn niemand am Gerät sitzt. Lass Kanal 16 auf See trotzdem eingeschaltet. So hörst du auch Schiffe ohne DSC.</p></div>
+  </div>
+</section>
+
+<!-- ============ TEIL 3 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 3</p><h1>Die Verfahren</h1><p>Das Herzstück der Prüfung. Jedes Verfahren mit DSC-Einstellung, Kanal und Funkspruch.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 8</p>
+    <h2>Notverkehr: MAYDAY</h2>
+    <div class="blick">
+      <div><span>Wann</span>Unmittelbare Gefahr für Menschen oder Schiff</div>
+      <div><span>DSC</span><b>Distress-Taste</b></div>
+      <div><span>Kanal</span><b>16</b></div>
+      <div><span>Zeichen</span><b>MAYDAY</b></div>
+    </div>
+    <p>MAYDAY ist das Notzeichen. Es kommt vom französischen "m'aidez", helft mir, und wird "mädeh" gesprochen. Du funkst MAYDAY, wenn Schiff oder Menschen in unmittelbarer Gefahr sind und sofort Hilfe brauchen. Dazu zählen auch Mann über Bord, ein Piratenüberfall und eine lebensgefährliche Verletzung oder Erkrankung.</p>
+
+    <h3>Schritt 1: DSC-Notalarm</h3>
+    <ol class="schritte">
+      <li>Wenn Zeit ist, im Menü die Art des Notfalls wählen. Sonst geht der Alarm als "Undesignated" raus.</li>
+      <li>Klappe öffnen und die Distress-Taste gedrückt halten, bis das Gerät sendet (meist 3 bis 5 Sekunden).</li>
+      <li>Das Gerät schaltet danach selbst auf Kanal 16. Ohne Bestätigung wiederholt es den Alarm alle 3,5 bis 4,5 Minuten.</li>
+    </ol>
+    <table>
+      <thead><tr><th>Art des Notfalls</th><th>Im Gerät</th></tr></thead>
+      <tbody>
+        <tr><td>Ohne Angabe</td><td>Undesignated</td></tr>
+        <tr><td>Feuer, Explosion</td><td>Fire, Explosion</td></tr>
+        <tr><td>Wassereinbruch</td><td>Flooding</td></tr>
+        <tr><td>Kollision</td><td>Collision</td></tr>
+        <tr><td>Grundberührung</td><td>Grounding</td></tr>
+        <tr><td>Schlagseite, Kentergefahr</td><td>Listing, in danger of capsizing</td></tr>
+        <tr><td>Sinken</td><td>Sinking</td></tr>
+        <tr><td>Manövrierunfähig, treibend</td><td>Disabled and adrift</td></tr>
+        <tr><td>Schiff wird verlassen</td><td>Abandoning ship</td></tr>
+        <tr><td>Piratenüberfall</td><td>Piracy, armed robbery</td></tr>
+        <tr><td>Mann über Bord</td><td>Man overboard</td></tr>
+        <tr><td>EPIRB hat ausgelöst</td><td>EPIRB emission</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Schritt 2: Notmeldung auf Kanal 16</h3>
+    <div class="spruch"><div class="kopf"><strong>Notmeldung</strong><span>DSC: Distress-Taste</span><span>Kanal 16</span></div><ol>
+      <li>MAYDAY MAYDAY MAYDAY</li>
+      <li>THIS IS</li>
+      <li><em>[Schiffsname]</em> <em>[Schiffsname]</em> <em>[Schiffsname]</em></li>
+      <li><em>[Rufzeichen buchstabiert]</em> <em>[MMSI]</em></li>
+      <li>MAYDAY</li>
+      <li><em>[Schiffsname]</em> <em>[Rufzeichen]</em> <em>[MMSI]</em></li>
+      <li>POSITION <em>[Breite und Länge oder Peilung und Abstand]</em></li>
+      <li><em>[Art des Notfalls]</em></li>
+      <li><em>[Art der erbetenen Hilfe]</em></li>
+      <li><em>[weitere Angaben, z. B. Personen an Bord]</em></li>
+      <li>OVER</li>
+    </ol></div>
+
+    <h3>Schritt 3: Warten und wiederholen</h3>
+    <p>Bleibt die Antwort aus, darfst du die Notmeldung jederzeit wiederholen und jeden anderen Kanal nutzen, um auf dich aufmerksam zu machen.</p>
+
+    <h3>Wer bestätigt?</h3>
+    <p>Einen DSC-Notalarm bestätigt grundsätzlich eine Küstenfunkstelle, und zwar per DSC. Die Rettungsleitstelle (MRCC) übernimmt dann die Leitung, vor Ort führt ein On-Scene-Commander die Suche.</p>
+    <p>Empfängst du als Yacht einen Notalarm, bestätigst du ihn nicht per DSC. Du hörst auf Kanal 16 mit und wartest, bis die Küstenfunkstelle bestätigt hat und der Havarist seine Notmeldung gesprochen hat. Kannst du helfen, bestätigst du im Sprechfunk:</p>
+    <div class="spruch"><div class="kopf"><strong>Notmeldung bestätigen</strong><span>DSC: keiner</span><span>Kanal 16</span></div><ol>
+      <li>MAYDAY</li>
+      <li><em>[Name, Rufzeichen oder MMSI des Havaristen]</em></li>
+      <li>THIS IS</li>
+      <li><em>[eigener Schiffsname]</em> <em>[Rufzeichen]</em></li>
+      <li>RECEIVED MAYDAY</li>
+      <li>OVER</li>
+    </ol></div>
+    <div class="box merke"><div class="k">Merke</div>
+      <ul>
+        <li>DSC-Notalarm über die Distress-Taste, dann Notmeldung auf Kanal 16.</li>
+        <li>Yachten bestätigen nie per DSC, nur im Sprechfunk und erst nach der Küstenfunkstelle.</li>
+        <li>Einen Notruf zu ignorieren ist verboten. Jeder Schiffsführer ist zur Hilfe auf See verpflichtet.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 9</p>
+    <h2>Notruf weitergeben: MAYDAY RELAY</h2>
+    <div class="blick">
+      <div><span>Wann</span>Fremder Notfall, den sonst niemand meldet</div>
+      <div><span>DSC</span><b>Distress Relay</b>, an alle oder an Küstenfunkstelle</div>
+      <div><span>Kanal</span><b>16</b></div>
+      <div><span>Zeichen</span><b>MAYDAY RELAY</b></div>
+    </div>
+    <p>Du gibst einen Notruf weiter, wenn</p>
+    <ul>
+      <li>du ihn gehört hast, selbst nicht helfen kannst und niemand ihn bestätigt hat,</li>
+      <li>der Funkkontakt zum Havaristen abgerissen ist,</li>
+      <li>du einen Notfall beobachtest, zum Beispiel rote Raketen. Dann musst du annehmen, dass das Schiff selbst nicht funken kann.</li>
+    </ul>
+    <p>Die Meldung des Havaristen gibst du wörtlich weiter.</p>
+    <div class="spruch"><div class="kopf"><strong>Notruf gehört</strong><span>DSC: Distress Relay</span><span>Kanal 16</span></div><ol>
+      <li>MAYDAY RELAY MAYDAY RELAY MAYDAY RELAY</li>
+      <li>ALL STATIONS ALL STATIONS ALL STATIONS</li>
+      <li>THIS IS</li>
+      <li><em>[eigener Schiffsname dreimal]</em> <em>[Rufzeichen]</em> <em>[MMSI]</em></li>
+      <li>AT <em>[Uhrzeit]</em> UTC ON CHANNEL <em>[Kanal]</em> FOLLOWING RECEIVED</li>
+      <li>MAYDAY</li>
+      <li><em>[Name, Rufzeichen, MMSI des Havaristen]</em></li>
+      <li>POSITION <em>[Position]</em></li>
+      <li><em>[Art des Notfalls]</em> <em>[erbetene Hilfe]</em> <em>[weitere Angaben]</em></li>
+      <li>OVER</li>
+    </ol></div>
+    <div class="spruch"><div class="kopf"><strong>Notfall beobachtet</strong><span>DSC: Distress Relay</span><span>Kanal 16</span></div><ol>
+      <li>MAYDAY RELAY MAYDAY RELAY MAYDAY RELAY</li>
+      <li>ALL STATIONS ALL STATIONS ALL STATIONS</li>
+      <li>THIS IS</li>
+      <li><em>[eigener Schiffsname dreimal]</em> <em>[Rufzeichen]</em> <em>[MMSI]</em></li>
+      <li>AT <em>[Uhrzeit]</em> UTC FOLLOWING OBSERVED</li>
+      <li><em>[Beobachtung, z. B. red rockets]</em></li>
+      <li>MAYDAY</li>
+      <li><em>[Beschreibung des Schiffs: Art, Farbe]</em></li>
+      <li>POSITION <em>[Position oder Peilung und Abstand]</em></li>
+      <li>OVER</li>
+    </ol></div>
+    <div class="box merke"><div class="k">Merke</div><p>Ein Notruf, den schon jemand bestätigt hat, wird nicht weitergegeben. Notier dir sofort Uhrzeit und Wortlaut, wenn du einen Notruf hörst.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 10</p>
+    <h2>Funkstille und Ende des Notverkehrs</h2>
+    <p>Solange Notverkehr läuft, ist Kanal 16 für alle anderen gesperrt. Laufende Gespräche werden sofort beendet. Für diese Meldungen gibt es keinen DSC-Anruf vorher.</p>
+    <table>
+      <thead><tr><th>Ausdruck</th><th>Gesprochen</th><th>Bedeutung</th><th>Wer sagt es?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SILENCE MAYDAY</strong></td><td>ßilaanß mädeh</td><td>Funkstille!</td><td>Leitstelle oder Havarist</td></tr>
+        <tr><td><strong>SILENCE DISTRESS</strong></td><td>ßilaanß dißtreß</td><td>Funkstille!</td><td>Jede andere Funkstelle</td></tr>
+        <tr><td><strong>PRUDENCE</strong></td><td>prüdaanß</td><td>Eingeschränkter Funkbetrieb wieder erlaubt</td><td>Leitstelle</td></tr>
+        <tr><td><strong>SILENCE FINI</strong></td><td>ßilaanß finih</td><td>Notverkehr beendet</td><td>Leitstelle</td></tr>
+      </tbody>
+    </table>
+    <div class="spruch"><div class="kopf"><strong>Ende des Notverkehrs (Leitstelle)</strong><span>DSC: keiner</span><span>Kanal 16</span></div><ol>
+      <li>MAYDAY</li>
+      <li>ALL STATIONS ALL STATIONS ALL STATIONS</li>
+      <li>THIS IS <em>[Name der Leitstelle, z. B. MRCC Rijeka]</em></li>
+      <li><em>[Uhrzeit]</em> UTC</li>
+      <li><em>[Name, Rufzeichen, MMSI des Havaristen]</em></li>
+      <li>SILENCE FINI <em>(bzw. PRUDENCE)</em></li>
+    </ol></div>
+    <div class="box merke"><div class="k">Merke</div><p>SILENCE MAYDAY und SILENCE DISTRESS: Ruhe. PRUDENCE: vorsichtig wieder funken. SILENCE FINI: Notverkehr vorbei.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 11</p>
+    <h2>Fehlalarm widerrufen</h2>
+    <p>Ein großer Teil aller DSC-Notalarme sind Fehlalarme. Trotzdem läuft jedes Mal eine Rettungsaktion an. Hast du versehentlich gedrückt, widerrufst du sofort:</p>
+    <ol class="schritte">
+      <li>Am Gerät abbrechen. Aktuelle Geräte haben dafür eine Abbruch-Funktion im Menü (Cancel). Gerät nicht einfach ausschalten.</li>
+      <li>Auf Kanal 16 im Sprechfunk widerrufen, ohne das Wort MAYDAY.</li>
+    </ol>
+    <div class="spruch"><div class="kopf"><strong>Widerruf</strong><span>DSC: Alarm am Gerät abbrechen</span><span>Kanal 16</span></div><ol>
+      <li>ALL STATIONS ALL STATIONS ALL STATIONS</li>
+      <li>THIS IS</li>
+      <li><em>[Schiffsname dreimal]</em> <em>[Rufzeichen]</em> <em>[MMSI]</em></li>
+      <li>POSITION <em>[Position]</em></li>
+      <li>CANCEL MY DISTRESS ALERT OF <em>[Datum]</em> <em>[Uhrzeit]</em> UTC</li>
+      <li>MASTER <em>[Name des Schiffsführers]</em></li>
+      <li><em>[Schiffsname]</em> <em>[Rufzeichen]</em> <em>[MMSI]</em> <em>[Datum, Uhrzeit UTC]</em></li>
+      <li>OVER</li>
+    </ol></div>
+    <div class="box merke"><div class="k">Merke</div><p>Kein MAYDAY beim Widerruf, es ist ja kein Notfall. Die Kosten einer schon gestarteten Rettungsaktion können Eigner oder Schiffsführer treffen, über die MMSI bist du schnell gefunden.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 12</p>
+    <h2>Dringlichkeit: PAN PAN</h2>
+    <div class="blick">
+      <div><span>Wann</span>Ernste Lage, noch keine unmittelbare Lebensgefahr</div>
+      <div><span>DSC</span><b>Urgency</b>, an alle oder an Küstenfunkstelle</div>
+      <div><span>Kanal</span><b>16</b>, lange Meldung <b>06</b></div>
+      <div><span>Zeichen</span><b>PAN PAN</b></div>
+    </div>
+    <p>PAN PAN (gesprochen "pann pann", vom französischen "la panne") funkst du, wenn die Sicherheit einer Person oder des Schiffs betroffen ist, aber noch keine unmittelbare Gefahr besteht. Typisch sind Motorausfall mit Schleppbedarf, Ruderbruch oder ein Crewmitglied, das dringend ärztliche Hilfe braucht.</p>
+    <ul>
+      <li>Kurze Meldungen bis eine Minute dürfen ganz auf Kanal 16 laufen.</li>
+      <li>Lange Meldungen, funkärztliche Beratung und Wiederholungen gehören auf einen Arbeitskanal. In der Prüfung ist das Kanal 06.</li>
+      <li>Nur wer die Meldung absetzt, sagt PAN PAN. Wer antwortet, sagt es nicht.</li>
+      <li>Brauchst du ärztlichen Rat, rufst du mit PAN PAN eine Küstenfunkstelle. Sie verbindet dich mit einem Arzt.</li>
+    </ul>
+    <div class="spruch"><div class="kopf"><strong>Dringlichkeitsmeldung</strong><span>DSC: All Ships Call, Urgency</span><span>Kanal 16, dann 06</span></div><ol>
+      <li>PAN PAN PAN PAN PAN PAN</li>
+      <li>ALL STATIONS ALL STATIONS ALL STATIONS</li>
+      <li>THIS IS</li>
+      <li><em>[Schiffsname dreimal]</em> <em>[Rufzeichen]</em> <em>[MMSI]</em></li>
+      <li>POSITION <em>[Position]</em></li>
+      <li><em>[Was ist passiert?]</em></li>
+      <li><em>[Welche Hilfe wird gebraucht?]</em></li>
+      <li>OVER</li>
+    </ol></div>
+    <p>Hat sich die Lage erledigt, hebst du die Meldung auf dem Kanal der ersten Meldung auf:</p>
+    <div class="spruch"><div class="kopf"><strong>Dringlichkeit aufheben</strong><span>DSC: keiner</span><span>Kanal der ersten Meldung</span></div><ol>
+      <li>PAN PAN PAN PAN PAN PAN</li>
+      <li>ALL STATIONS ALL STATIONS ALL STATIONS</li>
+      <li>THIS IS</li>
+      <li><em>[Schiffsname dreimal]</em> <em>[Rufzeichen]</em> <em>[MMSI]</em></li>
+      <li>CANCEL MY URGENCY MESSAGE OF <em>[Uhrzeit]</em> UTC</li>
+      <li>OVER</li>
+    </ol></div>
+    <div class="box gut"><div class="k">Tipp vom Ausbilder</div><p>Lieber früh PAN PAN als spät MAYDAY. Wer bei Motorausfall vor einer Leeküste rechtzeitig funkt, bekommt Hilfe, bevor es eng wird.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 13</p>
+    <h2>Sicherheit: SECURITE</h2>
+    <div class="blick">
+      <div><span>Wann</span>Warnung für die Schifffahrt</div>
+      <div><span>DSC</span><b>Safety</b>, an alle</div>
+      <div><span>Kanal</span>ankündigen <b>16</b>, senden <b>13</b></div>
+      <div><span>Zeichen</span><b>SECURITE</b></div>
+    </div>
+    <p>SECURITE (gesprochen "ßehküriteh") kündigt eine wichtige nautische Warnung oder Wetterwarnung an. Meist senden Küstenfunkstellen. Als Yacht funkst du SECURITE zum Beispiel bei einem treibenden Container, einem Baumstamm oder einer Tonne, die nicht mehr an ihrem Platz ist.</p>
+    <div class="spruch"><div class="kopf"><strong>Ankündigung</strong><span>DSC: All Ships Call, Safety</span><span>Kanal 16</span></div><ol>
+      <li>SECURITE SECURITE SECURITE</li>
+      <li>ALL STATIONS ALL STATIONS ALL STATIONS</li>
+      <li>THIS IS</li>
+      <li><em>[Schiffsname dreimal]</em> <em>[Rufzeichen]</em> <em>[MMSI]</em></li>
+      <li>TO SEND, I CHANGE TO CHANNEL 13</li>
+      <li>OVER</li>
+    </ol></div>
+    <div class="spruch"><div class="kopf"><strong>Meldung</strong><span>DSC: keiner</span><span>Kanal 13</span></div><ol>
+      <li>SECURITE SECURITE SECURITE</li>
+      <li>ALL STATIONS ALL STATIONS ALL STATIONS</li>
+      <li>THIS IS</li>
+      <li><em>[Schiffsname dreimal]</em> <em>[Rufzeichen]</em> <em>[MMSI]</em></li>
+      <li><em>[Text der Warnung mit Position]</em></li>
+      <li>OVER</li>
+    </ol></div>
+    <p>Hast du nur auf einem Schiff-Schiff-Kanal gewarnt, gibst du die Meldung auch an die nächste Küstenfunkstelle weiter. Sie hört diese Kanäle nicht ab, verbreitet die Warnung aber und informiert die zuständige Behörde.</p>
+
+    <h3>Kurzanruf bei laufendem Notverkehr</h3>
+    <p>Läuft auf Kanal 16 gerade Notverkehr, darfst du eine dringende Meldung oder eine Warnung nur in einer Pause kurz ankündigen. Die Meldung selbst sprichst du dann auf dem Arbeitskanal. Kein DSC-Anruf.</p>
+    <div class="zwei">
+      <div class="spruch"><div class="kopf"><strong>Dringlichkeit</strong><span>Kanal 16</span></div><ol><li>PAN PAN</li><li>THIS IS <em>[Name]</em> <em>[Rufzeichen]</em></li><li>I CHANGE TO CHANNEL 06</li></ol></div>
+      <div class="spruch"><div class="kopf"><strong>Sicherheit</strong><span>Kanal 16</span></div><ol><li>SECURITE</li><li>THIS IS <em>[Name]</em> <em>[Rufzeichen]</em></li><li>I CHANGE TO CHANNEL 13</li></ol></div>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 14</p>
+    <h2>Routineverkehr</h2>
+    <h3>So ist ein Anruf aufgebaut</h3>
+    <table>
+      <thead><tr><th>Teil</th><th>Standardanruf (3:3)</th><th>Kurzer Anruf (1:2)</th></tr></thead>
+      <tbody>
+        <tr><td>Name der gerufenen Station</td><td>dreimal</td><td>einmal</td></tr>
+        <tr><td>Rufzeichen der gerufenen Station (bei Schiffen)</td><td>einmal</td><td>einmal</td></tr>
+        <tr><td>THIS IS (Hier ist)</td><td>einmal</td><td>einmal</td></tr>
+        <tr><td>Eigener Name</td><td>dreimal</td><td>zweimal</td></tr>
+        <tr><td>Eigenes Rufzeichen</td><td>einmal</td><td>einmal</td></tr>
+        <tr><td>Grund und Kanalvorschlag (nur bei Schiffen)</td><td colspan="2">einmal, dann OVER</td></tr>
+      </tbody>
+    </table>
+    <p>Den kurzen Anruf nimmst du bei guter Verbindung. Anrufe an alle Funkstellen werden nie verkürzt.</p>
+    <div class="spruch"><div class="kopf"><strong>Andere Yacht anrufen</strong><span>DSC: optional Individual Call, Routine</span><span>Kanal 16, dann 72</span></div><ol>
+      <li>MISTRAL MISTRAL MISTRAL <em>[Rufzeichen]</em></li>
+      <li>THIS IS</li>
+      <li>NIKA NIKA NIKA <em>[Rufzeichen]</em></li>
+      <li>I HAVE A MESSAGE FOR YOU, I PROPOSE CHANNEL 72</li>
+      <li>OVER</li>
+      <li class="antwort">NIKA NIKA NIKA</li>
+      <li>THIS IS</li>
+      <li>MISTRAL MISTRAL MISTRAL <em>[Rufzeichen]</em></li>
+      <li>CHANNEL 72</li>
+      <li>OVER</li>
+    </ol></div>
+    <p>Danach schalten beide auf 72 um und sprechen, sobald der Kanal frei ist. Dort reicht es, die Namen einmal zu nennen.</p>
+
+    <h3>Küstenfunkstellen, Häfen, Marinas</h3>
+    <ul>
+      <li>Öffentliche Küstenfunkstellen rufst du mit "Ortsname Radio", zum Beispiel "Split Radio". Sie geben den Kanal vor, du folgst ihren Anweisungen.</li>
+      <li>Häfen, Lotsen, Verkehrszentralen und Rettungsleitstellen rufst du ohne "Radio", sondern mit ihrer Funktion: "... Port", "... Pilot", "... Traffic", "... Rescue".</li>
+      <li>Marinas rufst du direkt auf ihrem Arbeitskanal, mit dem Namen der Marina.</li>
+    </ul>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Früher vermittelten Küstenfunkstellen auch Telefongespräche an Land. Das bieten heute kaum noch welche an.</p></div>
+  </div>
+</section>
+
+<!-- ============ TEIL 4 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 4</p><h1>Englisch</h1><p>Die Sprache des Seefunks, einfach und eindeutig.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 15</p>
+    <h2>Standardwendungen</h2>
+    <p>Die IMO hat einfache Standardsätze festgelegt, die Standard Marine Communication Phrases (SMCP). Sie verzichten bewusst auf schwammige Wörter wie may, might, should oder could.</p>
+    <table>
+      <thead><tr><th>Englisch</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>ALL STATIONS</td><td>An alle Funkstellen</td></tr>
+        <tr><td>THIS IS</td><td>Hier ist</td></tr>
+        <tr><td>OVER</td><td>Ich bin fertig, bitte antworten</td></tr>
+        <tr><td>STANDBY</td><td>Warten Sie</td></tr>
+        <tr><td>SAY AGAIN</td><td>Wiederholen Sie</td></tr>
+        <tr><td>I SPELL</td><td>Ich buchstabiere</td></tr>
+        <tr><td>CORRECTION</td><td>Berichtigung</td></tr>
+        <tr><td>I REQUIRE</td><td>Ich benötige</td></tr>
+        <tr><td>CHANGE TO CHANNEL ...</td><td>Wechseln Sie auf Kanal ...</td></tr>
+        <tr><td>I AM STANDBY ON CHANNEL ...</td><td>Ich bin hörbereit auf Kanal ...</td></tr>
+        <tr><td>RECEIVED MAYDAY</td><td>Notmeldung erhalten</td></tr>
+        <tr><td>FOLLOWING RECEIVED</td><td>Habe Folgendes empfangen</td></tr>
+        <tr><td>FOLLOWING OBSERVED</td><td>Habe Folgendes beobachtet</td></tr>
+        <tr><td>CANCEL MY DISTRESS ALERT OF ...</td><td>Widerrufe meinen Notalarm von ...</td></tr>
+        <tr><td>URGENCY TRAFFIC ENDED</td><td>Dringlichkeitsverkehr beendet</td></tr>
+      </tbody>
+    </table>
+    <h3>Signalwörter (Message Markers)</h3>
+    <p>Ein Signalwort am Satzanfang sagt, was folgt:</p>
+    <table>
+      <tbody>
+        <tr><td><strong>INSTRUCTION</strong></td><td>Anweisung, muss befolgt werden</td><td><strong>QUESTION</strong></td><td>Frage</td></tr>
+        <tr><td><strong>ADVICE</strong></td><td>Empfehlung</td><td><strong>ANSWER</strong></td><td>Antwort</td></tr>
+        <tr><td><strong>WARNING</strong></td><td>Warnung</td><td><strong>REQUEST</strong></td><td>Bitte, Anforderung</td></tr>
+        <tr><td><strong>INFORMATION</strong></td><td>Information</td><td><strong>INTENTION</strong></td><td>Absicht</td></tr>
+      </tbody>
+    </table>
+    <h3>Häufige Begriffe in Meldungen</h3>
+    <div class="zwei">
+      <table><tbody>
+        <tr><td>flooding</td><td>Wassereinbruch</td></tr>
+        <tr><td>not under command</td><td>manövrierunfähig</td></tr>
+        <tr><td>drifting</td><td>treibend</td></tr>
+        <tr><td>rudder broken</td><td>Ruder gebrochen</td></tr>
+        <tr><td>engine out of order</td><td>Maschine ausgefallen</td></tr>
+        <tr><td>tug assistance</td><td>Schlepphilfe</td></tr>
+        <tr><td>abandon ship</td><td>Schiff verlassen</td></tr>
+        <tr><td>life raft</td><td>Rettungsinsel</td></tr>
+      </tbody></table>
+      <table><tbody>
+        <tr><td>person overboard</td><td>Person über Bord</td></tr>
+        <tr><td>keep sharp lookout</td><td>scharf Ausschau halten</td></tr>
+        <tr><td>off station</td><td>nicht auf Position (Tonne)</td></tr>
+        <tr><td>unlit</td><td>verlöscht (Feuer)</td></tr>
+        <tr><td>gale warning</td><td>Sturmwarnung</td></tr>
+        <tr><td>true bearing</td><td>rechtweisende Peilung</td></tr>
+        <tr><td>in vicinity</td><td>in der Nähe</td></tr>
+        <tr><td>navigate with caution</td><td>vorsichtig navigieren</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 16</p>
+    <h2>Seefunktexte zum Üben</h2>
+    <p>Übersetze die Texte vom Deutschen ins Englische und zurück. (a) bedeutet Richtung Land zu See, (b) See zu Land oder Schiff zu Schiff. Die Schiffe stammen aus aller Welt, darum tragen sie fremde Rufzeichen.</p>
+    <div class="texte">
+      <div class="t">1. (a) In der Nähe der Leucht-Heultonne Humber 5 wurde ein gekentertes Rettungsfloß beobachtet. Überlebende wurden nicht gesichtet. Schiffe in dem Gebiet werden gebeten, scharf Ausschau zu halten.<br><span class="en">In vicinity of light and whistle buoy Humber 5 capsized life raft observed. Survivors were not sighted. Ships in area are requested to keep sharp lookout.</span></div>
+      <div class="t">2. (b) Seydisfjord/DFBY auf Position 61-10N 003-45E, nach einer Explosion Feuer im Motorraum, zwei Personen schwer verletzt, wir müssen das Schiff verlassen, benötigen sofortige Hilfe.<br><span class="en">Seydisfjord/DFBY in position 61-10N 003-45E, after explosion fire in engine room, two persons are seriously injured, we have to abandon the vessel, require immediate help.</span></div>
+      <div class="t">3. (b) M/S Freyburg/DCAW berichtet Mensch über Bord, um 0730 UTC zuletzt gesichtet auf Position 53-53N 008-56E. Alle Schiffe in der Nähe werden gebeten, scharf Ausschau zu halten und die Seenotleitung Bremen zu informieren.<br><span class="en">M/V Freyburg/DCAW reports person overboard, last seen in position 53-53N 008-56E at 0730 UTC. All ships in vicinity are requested to keep sharp lookout and report to Maritime Rescue Co-ordination Centre Bremen.</span></div>
+      <div class="t">4. (b) Vikingbank/DESI auf Position 54-07N 008-46E, Ruder gebrochen, treiben in rauer See auf die Sände zu, benötigen sofortige Hilfe.<br><span class="en">Vikingbank/DESI in position 54-07N 008-46E, rudder broken, drifting in rough sea towards the banks, require immediate assistance.</span></div>
+      <div class="t">5. (a) Mensch über Bord auf Position 54-12N 012-03E um 2110 UTC. Schiffe in der Nähe werden gebeten, scharf Ausschau zu halten und der Seenotleitung Bremen zu berichten.<br><span class="en">Person overboard in position 54-12N 012-03E at 2110 UTC. Ships in vicinity are requested to keep sharp lookout and to report to Maritime Rescue Co-ordination Centre Bremen.</span></div>
+      <div class="t">6. (b) M/S Kybfels/DEJM auf Position 48-28N 005-14W, habe starke Schlagseite nach Backbord. Schiffe in der Nähe bitte Position, Kurs und Geschwindigkeit für mögliche Hilfeleistung angeben.<br><span class="en">M/V Kybfels/DEJM in position 48-28N 005-14W, heavy list to port side. Ships in vicinity please indicate position, course and speed for possible assistance.</span></div>
+      <div class="t">7. (a) Rote Raketen beobachtet auf Position 55-16N 016-23E, rechtweisende Peilung 45 Grad, alle Schiffe in diesem Gebiet bitte scharf Ausschau halten und an MRCC Göteborg berichten.<br><span class="en">Red rockets observed in position 55-16N 016-23E, true bearing of 45 degrees, all ships in this area please keep sharp lookout and report to MRCC Gothenburg.</span></div>
+      <div class="t">8. (a) Sturmwarnung für Skagerrak und Kattegat, West 8 bis 9, abnehmend 7, raue See, Schauer, mäßige bis schlechte Sicht.<br><span class="en">Gale warning for Skagerrak and Kattegat, west force 8 to 9, decreasing to force 7, rough sea, showers, moderate to poor visibility.</span></div>
+      <div class="t">9. (b) M/S Gutenfels/DEEV auf Position 16-28S 174-51E, Wassereinbruch, Schiff befindet sich im kritischen Zustand, Schiffe in dem Gebiet werden gebeten, diese Position anzusteuern, um Hilfe zu leisten.<br><span class="en">M/V Gutenfels/DEEV in position 16-28S 174-51E, flooding, ship is in critical condition, ships in area are requested to approach this position for assistance.</span></div>
+      <div class="t">10. (a) Um 0732 UTC Folgendes auf UKW-Kanal 16 empfangen: "MAYDAY Fjaellfjord/LGBX auf Position 54-14N 007-52E, Explosion im Maschinenraum, 6 Personen verletzt, benötigen Hubschrauber und medizinische Hilfe".<br><span class="en">Following received at 0732 UTC on VHF channel 16: "MAYDAY Fjaellfjord/LGBX in position 54-14N 007-52E, explosion in engine room, 6 persons are injured, require helicopter and medical assistance".</span></div>
+      <div class="t">11. (b) M/S Undine/DCBY auf Position 54-32N 012-56E, Feuer in den Aufbauten, Schiffe in dem Gebiet werden gebeten, Hilfe bei der Brandbekämpfung zu leisten.<br><span class="en">M/V Undine/DCBY in position 54-32N 012-56E, fire in superstructure, vessels in area are requested to assist in fire fighting.</span></div>
+      <div class="t">12. (b) M/S Hanseatic/DABR auf Position 51-10N 003-45E, Schiff ist wegen defekter Ruderanlage manövrierunfähig, benötige Schlepperhilfe.<br><span class="en">M/V Hanseatic/DABR in position 51-10N 003-45E, due to defective steering gear vessel is not under command, require tug assistance.</span></div>
+      <div class="t">13. (b) Yacht Spiekeroog/DB8434 auf Position 12 sm südlich Kap Spartivento, ein Besatzungsmitglied ist vom Mast gefallen und schwer verletzt, benötigen dringend ärztliche Hilfe, rechtweisender Kurs 275 Grad, Geschwindigkeit 13 Knoten.<br><span class="en">Yacht Spiekeroog/DB8434 in position 12 nm south of Cape Spartivento, a crew member has fallen off the mast and is seriously injured, require urgent medical assistance, true course 275 degrees, speed 13 knots.</span></div>
+      <div class="t">14. (b) Segelyacht Hadriane/DD2663 auf Position 54-38N 011-13E, Kollision mit Fischereifahrzeug Meyenburg/DCYJ, Yacht sinkt nach Wassereinbruch, benötigen sofortige Hilfe.<br><span class="en">S/Y Hadriane/DD2663 in position 54-38N 011-13E, in collision with fishing vessel Meyenburg/DCYJ, yacht is sinking after flooding, require immediate assistance.</span></div>
+      <div class="t">15. (a) Segelboot Rubin/OZMO, 12 m Länge, roter Rumpf und weiße Segel, zwei Personen an Bord, verließ Klintholm am 16. Juli um 0600 Ortszeit mit Bestimmungshafen Visby, ist dort bisher nicht eingetroffen. Die Schifffahrt wird gebeten, scharf Ausschau zu halten und an Lyngby Radio zu berichten.<br><span class="en">Sailing boat Rubin/OZMO, length 12 m, red hull and white sails, two persons on board, left Klintholm on July 16th at 0600 local time, bound for Visby and has not yet arrived there. Shipping is requested to keep sharp lookout and to report to Lyngby Radio.</span></div>
+      <div class="t">16. (b) Tazacorte/DCAX auf Position 53-54N 008-47E, Schiff brennt, Feuer nicht unter Kontrolle, benötige sofortige Hilfe.<br><span class="en">Tazacorte/DCAX in position 53-54N 008-47E, vessel on fire, fire not under control, require immediate assistance.</span></div>
+      <div class="t">17. (b) M/S Tete Oldendorff/DKOV auf Position 55-12N 005-08E, ein Besatzungsmitglied, 56 Jahre alt, ist bewusstlos, Verdacht auf Herzinfarkt, benötige dringend medizinische Hilfe per Hubschrauber.<br><span class="en">M/V Tete Oldendorff/DKOV in position 55-12N 005-08E, a crew member, 56 years old, is unconscious, suspected heart attack, require urgent medical assistance by helicopter.</span></div>
+      <div class="t">18. (b) M/S Atlantica/DEAQ auf Position 55-23N 006-18E, Schiff treibt wegen Maschinenausfall manövrierunfähig in sehr schwerer See und hoher Dünung, benötigen dringend Schlepperhilfe.<br><span class="en">M/V Atlantica/DEAQ in position 55-23N 006-18E, due to engine trouble ship is not under command and drifting in very rough sea and high swell, require immediate tug assistance.</span></div>
+      <div class="t">19. (a) Segelyacht Relaxe/SWLU, Länge 40 Fuß, weißer Rumpf und weiße Aufbauten, braune Segel, unterwegs von Martinique zu den Azoren, seit dem 16. Januar überfällig. Schiffe auf dieser Route werden gebeten, scharf Ausschau zu halten und der US-Küstenwache zu berichten.<br><span class="en">Sailing yacht Relaxe/SWLU, length 40 feet, white hull and white superstructure, brown sails, underway from Martinique to the Azores, overdue since January 16th. Ships on this route are requested to keep sharp lookout and to report to US Coast Guard.</span></div>
+      <div class="t">20. (b) Segelyacht Acatenanco/DB2932 auf Position 61-17N 004-28E, Mast gebrochen, Ruderschaden, Schiff treibt manövrierunfähig in schwerer See, benötigen Schlepperhilfe.<br><span class="en">Sailing yacht Acatenanco/DB2932 in position 61-17N 004-28E, broken mast, damaged rudder, vessel is not under command, drifting in rough sea, require tug assistance.</span></div>
+      <div class="t">21. (a) Im Vorhersagegebiet Dogger Bank starke westliche Winde, zunehmend auf Sturmstärke 8 bis 9, später rechtdrehend, zeitweise Sprühregen, mäßige bis schlechte Sicht.<br><span class="en">Forecast area Dogger Bank strong westerly winds increasing to gale force 8 to 9, veering later, drizzle at times, moderate to poor visibility.</span></div>
+      <div class="t">22. (a) Auf Position 43-00N 009-19W wurden mehrere treibende, rot gestrichene 40-Fuß-Container gesichtet, einer mit der Aufschrift TEXASCON. Schiffe in diesem Gebiet werden gebeten, vorsichtig zu navigieren.<br><span class="en">In position 43-00N 009-19W several drifting 40-feet containers observed, red painted, one container marked TEXASCON. Ships in this area are requested to navigate with caution.</span></div>
+      <div class="t">23. (b) M/S Xanthippe hat auf Position 51-28N 002-40E einen Anker verloren. Schiffe in dem Gebiet werden gebeten, dort weder zu ankern noch Fischereigeschirr zu nutzen.<br><span class="en">M/V Xanthippe in position 51-28N 002-40E has lost anchor. Shipping in this area is requested neither to anchor nor to use fishing gear.</span></div>
+      <div class="t">24. (a) Fahrwasser zwischen Den Helder und Den Oever, die Leucht-Heultonne MG 18 ist als verlöscht gemeldet. Die Schifffahrt in diesem Gebiet wird gebeten, vorsichtig zu navigieren.<br><span class="en">Fairway between Den Helder and Den Oever, light and whistle buoy MG 18 is reported unlit. Shipping in this area is requested to navigate with caution.</span></div>
+      <div class="t">25. (a) Wettervorhersage für das Gebiet nördlich von Portugal: Regen oder Schauer, zeitweise Südwest 6, rasch zunehmend auf West 8, später rechtdrehend auf Nordwest 5.<br><span class="en">Weather forecast for the area north of Portugal: rain or showers, at times southwest force 6, rapidly increasing to west force 8, veering to northwest force 5 later.</span></div>
+      <div class="t">26. (a) Unterwasser-Kabelarbeiten werden bis zum 16. Februar durch M/S Leon Thevenin fortgeführt. Die Schifffahrt wird gebeten, mehr als 2 sm Abstand von Position 33-55N 008-04W zu halten.<br><span class="en">Underwater cable operations in progress until February 16th by M/V Leon Thevenin. Shipping is requested to keep a berth of more than 2 nm from position 33-55N 008-04W.</span></div>
+      <div class="t">27. (a) Nautische Warnung. Westliche Ostsee, Verkehrstrennungsgebiet südlich Gedser. Die Betonnung des Tiefwasserwegs und des Verkehrstrennungsgebiets wird vom 28. Mai bis 3. Juni ausgetauscht.<br><span class="en">Navigational warning. Western Baltic, traffic separation scheme south of Gedser. Replacement of buoyage of deep water route and traffic separation scheme from 28 May to 03 June.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEIL 5 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 5</p><h1>Üben für die Prüfung</h1><p>Erkennen, welche Meldung passt, und sie sauber absetzen.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 17</p>
+    <h2>Welche Meldung passt?</h2>
+    <p>Bei jeder Übung stellst du dir zwei Fragen: Welche Art von Meldung ist das? Was stelle ich am DSC-Controller ein und auf welchem Kanal spreche ich?</p>
+    <table>
+      <thead><tr><th>Situation</th><th>Meldung</th><th>DSC</th><th>Kanal</th></tr></thead>
+      <tbody>
+        <tr><td>Feuer, Sinken, Wassereinbruch, Kollision mit Gefahr, Mann über Bord, Schiff verlassen</td><td><strong>MAYDAY</strong></td><td>Distress-Taste, Notfallart wählen</td><td>16</td></tr>
+        <tr><td>Notruf gehört, niemand antwortet, oder rote Raketen gesehen</td><td><strong>MAYDAY RELAY</strong></td><td>Distress Relay, an alle oder Küstenfunkstelle</td><td>16</td></tr>
+        <tr><td>Notalarm aus Versehen ausgelöst</td><td><strong>Widerruf</strong></td><td>Alarm am Gerät abbrechen</td><td>16</td></tr>
+        <tr><td>Motor oder Ruder ausgefallen, Schlepper nötig, noch keine akute Gefahr</td><td><strong>PAN PAN</strong></td><td>All Ships, Urgency</td><td>16, dann 06</td></tr>
+        <tr><td>Verletzte Person, ärztlicher Rat von Land</td><td><strong>PAN PAN</strong></td><td>Individual Call an Küstenfunkstelle, Urgency</td><td>wie sie vorgibt</td></tr>
+        <tr><td>Hilfe nicht mehr nötig</td><td><strong>PAN PAN aufheben</strong></td><td>keiner</td><td>Kanal der ersten Meldung</td></tr>
+        <tr><td>Treibgut, Container, Tonne nicht auf Position</td><td><strong>SECURITE</strong></td><td>All Ships, Safety</td><td>16 ankündigen, 13 senden</td></tr>
+        <tr><td>Dringendes, während auf 16 Notverkehr läuft</td><td><strong>Kurzanruf</strong></td><td>keiner</td><td>16 in einer Pause, dann 06 oder 13</td></tr>
+        <tr><td>Andere Yacht, Marina, Küstenfunkstelle</td><td><strong>Routine</strong></td><td>Individual Call, Routine</td><td>16, dann 72 oder 69</td></tr>
+      </tbody>
+    </table>
+    <div class="box achtung"><div class="k">Typische Prüfungsfalle</div><p>Achte auf die Zeitangabe. Steht MEZ oder MESZ in der Aufgabe, rechnest du in UTC um, bevor du funkst.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 18</p>
+    <h2>Übungsbeispiele</h2>
+    <p>So läuft jede Übung: Art der Meldung bestimmen, DSC-Anruf am Controller einstellen, Meldung sprechen. Die MMSI aus den Aufgaben gibst du nicht in den Controller ein, du sprichst sie nur. Die Lösungen stehen in Kapitel 19.</p>
+    <div class="uebung"><span class="n">1</span><div><code>DREAMCRUISER/DAGH · 0733 UTC · Position 53-17.3N 007-24.6E</code><br>Collision with unknown vessel. Request immediate help.</div></div>
+    <div class="uebung"><span class="n">2</span><div><code>BLUE STEAM/DA3456 · 1435 UTC · Position 51-25.8N 002-40.5W</code><br>Sighted yellow drifting container. Dangerous to navigation.</div></div>
+    <div class="uebung"><span class="n">3</span><div><code>STELLA/DSRT · 1240 UTC · Position 54-23.9N 002-45.1E</code><br>Man overboard. Ships in vicinity are requested to keep sharp lookout.</div></div>
+    <div class="uebung"><span class="n">4</span><div><code>DESTINY/DSWZ · 1330 UTC · Position close to Elbe light vessel</code><br>Rudder broken. Ship not under command. Danger of grounding. Need tug assistance.</div></div>
+    <div class="uebung"><span class="n">5</span><div><code>BOCHUM/BLCH · 2336 UTC · Position 54-30.5N 007-23.7E</code><br>At 2330 UTC observed red rockets in true bearing 030 degrees from vessel, approximate distance 3 miles.</div></div>
+    <div class="uebung"><span class="n">6</span><div><code>PALAGRUZA/PHZA · 0005 UTC</code><br>Calls Oostende Radio (MMSI 00 205 0480) and requests medical assistance for injured crew member.</div></div>
+    <div class="uebung"><span class="n">7</span><div><code>AMORE/DB8643 · 1236 MEZ · Position 43-23.5N 009-23.9E</code><br>Flooding. Heavy list to port. Danger of capsizing. Request immediate assistance.</div></div>
+    <div class="uebung"><span class="n">8</span><div><code>WALKÜRE/DL2346 · 1430 UTC · Position Strait of Dover</code><br>Light buoy GARDEN CITY is off station.</div></div>
+    <div class="uebung"><span class="n">9</span><div><code>THE BEAST/GFAC · 2210 UTC · Position close to ELBE light buoy</code><br>Engine out of order. Request tug assistance.</div></div>
+    <div class="uebung"><span class="n">10</span><div><code>SEADANCER/D86316 · 1940 UTC · Position 3 nm west of Rogoznica</code><br>Requires medical assistance a) from a ship nearby, b) from a doctor ashore via Split Radio (MMSI 00 238 0100).</div></div>
+    <div class="uebung"><span class="n">11</span><div><code>IRONROCK/DFZU · 2145 UTC · Position 50-12.3N 002-34.9W</code><br>Abandoning ship after collision with a container. 6 persons in life raft. Request immediate assistance.</div></div>
+    <div class="uebung"><span class="n">12</span><div><code>BLUE RIVER/DA5432 · 2312 UTC · Position buoy 23 Harlingen Channel</code><br>Engine out of order. Dangerous to navigation. Require tug assistance.</div></div>
+    <div class="uebung"><span class="n">13</span><div><code>ADAGIO/DFXC · 1450 UTC</code><br>Buoy 69 Elbe off station. Careful navigation required.</div></div>
+    <div class="uebung"><span class="n">14</span><div><code>ARIES/OE2345 · 2055 UTC</code><br>Calls the yacht MISTRAL to arrange a meeting in Rogoznica. Proposes channel 72.</div></div>
+    <div class="uebung"><span class="n">15</span><div><code>RELAX/OE5678 · 1210 UTC</code><br>Calls Marina Frapa to ask for a berth for tonight.</div></div>
+    <div class="uebung"><span class="n">16</span><div><code>CHIARA/DA2878 · 2038 UTC · Position doubtful, west of Mittelgrund</code><br>Engine out of order. Request immediate tug assistance.</div></div>
+    <div class="uebung"><span class="n">17</span><div><code>GRAZIA/PALX · 1430 MESZ · Position 34-23.5N 012-53.9E</code><br>Fire on board, abandoning ship. Request immediate help.</div></div>
+    <div class="uebung"><span class="n">18</span><div><code>PERSEUS 1/DR321B · 1225 UTC</code><br>At 1220 UTC on channel 16 received: "MAYDAY RHEINTOCHTER/DH2468, position 54-10N 007-50E, fire on board, request immediate assistance". No other station has answered.</div></div>
+    <div class="uebung"><span class="n">19</span><div><code>CARPE DIEM/DA2378 · 0420 UTC · Position 51-14.6S 023-43.6W</code><br>Large drifting wooden log sighted. Ships are warned to keep sharp lookout.</div></div>
+    <div class="uebung"><span class="n">20</span><div><code>HIT/PHSR · 0912 UTC · Position 34-43.5S 123-53.4W</code><br>Rudder broken. Ship not under command. Request tug assistance.</div></div>
+    <div class="uebung"><span class="n">21</span><div><code>NEW STYLE/PHNS · 0230 MEZ</code><br>Sent PAN PAN at 0145 MEZ. Tug arrived, no further help needed.</div></div>
+    <div class="uebung"><span class="n">22</span><div><code>HOLIDAY/GBLA · 0140 UTC · Position 41-14.6S 023-03.6W</code><br>Sinking after collision with unknown object. Request immediate help.</div></div>
+    <div class="uebung"><span class="n">23</span><div><code>ROYAL/PATN · 2035 UTC · Position 23-45.1N 007-23.1W</code><br>Flooding. Request immediate assistance.</div></div>
+    <div class="uebung"><span class="n">24</span><div><code>CRYSTAL/DAFT · 1638 UTC · Position close to Elbe light vessel</code><br>Engine out of order. Request tug assistance. Caution: distress traffic on channel 16.</div></div>
+    <div class="uebung"><span class="n">25</span><div><code>COOL/DA1987 · 1730 UTC · Position 61-54.6N 004-54.6W</code><br>Man overboard. Ships in vicinity are requested to keep sharp lookout.</div></div>
+    <div class="uebung"><span class="n">26</span><div><code>VICTORIA/GBLF · 0015 UTC · Position 41-46N 050-14W</code><br>Sinking after hitting iceberg. Request immediate help.</div></div>
+    <div class="uebung"><span class="n">27</span><div><code>ANNA-SOPHIE/DFAS · Position 41-46N 015-14W</code><br>Distress alert sent by mistake today at 0015 MESZ. Master Smith.</div></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 19</p>
+    <h2>Lösungen</h2>
+    <table>
+      <thead><tr><th>Nr.</th><th>Meldung</th><th>DSC</th><th>Sprechfunk</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>MAYDAY</strong></td><td>Distress, Collision</td><td>Kanal 16</td></tr>
+        <tr><td>2</td><td><strong>SECURITE</strong></td><td>All Ships, Safety</td><td>16 ankündigen, auf 13 senden</td></tr>
+        <tr><td>3</td><td><strong>MAYDAY</strong></td><td>Distress, Man overboard</td><td>Kanal 16</td></tr>
+        <tr><td>4</td><td><strong>PAN PAN</strong></td><td>All Ships, Urgency</td><td>16, Arbeitskanal 06</td></tr>
+        <tr><td>5</td><td><strong>MAYDAY RELAY</strong></td><td>Distress Relay, an alle</td><td>Kanal 16, FOLLOWING OBSERVED</td></tr>
+        <tr><td>6</td><td><strong>PAN PAN</strong></td><td>Individual Call an Oostende Radio, Urgency</td><td>Kanal gibt Oostende Radio vor</td></tr>
+        <tr><td>7</td><td><strong>MAYDAY</strong></td><td>Distress, Flooding</td><td>Kanal 16, Zeit 1136 UTC</td></tr>
+        <tr><td>8</td><td><strong>SECURITE</strong></td><td>All Ships, Safety</td><td>16 ankündigen, auf 13 senden</td></tr>
+        <tr><td>9</td><td><strong>PAN PAN</strong></td><td>All Ships, Urgency</td><td>16, Arbeitskanal 06</td></tr>
+        <tr><td>10</td><td><strong>PAN PAN</strong></td><td>a) All Ships, Urgency<br>b) Individual Call an Split Radio, Urgency</td><td>a) 16, Arbeitskanal 06<br>b) Kanal gibt Split Radio vor</td></tr>
+        <tr><td>11</td><td><strong>MAYDAY</strong></td><td>Distress, Abandoning ship</td><td>Kanal 16</td></tr>
+        <tr><td>12</td><td><strong>PAN PAN</strong></td><td>All Ships, Urgency</td><td>16, Arbeitskanal 06</td></tr>
+        <tr><td>13</td><td><strong>SECURITE</strong></td><td>All Ships, Safety</td><td>16 ankündigen, auf 13 senden</td></tr>
+        <tr><td>14</td><td><strong>Routine</strong></td><td>Individual Call an MISTRAL, Routine, Kanal 72</td><td>Kanal 72</td></tr>
+        <tr><td>15</td><td><strong>Routine</strong></td><td>keiner</td><td>Arbeitskanal der Marina (Hafenhandbuch), ohne "Radio"</td></tr>
+        <tr><td>16</td><td><strong>PAN PAN</strong></td><td>All Ships, Urgency</td><td>16, Arbeitskanal 06. Position mit Peilung und Abstand angeben</td></tr>
+        <tr><td>17</td><td><strong>MAYDAY</strong></td><td>Distress, Fire</td><td>Kanal 16, Zeit 1230 UTC</td></tr>
+        <tr><td>18</td><td><strong>MAYDAY RELAY</strong></td><td>Distress Relay, an alle oder an Küstenfunkstelle</td><td>Kanal 16, FOLLOWING RECEIVED</td></tr>
+        <tr><td>19</td><td><strong>SECURITE</strong></td><td>All Ships, Safety</td><td>16 ankündigen, auf 13 senden</td></tr>
+        <tr><td>20</td><td><strong>PAN PAN</strong></td><td>All Ships, Urgency</td><td>16, Arbeitskanal 06</td></tr>
+        <tr><td>21</td><td><strong>PAN PAN aufheben</strong></td><td>keiner</td><td>Kanal der ersten Meldung, CANCEL MY URGENCY MESSAGE OF 0045 UTC</td></tr>
+        <tr><td>22</td><td><strong>MAYDAY</strong></td><td>Distress, Sinking</td><td>Kanal 16</td></tr>
+        <tr><td>23</td><td><strong>MAYDAY</strong></td><td>Distress, Flooding</td><td>Kanal 16</td></tr>
+        <tr><td>24</td><td><strong>Kurzanruf PAN PAN</strong></td><td>keiner</td><td>In einer Pause auf 16: PAN PAN, THIS IS CRYSTAL, I CHANGE TO CHANNEL 06. Meldung auf 06</td></tr>
+        <tr><td>25</td><td><strong>MAYDAY</strong></td><td>Distress, Man overboard</td><td>Kanal 16</td></tr>
+        <tr><td>26</td><td><strong>MAYDAY</strong></td><td>Distress, Sinking</td><td>Kanal 16</td></tr>
+        <tr><td>27</td><td><strong>Widerruf</strong></td><td>Alarm am Gerät abbrechen</td><td>Kanal 16 ohne MAYDAY. 0015 MESZ ist 2215 UTC am Vortag</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 20</p>
+    <h2>Wiederholungsfragen</h2>
+    <p>Deck die Antworten ab und prüf dich selbst. Die Antworten stehen am Ende der Liste.</p>
+    <div class="zwei">
+      <p class="frage">1. Welcher Kanal ist der Not- und Anrufkanal?</p>
+      <p class="frage">2. Wofür ist Kanal 70 reserviert?</p>
+      <p class="frage">3. Welchen Arbeitskanal nimmst du in der Prüfung bei PAN PAN?</p>
+      <p class="frage">4. Auf welchem Kanal sendest du eine Sicherheitsmeldung?</p>
+      <p class="frage">5. Welche Kanäle nutzen Yachten für Gespräche untereinander?</p>
+      <p class="frage">6. Wie viele Stellen hat eine MMSI, und woran erkennst du eine Küstenfunkstelle?</p>
+      <p class="frage">7. Welche MID hat Österreich?</p>
+      <p class="frage">8. Was macht das Gerät, wenn ein DSC-Notalarm nicht bestätigt wird?</p>
+      <p class="frage">9. Wer bestätigt einen DSC-Notalarm per DSC?</p>
+      <p class="frage">10. Wie bestätigt eine Yacht eine Notmeldung?</p>
+      <p class="frage">11. Wann gibst du einen Notruf mit MAYDAY RELAY weiter?</p>
+      <p class="frage">12. Was bedeutet SILENCE FINI?</p>
+      <p class="frage">13. Wer sagt SILENCE MAYDAY, wer SILENCE DISTRESS?</p>
+      <p class="frage">14. Du hast versehentlich die Distress-Taste gedrückt. Was tust du?</p>
+      <p class="frage">15. Motor ausgefallen, keine akute Gefahr, du brauchst einen Schlepper. Welche Meldung?</p>
+      <p class="frage">16. Du siehst einen treibenden Container. Welche Meldung?</p>
+      <p class="frage">17. Was siehst du auf dem Radar, wenn ein SART sendet, und was folgt daraus?</p>
+      <p class="frage">18. Wie lautet 1430 MESZ in UTC?</p>
+      <p class="frage">19. Wie lange darf ein Anruf auf Kanal 16 dauern, und wann darfst du ihn wiederholen?</p>
+      <p class="frage">20. Wie viele Stellen hat die Länge in einer Positionsangabe?</p>
+      <p class="frage">21. Auf welcher Frequenz sendet eine EPIRB an die Satelliten?</p>
+      <p class="frage">22. Mit welcher Leistung funkst du im Hafen?</p>
+    </div>
+    <h3>Antworten</h3>
+    <div class="zwei">
+      <p class="frage">1. Kanal 16.</p>
+      <p class="frage">2. Nur für DSC. Dort wird nie gesprochen.</p>
+      <p class="frage">3. Kanal 06.</p>
+      <p class="frage">4. Ankündigung auf 16, Meldung auf 13.</p>
+      <p class="frage">5. 72 und 69.</p>
+      <p class="frage">6. Neun Stellen. Küstenfunkstellen beginnen mit 00.</p>
+      <p class="frage">7. 203.</p>
+      <p class="frage">8. Es wiederholt ihn alle 3,5 bis 4,5 Minuten.</p>
+      <p class="frage">9. Eine Küstenfunkstelle.</p>
+      <p class="frage">10. Im Sprechfunk auf Kanal 16 mit RECEIVED MAYDAY, erst nachdem die Küstenfunkstelle bestätigt hat. Nie per DSC.</p>
+      <p class="frage">11. Wenn du einen Notruf gehört hast, nicht helfen kannst und niemand bestätigt hat, wenn der Kontakt abgerissen ist oder wenn du einen Notfall beobachtest.</p>
+      <p class="frage">12. Der Notverkehr ist beendet.</p>
+      <p class="frage">13. SILENCE MAYDAY: Leitstelle oder Havarist. SILENCE DISTRESS: jede andere Funkstelle.</p>
+      <p class="frage">14. Am Gerät abbrechen, dann auf Kanal 16 ohne MAYDAY widerrufen.</p>
+      <p class="frage">15. PAN PAN.</p>
+      <p class="frage">16. SECURITE.</p>
+      <p class="frage">17. Eine Kette aus 12 Punkten. Du leitest Notverkehr ein.</p>
+      <p class="frage">18. 1230 UTC.</p>
+      <p class="frage">19. Höchstens eine Minute. Wiederholen frühestens nach drei Minuten.</p>
+      <p class="frage">20. Drei Stellen.</p>
+      <p class="frage">21. 406 MHz.</p>
+      <p class="frage">22. 1 Watt (Stellung LO).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANHANG ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Anhang</p><h1>Zum Nachschlagen</h1></div>
+
+  <div class="kap">
+    <p class="kicker">Anhang A</p>
+    <h2>Funk in Kroatien</h2>
+    <table>
+      <thead><tr><th>Stelle</th><th>Erreichbar</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Seenotrettung, MRCC Rijeka</strong></td><td>Telefon 195 · UKW Kanal 16 · DSC MMSI 00 238 7010 und 00 238 7020</td></tr>
+        <tr><td><strong>Europäischer Notruf</strong></td><td>Telefon 112</td></tr>
+        <tr><td>Rijeka Radio</td><td>MMSI 00 238 0200</td></tr>
+        <tr><td>Split Radio</td><td>MMSI 00 238 0100 · zuständig für Mitteldalmatien, also auch für Rogoznica</td></tr>
+        <tr><td>Dubrovnik Radio</td><td>MMSI 00 238 0300</td></tr>
+      </tbody>
+    </table>
+    <div class="box kroatien"><div class="k">Wetter über Funk</div><p>Die Küstenfunkstellen senden Wetterberichte und Warnungen täglich um 0545, 1245, 1945 und 0045 UTC. Sie kündigen sie per DSC an und senden auf den Arbeitskanälen ihrer Standorte. Split Radio sendet zum Beispiel auf den Kanälen 07, 21, 23, 28, 81 und 84.</p></div>
+    <div class="box kroatien"><div class="k">Nachbarländer</div><p>Italien: Küstenwache Telefon 1530. Für Slowenien, Griechenland und die Türkei die aktuellen Nummern vor dem Törn im Hafenhandbuch nachsehen. Überall in der EU gilt zusätzlich 112.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Anhang B</p>
+    <h2>Abkürzungen</h2>
+    <div class="zwei">
+      <table><tbody>
+        <tr><td><strong>AIS</strong></td><td>Automatisches Identifikationssystem</td></tr>
+        <tr><td><strong>DSC</strong></td><td>Digital Selective Calling, digitaler Selektivruf</td></tr>
+        <tr><td><strong>EPIRB</strong></td><td>Seenotfunkbake</td></tr>
+        <tr><td><strong>ETA / ETD</strong></td><td>Voraussichtliche Ankunft / Abfahrt</td></tr>
+        <tr><td><strong>GMDSS</strong></td><td>Weltweites Seenot- und Sicherheitsfunksystem</td></tr>
+        <tr><td><strong>IMO</strong></td><td>Internationale Seeschifffahrts-Organisation</td></tr>
+        <tr><td><strong>ITU</strong></td><td>Internationale Fernmeldeunion</td></tr>
+        <tr><td><strong>KüFSt</strong></td><td>Küstenfunkstelle</td></tr>
+        <tr><td><strong>LRC</strong></td><td>Long Range Certificate</td></tr>
+        <tr><td><strong>MID</strong></td><td>Landeskennung in der MMSI</td></tr>
+        <tr><td><strong>MMSI</strong></td><td>Neunstellige Rufnummer der Funkstelle</td></tr>
+      </tbody></table>
+      <table><tbody>
+        <tr><td><strong>MRCC</strong></td><td>Rettungsleitstelle (Maritime Rescue Coordination Centre)</td></tr>
+        <tr><td><strong>MSI</strong></td><td>Sicherheitsinformationen für die Schifffahrt</td></tr>
+        <tr><td><strong>NAVTEX</strong></td><td>Warnungen und Wetter als Text</td></tr>
+        <tr><td><strong>SAR</strong></td><td>Suche und Rettung (Search and Rescue)</td></tr>
+        <tr><td><strong>SART</strong></td><td>Radartransponder für Schiffbrüchige</td></tr>
+        <tr><td><strong>SeeFSt</strong></td><td>Seefunkstelle, also das Schiff</td></tr>
+        <tr><td><strong>SMCP</strong></td><td>Standard Marine Communication Phrases</td></tr>
+        <tr><td><strong>SOLAS</strong></td><td>Übereinkommen zum Schutz des Lebens auf See</td></tr>
+        <tr><td><strong>SRC</strong></td><td>Short Range Certificate</td></tr>
+        <tr><td><strong>UTC</strong></td><td>Weltzeit</td></tr>
+        <tr><td><strong>VHF</strong></td><td>UKW</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="rueck">
+    <img src="logo.png" alt="Segelprofi">
+    <p><strong>Segelprofi · Näher am Wind</strong> ist eine vom Yachtsportverband Österreichs lizenzierte Ausbildungsstätte. Nach bestandener Prüfung erhältst du einen international anerkannten Befähigungsausweis des Yachtsportverbands Österreichs. Mehr unter yachtsportverband.at.</p>
+    <p class="muted">Segel- und Motorbootkurse · Spezialkurse · Skipper- und Sicherheitstrainings · Funk · Segeltörns<br>Telefon +43 676 938 07 77 · office@segelprofi.at · segelprofi.at</p>
+    <p class="muted"><small>Stand Dezember 2026. Dieses Heft ersetzt weder die geltenden Funkvorschriften noch die Bedienungsanleitung deines Geräts.</small></p>
+  </div>
+</section>
+
+</body>
+</html>
