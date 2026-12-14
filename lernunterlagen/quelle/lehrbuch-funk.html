@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Segelprofi Lehrbuch Funk · SRC</title>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&family=Red+Hat+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..900&family=Red+Hat+Text:wght@400..600&family=Red+Hat+Mono:wght@400..500&display=swap" rel="stylesheet">
 <style>
 @page { size: A4; margin: 18mm 17mm 20mm; }
 @page :first { margin: 0; }
@@ -22,14 +22,20 @@ strong { font-weight: 600; }
 small, .muted { color: var(--muted); }
 .kicker { font-size: 8.4pt; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0; }
 
-/* Titelseite */
-.titel { height: 297mm; padding: 26mm 22mm 22mm; display: flex; flex-direction: column; background: #f3f1ec; break-after: page; }
-.titel img.logo { width: 54mm; }
-.titel .pikto { width: 64mm; height: 64mm; color: var(--accent); margin: 34mm 0 12mm -3mm; }
-.titel h1 { font-size: 40pt; line-height: 1.02; font-weight: 450; letter-spacing: -.03em; }
-.titel .unter { font-size: 14pt; color: var(--muted); margin-top: 8px; font-family: "Red Hat Display", sans-serif; }
-.titel .fuss { margin-top: auto; display: flex; justify-content: space-between; font-size: 9pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
-
+/* Titelseite im Stil des bisherigen Covers. Farbe: --cover (#000 wie bisher oder Navy). */
+:root { --cover: #000000; --orange: #ef7c00; }
+.titel { position: relative; height: 297mm; background: var(--cover); color: #fff; break-after: page; overflow: hidden; text-align: center; font-family: "Red Hat Display", system-ui, sans-serif; }
+.titel .logo { position: absolute; left: 50%; top: 7.8mm; width: 107.6mm; transform: translateX(-47%); }
+.titel .issa { position: absolute; right: 0; top: 7.8mm; width: 41.3mm; }
+.titel .titelblock { position: absolute; left: 0; right: 0; top: 107mm; }
+.titel .zeile1 { font-size: 33pt; font-weight: 900; letter-spacing: .01em; line-height: 1.05; }
+.titel .zum { font-size: 17pt; font-weight: 800; margin: 1.5mm 0 0; }
+.titel .src { font-size: 33pt; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; line-height: 1.1; }
+.titel .src b { color: var(--orange); font-size: 46pt; font-weight: 900; }
+.titel .zeile3 { font-size: 31pt; font-weight: 900; line-height: 1.1; }
+.titel .ausgabe { font-size: 10.5pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.72); margin-top: 3.5mm; }
+.titel .foto { position: absolute; left: 0; top: 169.7mm; width: 210mm; height: 113.6mm; object-fit: cover; }
+.titel .kontakt { position: absolute; left: 0; right: 0; bottom: 4.6mm; font: 400 8.6pt "Red Hat Text", sans-serif; color: #fff; }
 /* Teile und Kapitel */
 .teil { break-before: page; }
 .teilkopf { background: var(--accent); color: #fff; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
@@ -109,12 +115,17 @@ td.zahl, th.zahl { white-space: nowrap; }
 
 <!-- ============ TITEL ============ -->
 <section class="titel">
-  <img class="logo" src="logo.png" alt="Segelprofi">
-  <svg class="pikto" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="18" width="20" height="38" rx="4"/><path d="M26 18V6"/><rect x="25" y="24" width="10" height="8" rx="1.5"/><path d="M26 40h8M26 46h8M46 14c3 3 3 9 0 12M51 10c5 5 5 15 0 20"/></svg>
-  <p class="kicker">Lernunterlagen</p>
-  <h1>Lehrbuch Funk</h1>
-  <p class="unter">UKW-Sprechfunk und DSC für das Short Range Certificate (SRC)</p>
-  <div class="fuss"><span>Segelprofi · Näher am Wind</span><span>Ausgabe 2027</span><span>segelprofi.at</span></div>
+  <img class="logo" src="cover-logo.png" alt="Segelprofi · Näher am Wind · www.segelprofi.at">
+  <img class="issa" src="cover-issa.png" alt="International Sailing Schools Association">
+  <div class="titelblock">
+    <div class="zeile1">LERNUNTERLAGEN</div>
+    <div class="zum">zum</div>
+    <div class="src"><b>S</b>hort <b>R</b>ange <b>C</b>ertificate</div>
+    <div class="zeile3">GMDSS / UKW</div>
+    <div class="ausgabe">Lehrbuch Funk · Ausgabe 2027</div>
+  </div>
+  <img class="foto" src="cover-foto.jpg" alt="">
+  <div class="kontakt">SEGELPROFI - NÄHER AM WIND | Tel: +43 / 676 / 938 07 77 | E-Mail: office@segelprofi.at | www.segelprofi.at</div>
 </section>
 
 <!-- ============ INHALT ============ -->
