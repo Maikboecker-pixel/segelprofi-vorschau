@@ -401,7 +401,7 @@ function revier() {
   <section class="sec"><div class="sec__head"><h2>Hafenführer</h2><span class="muted small">bis 45 sm von ${esc(a.name)}</span></div>
     <div class="map" id="revierkarte"></div>
     <div class="seg seg--small">${[['alle', 'Alle'], ['hafen', 'Häfen'], ['bucht', 'Buchten']].map(([k, v]) => `<button data-filter="${k}" aria-selected="${k === filter}">${v}</button>`).join('')}</div>
-    <ul class="rows">${liste.map(([h, d]) => `<li><a class="row" href="#/hafen/${h.id}"><span class="row__name">${esc(h.name)}<small>${d < 1 ? 'Ausgangshafen' : `ca. ${Math.round(d)} sm`} · ${TYPEN[h.typ]} · Bora ${schutzTxt(h.bora)}, Jugo ${schutzTxt(h.jugo)}</small></span>${icon('pfeil')}</a></li>`).join('')}</ul>
+    <ul class="kacheln hkacheln">${liste.map(([h, d]) => hafenKachel(h, d)).join('')}</ul>
   </section>`;
 
   $('#revierwahl').addEventListener('change', e => { S.ausgang = e.target.value; speichern(); route(); });
@@ -415,6 +415,12 @@ function revier() {
   }).catch(() => { $('#woche').innerHTML = '<p class="muted">Wetter gerade nicht erreichbar.</p>'; });
 }
 const schutzTxt = n => ['offen', 'mäßig', 'geschützt'][n];
+const hafenKachel = (h, d) => `
+  <li><a class="hkachel hkachel--${h.typ}" href="#/hafen/${h.id}">
+    <span class="hkachel__kopf"><span class="hkachel__typ">${TYPEN[h.typ]}</span><span class="hkachel__sm">${d < 1 ? 'Start' : `${Math.round(d)} sm`}</span></span>
+    <strong>${esc(h.name)}</strong>
+    <span class="hkachel__schutz"><span class="schutz schutz--${h.bora}">Bora ${schutzTxt(h.bora)}</span><span class="schutz schutz--${h.jugo}">Jugo ${schutzTxt(h.jugo)}</span></span>
+  </a></li>`;
 
 function hafenDetail(id) {
   const h = hafen(id);
@@ -440,7 +446,7 @@ function hafenDetail(id) {
     ${h.essen.some(r => r.g) || PLACES.aktiv ? `<p class="small muted quelle-bew">Sterne: Google-Bewertung mit Anzahl der Bewertungen, Stand ${RESTAURANT_STAND}. Aktuelle Werte in Google Maps.</p>` : ''}
   </section>
   <section class="sec"><h2>In der Nähe</h2>
-    <ul class="rows">${naechste.map(([x, d]) => `<li><a class="row" href="#/hafen/${x.id}"><span class="row__name">${esc(x.name)}<small>${TYPEN[x.typ]} · ca. ${Math.round(d)} sm</small></span>${icon('pfeil')}</a></li>`).join('')}</ul>
+    <ul class="kacheln hkacheln">${naechste.map(([x, d]) => hafenKachel(x, d)).join('')}</ul>
   </section>
   <p class="small muted">Angaben ohne Gewähr. Hafenhandbuch und Seekarte gehen vor.</p>`;
   livebewertungen();
