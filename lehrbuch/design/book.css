@@ -1,0 +1,190 @@
+@font-face{font-family:'SP Inter';font-style:normal;font-weight:400;font-display:block;src:url('../design/fonts/inter-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SP Inter';font-style:normal;font-weight:400;font-display:block;src:url('../design/fonts/inter-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'SP Inter';font-style:italic;font-weight:400;font-display:block;src:url('../design/fonts/inter-latin-400-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SP Inter';font-style:italic;font-weight:400;font-display:block;src:url('../design/fonts/inter-latin-ext-400-italic.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'SP Inter';font-style:normal;font-weight:500;font-display:block;src:url('../design/fonts/inter-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SP Inter';font-style:normal;font-weight:500;font-display:block;src:url('../design/fonts/inter-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'SP Inter';font-style:italic;font-weight:500;font-display:block;src:url('../design/fonts/inter-latin-500-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SP Inter';font-style:italic;font-weight:500;font-display:block;src:url('../design/fonts/inter-latin-ext-500-italic.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'SP Inter';font-style:normal;font-weight:600;font-display:block;src:url('../design/fonts/inter-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SP Inter';font-style:normal;font-weight:600;font-display:block;src:url('../design/fonts/inter-latin-ext-600-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'SP Inter';font-style:italic;font-weight:600;font-display:block;src:url('../design/fonts/inter-latin-600-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SP Inter';font-style:italic;font-weight:600;font-display:block;src:url('../design/fonts/inter-latin-ext-600-italic.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'SP Inter';font-style:normal;font-weight:700;font-display:block;src:url('../design/fonts/inter-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SP Inter';font-style:normal;font-weight:700;font-display:block;src:url('../design/fonts/inter-latin-ext-700-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'SP Inter';font-style:italic;font-weight:700;font-display:block;src:url('../design/fonts/inter-latin-700-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SP Inter';font-style:italic;font-weight:700;font-display:block;src:url('../design/fonts/inter-latin-ext-700-italic.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'SP Inter';font-style:normal;font-weight:800;font-display:block;src:url('../design/fonts/inter-latin-800-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SP Inter';font-style:normal;font-weight:800;font-display:block;src:url('../design/fonts/inter-latin-ext-800-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'SP Inter';font-style:italic;font-weight:800;font-display:block;src:url('../design/fonts/inter-latin-800-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SP Inter';font-style:italic;font-weight:800;font-display:block;src:url('../design/fonts/inter-latin-ext-800-italic.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Segelprofi Lehrbuch FB 2 / FB 3 · Gestaltung "Orange modernisiert"
+   Druckformat A4, gesetzt mit Chromium (Playwright). */
+
+:root {
+  --orange: #ef7c00;
+  --orange-dk: #c45f00;
+  --orange-50: #fff5ea;
+  --orange-100: #ffe6cc;
+  --ink: #1d2530;
+  --ink-2: #4a5462;
+  --muted: #7a828d;
+  --line: #e2e4e8;
+  --paper: #ffffff;
+  --sand: #f7f5f1;
+  --rot: #c8312b;
+  --rot-50: #fdf0ef;
+  --blau: #2c5877;
+  --blau-50: #eef3f7;
+  --gruen: #2f7d4f;
+  --font: "SP Inter", "Liberation Sans", "DejaVu Sans", sans-serif;
+  --display: "SP Inter", "Liberation Sans", sans-serif;
+}
+
+/* ---------- Seiten ---------- */
+@page {
+  size: A4;
+  margin: 22mm 20mm 22mm 20mm;
+  @bottom-center { content: none; }
+}
+@page :left {
+  @bottom-left { content: counter(page); font: 600 8.5pt var(--font); color: var(--orange); }
+  @bottom-right { content: "Segelprofi · Lehrbuch FB 2 / FB 3"; font: 400 7.5pt var(--font); color: var(--muted); }
+}
+@page :right {
+  @bottom-right { content: counter(page); font: 600 8.5pt var(--font); color: var(--orange); }
+  @bottom-left { content: "Segelprofi · Lehrbuch FB 2 / FB 3"; font: 400 7.5pt var(--font); color: var(--muted); }
+}
+@page vollbild { margin: 0; @bottom-left { content: none } @bottom-right { content: none } @top-right { content: none } @top-left { content: none } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 9.6pt/1.55 var(--font); color: var(--ink); font-feature-settings: "cv11", "ss01"; hyphens: auto; }
+
+/* ---------- Typografie ---------- */
+h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); hyphens: manual; break-after: avoid; }
+h2 { font-size: 17pt; font-weight: 700; line-height: 1.2; margin: 22pt 0 9pt; letter-spacing: -0.2pt; }
+h2::before { content: ""; display: block; width: 28pt; height: 3pt; background: var(--orange); border-radius: 2pt; margin-bottom: 8pt; }
+h3 { font-size: 12pt; font-weight: 600; margin: 16pt 0 5pt; color: var(--ink); }
+h4 { font-size: 10pt; font-weight: 600; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+.lead { font-size: 11.5pt; line-height: 1.5; color: var(--ink-2); }
+strong, b { font-weight: 600; }
+em, i { font-style: italic; }
+a { color: var(--orange-dk); text-decoration: none; }
+ul, ol { margin: 0 0 8pt; padding-left: 15pt; }
+li { margin-bottom: 3pt; }
+ul li::marker { color: var(--orange); }
+ol li::marker { color: var(--orange); font-weight: 600; }
+sup, sub { line-height: 0; }
+hr { border: 0; border-top: 0.6pt solid var(--line); margin: 14pt 0; }
+.klein { font-size: 8pt; color: var(--ink-2); }
+.quelle { font-size: 7.5pt; color: var(--muted); margin-top: 4pt; }
+.stand { display: inline-block; font: 600 6.8pt/1 var(--font); letter-spacing: .3pt; text-transform: uppercase; color: #fff; background: var(--blau); padding: 2.5pt 5pt; border-radius: 3pt; vertical-align: 1.5pt; }
+.formel { font: 500 10.5pt/1.5 var(--font); background: var(--sand); border-radius: 6pt; padding: 8pt 12pt; margin: 6pt 0 10pt; text-align: center; font-variant-numeric: tabular-nums; }
+.spalten { columns: 2; column-gap: 16pt; }
+.spalten > * { break-inside: avoid; }
+.seitenumbruch { break-before: page; }
+
+/* ---------- Kästen ---------- */
+aside, .kasten { break-inside: avoid; border-radius: 7pt; padding: 10pt 13pt 8pt; margin: 10pt 0 12pt; }
+aside > :last-child { margin-bottom: 0; }
+aside h4 { margin: 0 0 4pt; font-size: 8pt; letter-spacing: .8pt; text-transform: uppercase; font-family: var(--font); font-weight: 700; display: flex; align-items: center; gap: 6pt; }
+aside h4::before { content: ""; width: 12pt; height: 12pt; border-radius: 50%; flex: none; background-repeat: no-repeat; background-position: center; background-size: 8pt; }
+aside.merke { background: var(--orange-50); border-left: 3.5pt solid var(--orange); }
+aside.merke h4 { color: var(--orange-dk); }
+aside.merke h4::before { background-color: var(--orange); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1v5M5 8v.5' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+aside.tipp { background: var(--blau-50); border-left: 3.5pt solid var(--blau); }
+aside.tipp h4 { color: var(--blau); }
+aside.tipp h4::before { background-color: var(--blau); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 5.2l1.8 1.8 3.4-3.8' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+aside.achtung { background: var(--rot-50); border-left: 3.5pt solid var(--rot); }
+aside.achtung h4 { color: var(--rot); }
+aside.achtung h4::before { background-color: var(--rot); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 2v4M5 7.8v.4' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+aside.info { background: var(--sand); border-left: 3.5pt solid #c9c3b8; }
+aside.info h4 { color: var(--ink-2); }
+aside.info h4::before { background-color: #a39c90; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 4.5v3M5 2.4v.3' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+/* Übungen */
+.uebung { break-inside: avoid; border: 1pt solid var(--orange); border-radius: 8pt; padding: 0 13pt 9pt; margin: 12pt 0 14pt; }
+.uebung > h4 { margin: 0 -13pt 8pt; padding: 6pt 13pt; background: var(--orange); color: #fff; border-radius: 7pt 7pt 0 0; font-size: 9.5pt; font-family: var(--font); font-weight: 600; }
+.uebung > h4 .nr { display: inline-block; background: #fff; color: var(--orange-dk); border-radius: 3pt; padding: 1pt 5pt; margin-right: 6pt; font-weight: 700; }
+.loesung { break-inside: avoid; border-left: 2pt solid var(--orange); padding: 2pt 0 2pt 11pt; margin: 0 0 12pt; }
+.loesung h4 { margin: 0 0 3pt; color: var(--orange-dk); font-size: 9.5pt; }
+
+/* ---------- Tabellen ---------- */
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 8.6pt; line-height: 1.4; font-variant-numeric: tabular-nums; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { text-align: left; font-weight: 600; color: var(--ink); background: var(--orange-100); padding: 5pt 7pt; border-bottom: 1pt solid var(--orange); }
+td { padding: 4.5pt 7pt; border-bottom: 0.5pt solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafafa; }
+td.z, th.z { text-align: center; }
+td.r, th.r { text-align: right; }
+caption { caption-side: bottom; text-align: left; font-size: 7.8pt; color: var(--muted); padding-top: 4pt; }
+
+/* ---------- Abbildungen ---------- */
+figure { margin: 8pt 0 12pt; break-inside: avoid; text-align: center; }
+figure img, figure svg { max-width: 100%; height: auto; display: inline-block; }
+figure.halb img, figure.halb svg { max-width: 55%; }
+figure.drittel img, figure.drittel svg { max-width: 36%; }
+figure.rand img { border: 0.5pt solid var(--line); border-radius: 4pt; }
+figcaption { font-size: 7.8pt; color: var(--ink-2); margin-top: 4pt; text-align: center; }
+figcaption b { color: var(--orange-dk); }
+.fig-grid { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 10pt; margin: 8pt 0 12pt; break-inside: avoid; }
+.fig-grid figure { margin: 0; }
+
+/* Begriffe */
+dl.begriffe { display: grid; grid-template-columns: 30% 1fr; margin: 6pt 0 12pt; border-top: 0.5pt solid var(--line); }
+dl.begriffe dt, dl.begriffe dd { padding: 4.5pt 0; border-bottom: 0.5pt solid var(--line); margin: 0; break-inside: avoid; }
+dl.begriffe dt { font-weight: 600; padding-right: 10pt; }
+
+/* ---------- Kapitel-Eröffnung ---------- */
+.opener { page: vollbild; break-before: page; height: 297mm; width: 210mm; position: relative; overflow: hidden; background: var(--paper); }
+.opener .foto { position: absolute; top: 0; left: 0; right: 0; height: 152mm; background-size: cover; background-position: center; }
+.opener .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.35)); }
+.opener .nr { position: absolute; top: 132mm; left: 20mm; width: 40mm; height: 40mm; border-radius: 10mm; background: var(--orange); color: #fff; font: 700 54pt/40mm var(--display); text-align: center; letter-spacing: -2pt; box-shadow: 0 6pt 18pt rgba(0,0,0,.18); }
+.opener .teil { position: absolute; top: 160mm; left: 66mm; font: 600 8pt var(--font); letter-spacing: 1.2pt; text-transform: uppercase; color: var(--orange-dk); }
+.opener h1 { position: absolute; top: 176mm; left: 20mm; right: 20mm; margin: 0; font: 700 34pt/1.05 var(--display); letter-spacing: -1pt; }
+.opener .text { position: absolute; top: 208mm; left: 20mm; right: 20mm; }
+.opener .lead { font-size: 11pt; margin-bottom: 12pt; max-width: 150mm; }
+.opener .ziele { background: var(--sand); border-radius: 8pt; padding: 10pt 14pt 6pt; }
+.opener .ziele h4 { margin: 0 0 5pt; font: 700 7.8pt var(--font); letter-spacing: .9pt; text-transform: uppercase; color: var(--orange-dk); }
+.opener .ziele ul { columns: 2; column-gap: 16pt; margin: 0; padding-left: 13pt; font-size: 9pt; }
+.opener .ziele li { break-inside: avoid; }
+.opener .logo { position: absolute; bottom: 12mm; right: 20mm; height: 9mm; }
+.kapitel-inhalt { break-before: page; }
+
+/* ---------- Titelseite ---------- */
+.cover { page: vollbild; height: 297mm; width: 210mm; position: relative; overflow: hidden; background: var(--ink); color: #fff; }
+.cover .foto { position: absolute; inset: 0; background-size: cover; background-position: center 30%; }
+.cover .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,30,.05) 30%, rgba(20,24,30,.55) 62%, rgba(20,24,30,.92) 100%); }
+.cover .logo { position: absolute; top: 16mm; left: 20mm; height: 16mm; background: #fff; border-radius: 4mm; padding: 2mm 3mm; box-sizing: content-box; }
+.cover .band { position: absolute; left: 20mm; right: 20mm; bottom: 26mm; }
+.cover .kicker { font: 600 9pt var(--font); letter-spacing: 1.6pt; text-transform: uppercase; color: var(--orange-100); margin-bottom: 6mm; }
+.cover h1 { color: #fff; font: 800 46pt/1 var(--display); letter-spacing: -1.6pt; margin: 0 0 6mm; }
+.cover h1 span { color: var(--orange); }
+.cover .sub { font: 400 13pt/1.4 var(--font); color: #e9e6e0; max-width: 140mm; }
+.cover .chips { margin-top: 9mm; display: flex; gap: 3mm; flex-wrap: wrap; }
+.cover .chips span { font: 600 8.5pt var(--font); padding: 2.2mm 4mm; border-radius: 99pt; background: rgba(255,255,255,.14); border: 0.5pt solid rgba(255,255,255,.35); }
+.cover .chips span.o { background: var(--orange); border-color: var(--orange); }
+.cover .fuss { position: absolute; left: 20mm; right: 20mm; bottom: 11mm; font: 400 7.5pt var(--font); color: #b9bcc2; display: flex; justify-content: space-between; }
+
+/* ---------- Inhaltsverzeichnis ---------- */
+.toc h1 { font: 700 28pt/1.1 var(--display); letter-spacing: -0.8pt; margin: 0 0 14pt; }
+.toc .teil { font: 700 7.8pt var(--font); letter-spacing: 1.1pt; text-transform: uppercase; color: var(--orange-dk); margin: 14pt 0 5pt; }
+.toc .eintrag { display: grid; grid-template-columns: 22pt 1fr auto; align-items: baseline; gap: 6pt; padding: 5pt 0; border-bottom: 0.5pt solid var(--line); }
+.toc .eintrag .n { font: 700 10pt var(--display); color: var(--orange); }
+.toc .eintrag .t { font: 600 10.5pt var(--display); }
+.toc .eintrag .t small { display: block; font: 400 8pt/1.4 var(--font); color: var(--muted); margin-top: 1pt; }
+.toc .eintrag .s { font: 600 9.5pt var(--font); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.toc .neu { font: 700 6.5pt var(--font); background: var(--orange); color: #fff; padding: 1.5pt 4pt; border-radius: 3pt; margin-left: 5pt; vertical-align: 2pt; letter-spacing: .4pt; }
+
+/* ---------- Impressum / Rückseite ---------- */
+.impressum { font-size: 8pt; color: var(--ink-2); }
+.rueckseite { page: vollbild; break-before: page; height: 297mm; width: 210mm; position: relative; background: var(--orange); color: #fff; }
+.rueckseite .inner { position: absolute; left: 20mm; right: 20mm; top: 40mm; }
+.rueckseite h2 { color: #fff; font-size: 26pt; margin: 0 0 8mm; }
+.rueckseite h2::before { background: #fff; }
+.rueckseite p { font-size: 11pt; max-width: 140mm; }
+.rueckseite .logo { position: absolute; left: 20mm; bottom: 20mm; height: 18mm; background: #fff; border-radius: 4mm; padding: 2mm 3mm; box-sizing: content-box; }
+.rueckseite .kontakt { position: absolute; right: 20mm; bottom: 22mm; text-align: right; font-size: 9.5pt; line-height: 1.6; }
