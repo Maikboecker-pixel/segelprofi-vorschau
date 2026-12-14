@@ -1,4 +1,5 @@
 import { WISSEN } from './wissen.js';
+import { lichterListe } from './lichter.js';
 import { REGIONEN, HAEFEN, TYPEN, KUECHE, YACHTEN, YACHTTYP, AUSGANGSHAEFEN } from './revier.js';
 import { planeToern, windName, windLage, sm } from './planer.js';
 import { CHARTER } from './charter-adapter.js';
@@ -164,6 +165,12 @@ const zeileThema = w => `
     <span class="row__state">${S.gelesen[w.id] ? '<span class="tick" title="aufgefrischt">✓</span>' : icon('pfeil')}</span>
   </a></li>`;
 
+const kachelThema = w => `
+  <li><a class="kachel kachel--thema" href="#/wissen/${w.id}">
+    <span class="kachel__bild"><img src="img/klein/${w.bild}" alt="" loading="lazy"><span class="kachel__nr">${w.nr}</span>${S.gelesen[w.id] ? '<span class="kachel__tick" title="aufgefrischt">✓</span>' : ''}</span>
+    <span class="kachel__text"><strong>${esc(w.titel)}</strong>${esc(w.kurz)} · ${w.min} Min.</span>
+  </a></li>`;
+
 /* ---------- Wissen ---------- */
 function wissenListe() {
   const n = Object.keys(S.gelesen).length;
@@ -174,7 +181,7 @@ function wissenListe() {
     <div class="progress" role="progressbar" aria-valuenow="${n}" aria-valuemax="${WISSEN.length}"><span style="width:${n / WISSEN.length * 100}%"></span></div>
     <p class="muted small">${n} von ${WISSEN.length} aufgefrischt</p>
   </header>
-  <ul class="rows">${WISSEN.map(zeileThema).join('')}</ul>
+  <ul class="kacheln kacheln--themen">${WISSEN.map(kachelThema).join('')}</ul>
   <a class="card pdfall" href="pdf/Segelprofi-Bordmappe.pdf" download>${icon('pdf')}<span><strong>Ganze Bordmappe als PDF</strong><small>Alle ${WISSEN.length} Themen in einer Datei zum Ausdrucken</small></span></a>`;
 }
 
@@ -190,6 +197,7 @@ function wissenThema(id) {
     <h1>${esc(w.titel)}</h1>
   </header>
   ${w.abschnitte.map(([t, punkte]) => `<section class="abschnitt"><h2>${esc(t)}</h2><ul>${punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul></section>`).join('')}
+  ${w.id === 'lichter' ? lichterListe() : ''}
   <aside class="tipp"><p class="tipp__kopf">Tipp vom Ausbilder</p><p>${esc(w.tipp)}</p></aside>
   <section class="quiz" id="quiz"><h2>Drei Fragen zur Kontrolle</h2>
     ${w.quiz.map(([f, opts, ok], qi) => `<fieldset class="frage" data-ok="${ok}"><legend>${qi + 1}. ${esc(f)}</legend>
