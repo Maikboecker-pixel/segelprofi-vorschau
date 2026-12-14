@@ -17,7 +17,7 @@ s=re.sub(r'<span class="pn" data-k="([^"]+)">\d*</span>', lambda m: f'<span clas
 open('/tmp/lb-pass2.html','w').write(s)
 print('Kapitel gefunden:', len(seiten))
 PY
-cp logo.png cover-*.png cover-foto.jpg /tmp/
+cp logo.png cover-*.png cover-*.jpg cover.css /tmp/
 node render.js /tmp/lb-pass2.html "$OUT"
 python3 -I merge.py "$OUT"
 pdfinfo "$OUT" | grep Pages

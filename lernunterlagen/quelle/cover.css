@@ -1,0 +1,17 @@
+/* Titelseite im Stil des bisherigen Covers. Farbe: --cover (#000 wie bisher oder Navy). */
+:root { --cover: #13283b; --orange: #ef7c00; }
+.titel { position: relative; height: 297mm; background: var(--cover); color: #fff; break-after: page; overflow: hidden; text-align: center; font-family: "Red Hat Display", system-ui, sans-serif; }
+.titel .logo { position: absolute; left: 50%; top: 7.8mm; width: 107.6mm; transform: translateX(-47%); }
+.titel .issa { position: absolute; right: 0; top: 7.8mm; width: 41.3mm; }
+.titel .titelblock { position: absolute; left: 0; right: 0; top: 107mm; }
+.titel .zeile1 { font-size: 33pt; font-weight: 900; letter-spacing: .01em; line-height: 1.05; }
+.titel .zum { font-size: 17pt; font-weight: 800; margin: 1.5mm 0 0; }
+.titel .src { font-size: 33pt; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; line-height: 1.1; }
+.titel .src b { color: var(--orange); font-size: 46pt; font-weight: 900; }
+.titel .zeile3 { font-size: 31pt; font-weight: 900; line-height: 1.1; }
+.titel .ausgabe { font-size: 10.5pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.72); margin-top: 3.5mm; }
+.titel .foto { position: absolute; left: 0; top: 169.7mm; width: 210mm; height: 113.6mm; object-fit: cover; }
+.titel .kontakt { position: absolute; left: 0; right: 0; bottom: 4.6mm; font: 400 8.6pt "Red Hat Text", sans-serif; color: #fff; }
+.titel .zeile2 { font-size: 30pt; font-weight: 900; line-height: 1.08; }
+.titel.fb .titelblock { top: 108mm; }
+.titel.fb .foto { top: 164.4mm; height: 119.6mm; }
