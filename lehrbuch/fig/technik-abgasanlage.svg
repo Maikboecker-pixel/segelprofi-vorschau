@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 840 360" width="840" height="360" font-family="'SP Inter', Inter, 'Liberation Sans', sans-serif" font-size="13" fill="#1d2530">
+  <defs>
+    <marker id="mb" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2c5877"/></marker>
+    <marker id="mr" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8312b"/></marker>
+    <marker id="mo" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef7c00"/></marker>
+    <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5462"/></marker>
+  </defs>
+
+  <!-- Wasser und Rumpf (Bug rechts) -->
+  <rect x="0" y="250" width="840" height="150" fill="#e3eef5"/>
+  <line x1="0" y1="250" x2="109" y2="250" stroke="#2c5877" stroke-width="1.5"/>
+  <path d="M84,45 L110,262 Q330,335 840,338 L840,45 Z" fill="#fff"/>
+  <path d="M109,250 H840" stroke="#2c5877" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+  <path d="M84,45 L110,262 Q330,335 840,338" fill="none" stroke="#1d2530" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Welle und Propeller -->
+  <line x1="438" y1="268" x2="300" y2="339" stroke="#4a5462" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="300" cy="339" rx="4.5" ry="17" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5"/>
+
+  <!-- Motorfundamente, Motor, Getriebe -->
+  <rect x="482" y="288" width="18" height="40" fill="#e2e4e8" stroke="#4a5462" stroke-width="1"/>
+  <rect x="612" y="288" width="18" height="46" fill="#e2e4e8" stroke="#4a5462" stroke-width="1"/>
+  <rect x="436" y="248" width="36" height="34" rx="3" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5"/>
+  <rect x="470" y="180" width="170" height="110" rx="8" fill="#f4f5f7" stroke="#1d2530" stroke-width="1.5"/>
+  <rect x="482" y="160" width="146" height="22" rx="3" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5"/>
+
+  <!-- Auspuffkrümmer (heißes Abgas) und Mischkrümmer -->
+  <rect x="488" y="188" width="98" height="12" rx="4" fill="#fdf0ef" stroke="#c8312b" stroke-width="1.5"/>
+  <path d="M490,194 L462,194 Q450,194 450,206 L450,216" fill="none" stroke="#c8312b" stroke-width="13"/>
+  <path d="M490,194 L462,194 Q450,194 450,206 L450,216" fill="none" stroke="#fdf0ef" stroke-width="10"/>
+  <line x1="572" y1="194" x2="520" y2="194" stroke="#c8312b" stroke-width="1.5" marker-mid="url(#mr)" marker-end="url(#mr)"/>
+
+  <!-- Nasse Abgasleitung (Abgas und Kühlwasser) -->
+  <g fill="none">
+    <path id="ab" d="M450,214 C450,240 400,246 362,246 M312,228 L312,182 Q312,170 300,170 L262,170 M196,170 C172,170 160,160 160,140 L160,95 C160,62 128,62 128,95 L128,175 C128,190 118,195 103,195" stroke="#4a5462" stroke-width="12"/>
+    <path d="M450,214 C450,240 400,246 362,246 M312,228 L312,182 Q312,170 300,170 L262,170 M196,170 C172,170 160,160 160,140 L160,95 C160,62 128,62 128,95 L128,175 C128,190 118,195 103,195" stroke="#d9dde2" stroke-width="9"/>
+  </g>
+  <rect x="96" y="189" width="16" height="12" rx="1.5" fill="#4a5462"/>
+  <!-- Fließrichtung Abgas -->
+  <g stroke="#c8312b" stroke-width="1.5" marker-end="url(#mr)">
+    <line x1="420" y1="238" x2="396" y2="244"/>
+    <line x1="312" y1="214" x2="312" y2="192"/>
+    <line x1="296" y1="170" x2="274" y2="170"/>
+    <line x1="160" y1="140" x2="160" y2="112"/>
+    <line x1="128" y1="112" x2="128" y2="140"/>
+  </g>
+  <!-- Ausstoß am Heck -->
+  <line x1="94" y1="197" x2="46" y2="208" stroke="#4a5462" stroke-width="1.8" marker-end="url(#mg)"/>
+  <g fill="#2c5877"><circle cx="66" cy="214" r="1.8"/><circle cx="56" cy="219" r="1.5"/><circle cx="74" cy="221" r="1.5"/></g>
+
+  <!-- Wassersammler mit Lenzstopfen -->
+  <rect x="298" y="228" width="64" height="54" rx="6" fill="#f4f5f7" stroke="#1d2530" stroke-width="1.5"/>
+  <line x1="306" y1="262" x2="354" y2="262" stroke="#2c5877" stroke-width="1" stroke-dasharray="3 2"/>
+  <rect x="325" y="282" width="10" height="6" fill="#1d2530"/>
+  <!-- Schalldämpfer -->
+  <rect x="196" y="156" width="66" height="28" rx="12" fill="#f4f5f7" stroke="#1d2530" stroke-width="1.5"/>
+  <line x1="218" y1="159" x2="218" y2="181" stroke="#7a828d" stroke-width="1"/>
+  <line x1="240" y1="159" x2="240" y2="181" stroke="#7a828d" stroke-width="1"/>
+
+  <!-- Frischwasserkreis (geschlossen) -->
+  <path d="M602,152 L602,208 Q602,216 610,216 L616,216 Q624,216 624,208 L624,152" fill="none" stroke="#ef7c00" stroke-width="2" stroke-dasharray="5 3"/>
+  <line x1="602" y1="172" x2="602" y2="190" stroke="#ef7c00" stroke-width="1" marker-end="url(#mo)"/>
+  <line x1="624" y1="194" x2="624" y2="176" stroke="#ef7c00" stroke-width="1" marker-end="url(#mo)"/>
+
+  <!-- Seewasserkreis -->
+  <g fill="none" stroke="#2c5877" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M700,326 L700,292"/>
+    <path d="M700,252 L700,246 Q700,236 690,236 L670,236"/>
+    <path d="M657,223 L657,152 Q657,140 645,140 L630,140"/>
+    <path d="M510,140 L474,140 Q462,140 462,152 L462,188"/>
+  </g>
+  <g stroke="#2c5877" stroke-width="1.5" marker-end="url(#mb)">
+    <line x1="700" y1="374" x2="700" y2="350"/>
+    <line x1="700" y1="318" x2="700" y2="302"/>
+    <line x1="657" y1="204" x2="657" y2="184"/>
+    <line x1="500" y1="140" x2="484" y2="140"/>
+    <line x1="462" y1="160" x2="462" y2="178"/>
+  </g>
+  <!-- Wärmetauscher -->
+  <rect x="510" y="128" width="120" height="24" rx="12" fill="#eef3f7" stroke="#1d2530" stroke-width="1.5"/>
+  <g stroke="#2c5877" stroke-width="0.9"><line x1="522" y1="136" x2="618" y2="136"/><line x1="522" y1="140" x2="618" y2="140"/><line x1="522" y1="144" x2="618" y2="144"/></g>
+  <!-- Seewasserpumpe mit Impeller -->
+  <rect x="638" y="231" width="8" height="10" fill="#e2e4e8" stroke="#1d2530" stroke-width="1"/>
+  <circle cx="657" cy="236" r="13" fill="#fff" stroke="#1d2530" stroke-width="1.5"/>
+  <g stroke="#1d2530" stroke-width="1.2" fill="none">
+    <circle cx="657" cy="236" r="3.5"/>
+    <path d="M657,232.5 Q660,228 657,225 M660.5,236 Q665,239 668,236 M657,239.5 Q654,244 657,247 M653.5,236 Q649,233 646,236"/>
+  </g>
+  <!-- Seewasserfilter -->
+  <rect x="689" y="252" width="22" height="40" rx="3" fill="#eef3f7" stroke="#2c5877" stroke-width="1.5"/>
+  <line x1="693" y1="262" x2="707" y2="262" stroke="#2c5877" stroke-width="1"/>
+  <!-- Seeventil -->
+  <rect x="694" y="324" width="12" height="20" rx="1.5" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.2"/>
+  <line x1="706" y1="330" x2="724" y2="321" stroke="#1d2530" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Führungslinien -->
+  <g stroke="#7a828d" stroke-width="0.8" fill="none">
+    <path d="M168,62 L154,70"/>
+    <path d="M60,286 L100,200"/>
+    <path d="M229,150 L229,156"/>
+    <path d="M328,197 L318,199"/>
+    <path d="M290,254 L298,250"/>
+    <path d="M290,271 L325,286"/>
+    <path d="M440,117 L455,196"/>
+    <path d="M570,118 L570,128"/>
+    <path d="M540,207 L540,200"/>
+    <path d="M594,240 L602,216"/>
+    <path d="M720,212 L668,232"/>
+    <path d="M720,272 L711,272"/>
+    <path d="M730,329 L706,334"/>
+    <path d="M372,360 L333,324"/>
+  </g>
+  <g fill="#7a828d">
+    <circle cx="154" cy="70" r="1.8"/><circle cx="100" cy="200" r="1.8"/><circle cx="229" cy="156" r="1.8"/>
+    <circle cx="318" cy="199" r="1.8"/><circle cx="298" cy="250" r="1.8"/><circle cx="325" cy="286" r="1.8"/>
+    <circle cx="455" cy="196" r="1.8"/><circle cx="570" cy="128" r="1.8"/><circle cx="540" cy="200" r="1.8"/>
+    <circle cx="602" cy="216" r="1.8"/><circle cx="668" cy="232" r="1.8"/><circle cx="711" cy="272" r="1.8"/>
+    <circle cx="706" cy="334" r="1.8"/><circle cx="333" cy="324" r="1.8"/>
+  </g>
+
+  <!-- Beschriftungen -->
+  <text x="172" y="62">Schwanenhals</text>
+  <text x="8" y="168">Abgas und</text>
+  <text x="8" y="184">Kühlwasser</text>
+  <text x="8" y="244" fill="#2c5877">Wasserlinie</text>
+  <text x="8" y="302">Auspuffdurchführung</text>
+  <text x="8" y="318">über der Wasserlinie</text>
+  <text x="229" y="146" text-anchor="middle">Schalldämpfer</text>
+  <text x="332" y="202">Abgasleitung</text>
+  <text x="287" y="258" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Wassersammler</text>
+  <text x="287" y="275" text-anchor="end">mit Lenzstopfen</text>
+  <text x="430" y="96" text-anchor="middle">Wassereinspritzung</text>
+  <text x="430" y="112" text-anchor="middle">(Mischkrümmer)</text>
+  <text x="570" y="114" text-anchor="middle">Wärmetauscher</text>
+  <text x="480" y="219" fill="#c8312b">Auspuffkrümmer</text>
+  <text x="480" y="250" fill="#c45f00">Frischwasserkreis</text>
+  <text x="480" y="278" font-weight="600">Motor</text>
+  <text x="722" y="208">Seewasserpumpe</text>
+  <text x="722" y="224">(Impeller)</text>
+  <text x="722" y="276">Seewasserfilter</text>
+  <text x="732" y="333">Seeventil</text>
+  <text x="712" y="388" fill="#2c5877">Seewasser</text>
+  <text x="376" y="372">Antriebswelle</text>
+</svg>
