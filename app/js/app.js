@@ -1,5 +1,6 @@
 import { WISSEN } from './wissen.js';
 import { lichterListe } from './lichter.js';
+import { themaPikto, hafenPikto } from './piktos.js';
 import { REGIONEN, HAEFEN, TYPEN, KUECHE, YACHTEN, YACHTTYP, AUSGANGSHAEFEN } from './revier.js';
 import { planeToern, windName, windLage, sm } from './planer.js';
 import { CHARTER } from './charter-adapter.js';
@@ -161,7 +162,7 @@ function start() {
 
 const kachelThema = w => `
   <li><a class="kachel kachel--thema" href="#/wissen/${w.id}">
-    <span class="kachel__bild"><img src="img/klein/${w.bild}" alt="" loading="lazy"><span class="kachel__nr">${w.nr}</span>${S.gelesen[w.id] ? '<span class="kachel__tick" title="aufgefrischt">✓</span>' : ''}</span>
+    <span class="kachel__bild kachel__bild--pikto">${themaPikto(w.id)}<span class="kachel__nr">${w.nr}</span>${S.gelesen[w.id] ? '<span class="kachel__tick" title="aufgefrischt">✓</span>' : ''}</span>
     <span class="kachel__text"><strong>${esc(w.titel)}</strong>${esc(w.kurz)} · ${w.min} Min.</span>
   </a></li>`;
 
@@ -417,7 +418,7 @@ function revier() {
 const schutzTxt = n => ['offen', 'mäßig', 'geschützt'][n];
 const hafenKachel = (h, d) => `
   <li><a class="hkachel hkachel--${h.typ}" href="#/hafen/${h.id}">
-    <span class="hkachel__kopf"><span class="hkachel__typ">${TYPEN[h.typ]}</span><span class="hkachel__sm">${d < 1 ? 'Start' : `${Math.round(d)} sm`}</span></span>
+    <span class="hkachel__kopf"><span class="hkachel__typ">${hafenPikto(h.typ)}${TYPEN[h.typ]}</span><span class="hkachel__sm">${d < 1 ? 'Start' : `${Math.round(d)} sm`}</span></span>
     <strong>${esc(h.name)}</strong>
     <span class="hkachel__schutz"><span class="schutz schutz--${h.bora}">Bora ${schutzTxt(h.bora)}</span><span class="schutz schutz--${h.jugo}">Jugo ${schutzTxt(h.jugo)}</span></span>
   </a></li>`;
