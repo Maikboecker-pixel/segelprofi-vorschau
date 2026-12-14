@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Setzt das Segelprofi-Lehrbuch FB 2 / FB 3 aus kapitel/*.html als PDF.
 
@@ -18,8 +19,21 @@ from bs4 import BeautifulSoup
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / 'out'
 
+MAXPX = 1400
+
 def data_uri(p):
     p = ROOT / p
+    if p.suffix.lower() in ('.png', '.jpg', '.jpeg') and 'design' not in p.parts:
+        from PIL import Image
+        import io
+        im = Image.open(p)
+        if im.mode in ('RGB', 'L', 'P') and not (im.mode == 'P' and 'transparency' in im.info):
+            im = im.convert('RGB')
+            if max(im.size) > MAXPX:
+                im.thumbnail((MAXPX, MAXPX), Image.LANCZOS)
+            buf = io.BytesIO(); im.save(buf, 'JPEG', quality=84, optimize=True)
+            if buf.tell() < p.stat().st_size:
+                return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
     mime = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml'}[p.suffix.lower()]
     return f'data:{mime};base64,' + base64.b64encode(p.read_bytes()).decode()
 
@@ -45,7 +59,7 @@ def opener(sec):
     foto = f'<div class="foto" style="background-image:url({data_uri("bilder/" + bild)})"></div>'
     return (f'<div class="opener" data-kapitel="{sec["id"]}">{foto}'
             f'<div class="nr">{sec.get("data-nr", "")}</div>'
-            f'<div class="teil">Teil {sec.get("data-teil", "")} · Kapitel {sec.get("data-nr", "")}</div>'
+            f'<div class="teil">{teil_label(sec.get("data-teil", ""))} · Kapitel {sec.get("data-nr", "")}</div>'
             f'<h1>{sec.get("data-titel", "")}</h1>'
             f'<div class="text">{lead_html}{ziele_html}</div>'
             f'<img class="logo" src="{data_uri("design/segelprofi-logo.png")}"></div>')
@@ -84,7 +98,7 @@ def toc(caps, pages):
     for sec in caps:
         teil = sec.get('data-teil', '')
         if teil != last:
-            rows.append(f'<div class="teil">Teil {teil}</div>'); last = teil
+            rows.append(f'<div class="teil">{teil_label(teil)}</div>'); last = teil
         neu = '<span class="neu">NEU</span>' if sec.get('data-neu') else ''
         sub = sec.get('data-unter', '')
         sub = f'<small>{sub}</small>' if sub else ''
@@ -118,13 +132,17 @@ def render(html, pdf):
     subprocess.run(['node', str(ROOT / 'render.js'), str(tmp), str(pdf)], check=True)
     return tmp
 
+def teil_label(t):
+    return t if t == "Anhang" else f"Teil {t}"
+
 def page_of_openers(pdf, caps):
     txt = subprocess.run(['pdftotext', '-layout', str(pdf), '-'], capture_output=True, text=True).stdout.split('\f')
     res = {}
     for sec in caps:
-        key = f'Kapitel {sec.get("data-nr", "")}'
+        key = f'KAPITEL{sec.get("data-nr", "")}(?!\\d)'
         for i, t in enumerate(txt):
-            if key in t and sec.get('data-titel', '').split()[0] in t and 'Teil' in t:
+            T = t.upper().replace(' ', '')
+            if re.search(key, T) and sec.get('data-titel', '').split()[0].upper() in T and 'INDIESEMKAPITEL' in T:
                 res[sec['id']] = i + 1; break
     return res
 
