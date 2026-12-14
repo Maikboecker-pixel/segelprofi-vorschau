@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" font-family="Inter, Arial, sans-serif" font-size="12" fill="#1d2530">
+  <defs>
+    <marker id="pi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2530"/></marker>
+    <marker id="po" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef7c00"/></marker>
+    <marker id="pb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c5877"/></marker>
+  </defs>
+  <!-- Panel 1: voraus -->
+  <g transform="translate(0,0)">
+    <text x="120" y="18" text-anchor="middle" font-weight="600">Gang voraus</text>
+    <path d="M120,36 C160,76 168,130 163,216 L77,216 C72,130 80,76 120,36 Z" fill="#fdf1e3" stroke="#1d2530" stroke-width="1.5"/>
+    <line x1="120" y1="216" x2="120" y2="226" stroke="#1d2530" stroke-width="1.5"/>
+    <ellipse cx="120" cy="230" rx="14" ry="4" fill="#1d2530"/>
+    <line x1="32" y1="190" x2="32" y2="110" stroke="#1d2530" stroke-width="1.5" marker-end="url(#pi)"/>
+    <text x="32" y="206" text-anchor="middle" font-size="10.5">Fahrt</text>
+    <line x1="132" y1="252" x2="196" y2="252" stroke="#ef7c00" stroke-width="3" marker-end="url(#po)"/>
+    <text x="164" y="272" text-anchor="middle" fill="#ef7c00" font-weight="600">Heck nach Stb</text>
+    <path d="M116,52 Q100,44 84,50" fill="none" stroke="#2c5877" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#pb)"/>
+    <text x="62" y="40" text-anchor="middle" fill="#2c5877" font-size="10.5">Bug nach Bb</text>
+    <text x="58" y="150" text-anchor="middle" font-size="10.5" fill="#6b7280">Bb</text>
+    <text x="182" y="150" text-anchor="middle" font-size="10.5" fill="#6b7280">Stb</text>
+  </g>
+  <!-- Panel 2: zurück -->
+  <g transform="translate(240,0)">
+    <text x="120" y="18" text-anchor="middle" font-weight="600">Gang zurück</text>
+    <path d="M120,36 C160,76 168,130 163,216 L77,216 C72,130 80,76 120,36 Z" fill="#fdf1e3" stroke="#1d2530" stroke-width="1.5"/>
+    <line x1="120" y1="216" x2="120" y2="226" stroke="#1d2530" stroke-width="1.5"/>
+    <ellipse cx="120" cy="230" rx="14" ry="4" fill="#1d2530"/>
+    <line x1="208" y1="110" x2="208" y2="190" stroke="#1d2530" stroke-width="1.5" marker-end="url(#pi)"/>
+    <text x="208" y="100" text-anchor="middle" font-size="10.5">Fahrt</text>
+    <line x1="108" y1="252" x2="44" y2="252" stroke="#ef7c00" stroke-width="3" marker-end="url(#po)"/>
+    <text x="76" y="272" text-anchor="middle" fill="#ef7c00" font-weight="600">Heck nach Bb</text>
+    <path d="M124,52 Q140,44 156,50" fill="none" stroke="#2c5877" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#pb)"/>
+    <text x="178" y="40" text-anchor="middle" fill="#2c5877" font-size="10.5">Bug nach Stb</text>
+    <text x="58" y="150" text-anchor="middle" font-size="10.5" fill="#6b7280">Bb</text>
+    <text x="182" y="150" text-anchor="middle" font-size="10.5" fill="#6b7280">Stb</text>
+  </g>
+  <text x="240" y="294" text-anchor="middle" font-size="10.5" fill="#6b7280">Rechtsdrehender Propeller, Draufsicht (Bug oben)</text>
+</svg>

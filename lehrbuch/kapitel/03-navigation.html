@@ -1,0 +1,590 @@
+<section class="kapitel" id="navigation" data-nr="3" data-teil="C · Navigation" data-titel="Navigation" data-kurz="Navigation" data-bild="navigation.jpg" data-unter="Gradnetz, Seekarte, Position, Distanz, Kurs, Kompass, Missweisung, Ablenkung, Koppeln, Peilen, Strom">
+<p class="lead">Wo bin ich, wie weit ist es, welchen Kurs steuere ich? Mit Seekarte, Zirkel, zwei Navigationsdreiecken und dem Kompass beantworten Sie diese Fragen auch dann, wenn das GPS ausfällt.</p>
+<ul class="ziele">
+<li>Gradnetz, Seekarte und Mercatorprojektion verstehen</li>
+<li>Positionen bestimmen und eintragen, Entfernungen messen</li>
+<li>Kurse aus der Karte nehmen und mit Missweisung und Ablenkung in Kompasskurse umrechnen</li>
+<li>Fahrt, Zeit und Distanz rechnen, Koppelort und Kreuzpeilung</li>
+<li>Kompass kontrollieren, Stromversetzung mit dem Stromdreieck ermitteln</li>
+<li>Die Übungen N1 bis N8 auf der Übungskarte 100-17 lösen</li>
+</ul>
+
+<aside class="info"><h4>Was Sie brauchen</h4>
+<p>Für dieses Kapitel brauchen Sie die Übungsseekarte <b>100-17 (Lošinj – Molat)</b>, einen Navigationszirkel, zwei Navigationsdreiecke und einen weichen Bleistift. Die Lösungen aller Übungen stehen im Anhang "Lösungen der Übungen".</p></aside>
+
+<h2>Das Gradnetz der Erde</h2>
+<p>Um jeden Ort auf der Erde eindeutig zu bezeichnen, legt man ein Netz aus <b>Breitenkreisen</b> und <b>Längenkreisen</b> (Meridianen) über die Erdkugel. Nach diesem Gradnetz arbeiten Seekarten ebenso wie GPS und Kartenplotter.</p>
+<div class="spalten">
+<div>
+<h4>Breitenkreise (Breitenparallele)</h4>
+<p>Sie verlaufen parallel zum Äquator und werden zu den Polen hin kleiner. Der Äquator hat die Breite 0°, die Pole liegen auf 90° N und 90° S. Die Breite gibt an, wie weit ein Ort nördlich oder südlich des Äquators liegt.</p>
+</div>
+<div>
+<h4>Längenkreise (Meridiane)</h4>
+<p>Sie laufen von Pol zu Pol und sind alle gleich groß. Der Nullmeridian geht durch Greenwich bei London. Von dort zählt man je 180° nach Osten (E) und nach Westen (W). Die Meridiane sind <b>nicht</b> parallel: Sie laufen an den Polen zusammen.</p>
+</div>
+</div>
+<figure class="drittel"><img src="../fig/navigation-gradnetz.png" alt="Erdkugel mit Breitenkreisen, Meridianen, Greenwich und Äquator"><figcaption><b>Abb.</b> Gradnetz: Breite (BG) nördlich und südlich des Äquators, Länge (LG) östlich und westlich von Greenwich</figcaption></figure>
+
+<h3>Grad, Minute, Sekunde</h3>
+<table>
+<thead><tr><th style="width:40%">Einheit</th><th>Unterteilung</th></tr></thead>
+<tbody>
+<tr><td>1 Grad (1°)</td><td>60 Minuten (60')</td></tr>
+<tr><td>1 Minute (1')</td><td>60 Sekunden (60'')</td></tr>
+<tr><td>1 Sekunde (1'')</td><td>60 Meridiantertien; eine Meridiantertie der Breite ist rund 0,51 m</td></tr>
+</tbody>
+</table>
+<p>Kroatien liegt nördlich des Äquators und östlich von Greenwich. Alle Positionen in diesem Buch sind deshalb <b>Nord</b> und <b>Ost</b>. Auf der Seekarte nimmt die Breite von unten (Süden) nach oben (Norden) zu, die Länge von links (Westen) nach rechts (Osten). Die Skalen am linken und rechten Rand sind gleich, ebenso die am oberen und unteren Rand.</p>
+
+<h3>Warum die Karte mehr Längen- als Breitenminuten zeigt</h3>
+<p>Auf der Übungskarte 100-17 finden Sie keinen ganzen Breitengrad (der 44. liegt auf dem Blatt südlich davon, der 45. auf dem Blatt nördlich), aber gleich zwei ganze Längengrade, den 14. und den 15. Der Grund: Die Meridiane laufen zu den Polen hin zusammen. Eine Längenminute ist nur am Äquator etwa 1 sm lang, mit zunehmender Breite wird sie kürzer (Faktor cos φ). Auf 44° N ist eine Längenminute nur etwa <b>0,72 sm</b> lang. Ein Kartenblatt deckt deshalb mehr Längen- als Breitenminuten ab.</p>
+
+<h2>Die Seekarte</h2>
+<p>Im Titelfeld jeder Seekarte stehen Name, Nummer, Maßstab und weitere Angaben zum Revier, etwa die Bezugsflächen für Tiefen und Höhen. Norden ist oben. Fast jede Karte enthält mindestens eine <b>Kartenrose</b> mit 360°-Teilung und der Angabe der Missweisung. Auf kroatischen Seekarten ist das Land gelb, Wasser bis 10 m Tiefe blassblau und die übrigen Wasserflächen sind weiß.</p>
+
+<h3>Die Mercatorprojektion</h3>
+<p>Die gekrümmte Erdoberfläche lässt sich nicht verzerrungsfrei in eine Ebene bringen. Seekarten verwenden deshalb meist die <b>Mercatorprojektion</b>. Sie ist <b>winkeltreu</b>: Ein Winkel in der Karte entspricht dem Winkel in der Natur. Dazu werden die Meridiane als parallele Geraden gezeichnet. Damit die Winkel trotzdem stimmen, werden die Abstände der Breitenkreise zum Pol hin im selben Maß gestreckt (mit dem Faktor 1/cos φ, also sec φ). Das ist eine mathematische Konstruktion, keine einfache Abwicklung eines Zylinders. Folge: Je weiter vom Äquator, desto größer die Darstellung, und auch die <b>Breitenminuten werden zum Pol hin länger</b>.</p>
+<h4>Vorteile der Mercatorkarte</h4>
+<ul>
+<li>Breitenkreise und Meridiane sind gerade Linien und stehen senkrecht aufeinander.</li>
+<li>Ein Kurs mit gleichbleibendem Winkel zu Nord (Loxodrome) ist eine Gerade.</li>
+<li>Winkel in der Karte entsprechen den Winkeln in der Natur.</li>
+<li>Distanzen lassen sich am seitlichen Kartenrand abgreifen, und zwar auf Höhe der gemessenen Strecke.</li>
+</ul>
+
+<h3>Maßstäbe</h3>
+<table>
+<thead><tr><th style="width:40%">Kartenart</th><th>Maßstab</th></tr></thead>
+<tbody>
+<tr><td>Hafenkarte, Hafenplan</td><td>1 : 5.000 bis 1 : 50.000</td></tr>
+<tr><td>Küstenkarte</td><td>1 : 60.000 bis 1 : 200.000</td></tr>
+<tr><td>Übersegler</td><td>1 : 200.000 bis 1 : 1.000.000</td></tr>
+</tbody>
+</table>
+
+<h2>Positionen bestimmen</h2>
+<p>Eine Position besteht aus zwei Werten: der <b>Breite</b> (nördlich oder südlich des Äquators) und der <b>Länge</b> (östlich oder westlich von Greenwich). Man nennt immer <b>zuerst die Breite, dann die Länge</b>, zum Beispiel <b>44°35'51'' N / 14°52'24'' E</b> (N = Nord, E = East, Ost).</p>
+<p>Die Breite lesen Sie am linken oder rechten Kartenrand ab, die Länge am oberen oder unteren Rand. Die Randskalen sind in Minuten geteilt, jede Minute in fünf Teile zu 12''.</p>
+<figure class="halb"><img src="../fig/navigation-kartenrand.png" alt="Vergrößerte linke untere Ecke der Übungskarte mit Minuten- und 12-Sekunden-Teilung"><figcaption><b>Abb.</b> Linke untere Ecke der Übungskarte 100-17, stark vergrößert: 1 Minute Breite am Seitenrand, 1 Minute Länge am unteren Rand, kleinste Teilung je 12''</figcaption></figure>
+
+<h3>Minuten und Sekunden oder Dezimalminuten</h3>
+<p>Positionen werden in Grad, Minuten und Sekunden oder in Grad und <b>Dezimalminuten</b> angegeben. GPS-Geräte zeigen meist Dezimalminuten. Zum Umrechnen teilen Sie die Sekunden durch 60:</p>
+<div class="formel">Dezimalminuten = Minuten + Sekunden ÷ 60 &nbsp;·&nbsp; 35'51'' = 35 + 51 ÷ 60 = 35,85'</div>
+<p>Die Position oben lautet also auch <b>44°35,85' N / 14°52,40' E</b>.</p>
+<aside class="tipp"><h4>Prüfungstipp</h4><p>Beherrschen Sie beide Schreibweisen und die Umrechnung in beide Richtungen. Rückwärts gilt: Sekunden = Nachkommastelle × 60, also 0,4' = 24''.</p></aside>
+
+<h3>So lesen Sie eine Position ab</h3>
+<figure class="halb"><img src="../fig/navigation-kartenecke.png" alt="Rechte untere Ecke der Übungskarte mit beschrifteten Minuten am Rand"><figcaption><b>Abb.</b> Rechte untere Ecke der Übungskarte. Die Ecke selbst liegt auf 44°09'00'' N / 15°00'00'' E.</figcaption></figure>
+<ol>
+<li>Ziehen Sie mit Bleistift vom gesuchten Punkt eine Linie im rechten Winkel zum seitlichen Kartenrand und lesen Sie dort die <b>Breite</b> ab.</li>
+<li>Ziehen Sie eine zweite Linie senkrecht zum unteren oder oberen Rand und lesen Sie die <b>Länge</b> ab.</li>
+<li>Geübter und genauer geht es mit dem <b>Navigationszirkel</b>: Im Punkt einstechen, bis zur nächsten Hilfslinie (Breitenparallel oder Meridian) aufziehen, den Zirkel an die Randskala legen und den Wert ablesen.</li>
+</ol>
+<figure class="halb"><img src="../fig/navigation-position-m.png" alt="Kartenausschnitt mit eingekreistem Zeichen M und Hilfslinien zum Rand"><figcaption><b>Abb.</b> Das Kartenzeichen "M" (Grundbeschaffenheit Schlamm) liegt auf 44°12'59'' N / 14°57'42'' E</figcaption></figure>
+
+<h3>Probieren Sie es: Leuchtfeuer Trstenik</h3>
+<p>Bestimmen Sie die Position des Leuchtfeuers auf der Insel <b>Trstenik</b> im oberen Kartenteil, östlich der Insel Cres. Messpunkt ist der kleine Kreis bzw. Stern am Fuß des Leuchtfeuersymbols. Messen Sie zuerst die Breite, dann die Länge, und rechnen Sie das Ergebnis in Dezimalminuten um.</p>
+<div class="fig-grid" style="--n:2">
+<figure><img src="../fig/navigation-trstenik.png" alt="Kartenausschnitt der Insel Trstenik mit Leuchtfeuer"><figcaption><b>Abb.</b> Insel Trstenik mit Leuchtfeuer BC Bl 10s 26m 11/8M</figcaption></figure>
+<figure><img src="../fig/navigation-sternchen.png" alt="Leuchtfeuersymbol mit Stern am Fuß als Messpunkt"><figcaption><b>Abb.</b> Messpunkt ist der Stern am Fuß des Leuchtfeuersymbols</figcaption></figure>
+</div>
+<p><b>Ergebnis:</b> Auf der Übungskarte messen Sie etwa <b>44°40'06'' N / 14°35'00'' E</b>, also 44°40,1' N / 14°35,0' E. Das amtliche Feuerverzeichnis gibt für das Feuer 44°40'07'' N / 14°34'41'' E an. Kleine Unterschiede zwischen Karte, Feuerverzeichnis und GPS sind normal: Zeichengenauigkeit, Kartenausgabe und Bezugssystem spielen mit. Für die Übungen gilt der auf der Übungskarte gemessene Wert.</p>
+
+<div class="uebung" id="N1"><h4><span class="nr">N1</span>Position suchen</h4>
+<p>Jetzt umgekehrt: Suchen Sie auf der Übungskarte die Position <b>44°35'51'' N / 14°52'24'' E</b> (= 44°35,85' N / 14°52,40' E). Was befindet sich dort?</p>
+<p>Es ist: ____________________________________________</p></div>
+
+<h2>Entfernungen messen</h2>
+<p>Vor jedem Törn wollen Sie wissen, wie weit es von A nach B ist: für die Fahrtdauer und für den Treibstoffvorrat. Entfernungen messen Sie am <b>seitlichen Kartenrand</b>, also an der Breitenskala. Eine <b>Breitenminute entspricht rund einer Seemeile</b>.</p>
+<table>
+<thead><tr><th style="width:40%">Einheit</th><th>Wert</th></tr></thead>
+<tbody>
+<tr><td>1 Seemeile (sm)</td><td>1.852 m, rund 1 Breitenminute</td></tr>
+<tr><td>1 Seemeile</td><td>10 Kabellängen (kbl)</td></tr>
+<tr><td>1 Kabellänge</td><td>0,1 sm = 185,2 m</td></tr>
+</tbody>
+<caption>1.852 m ist ein international festgelegter Mittelwert. Weil die Erde abgeplattet ist, ist eine Breitenminute in Wirklichkeit zwischen etwa 1.843 m (Äquator) und 1.862 m (Pol) lang.</caption>
+</table>
+<p>Eine Entfernung können Sie als "3 sm und 2 Kabellängen" oder als "3,2 sm" angeben. Die Kommaschreibweise ist heute üblicher. Die 12''-Teilung am Rand entspricht genau 0,2 sm oder 2 Kabellängen.</p>
+<aside class="achtung"><h4>Achtung</h4><p>Messen Sie Entfernungen <b>nie am oberen oder unteren Rand</b>: Dort stehen Längenminuten, und die sind auf 44° N nur etwa 0,72 sm lang. Greifen Sie die Distanz am Seitenrand <b>auf Höhe der Strecke</b> ab, denn auf der Mercatorkarte werden die Breitenminuten nach Norden hin länger. Bei langen Nord-Süd-Strecken messen Sie in Etappen.</p></aside>
+<figure class="halb"><img src="../fig/navigation-kabellaengen.png" alt="Kartenrand mit Kennzeichnung einer Seemeile und zwei Kabellängen"><figcaption><b>Abb.</b> Am Seitenrand: 1 Breitenminute = rund 1 sm, eine kleine Teilung = 2 Kabellängen = 0,2 sm</figcaption></figure>
+
+<h3>So messen Sie mit dem Zirkel</h3>
+<ol>
+<li>Stechen Sie mit dem Zirkel im Ausgangspunkt ein und öffnen Sie ihn bis zum Zielpunkt.</li>
+<li>Legen Sie den Zirkel ohne ihn zu verstellen am seitlichen Kartenrand an, auf Höhe der Strecke.</li>
+<li>Zählen Sie die Minuten (= Seemeilen) und Teilstriche (= 0,2 sm) zwischen den Spitzen.</li>
+</ol>
+<div class="fig-grid" style="--n:2">
+<figure><img src="../fig/navigation-zirkel.png" alt="Zirkel zwischen den Leuchtfeuern Trstenik und Dolfin"><figcaption><b>Abb.</b> Zirkel von Feuer Trstenik bis Feuer Dolfin öffnen</figcaption></figure>
+<figure><img src="../fig/navigation-zirkel-rand.png" alt="Zirkel am rechten Kartenrand bei 44°40' angelegt"><figcaption><b>Abb.</b> Den Zirkel am Seitenrand auf gleicher Breite anlegen und ablesen</figcaption></figure>
+</div>
+
+<div class="uebung" id="N2"><h4><span class="nr">N2</span>Entfernung messen</h4>
+<p>Messen Sie die Entfernung vom Leuchtfeuer der Insel <b>Trstenik</b> zum Leuchtfeuer der benachbarten Insel <b>Dolfin</b>. Messpunkt ist jeweils der Stern am Fuß des Feuersymbols.</p>
+<p>Entfernung: ________ sm</p></div>
+
+<h2>Kurse aus der Karte nehmen</h2>
+<p>Der Kurs ist der Winkel zwischen Nord und der Richtung, in die Sie fahren wollen, gezählt im Uhrzeigersinn von 000° bis 360°. Sie nehmen ihn mit zwei Navigationsdreiecken aus der Karte, entweder an der Kartenrose oder direkt an der Skala des Dreiecks.</p>
+<figure><img src="../fig/navigation-trstenik-dolfin.png" alt="Kartenausschnitt mit den Inseln Trstenik und Dolfin"><figcaption><b>Abb.</b> Trstenik (links) und Dolfin (rechts) mit ihren Leuchtfeuern</figcaption></figure>
+
+<h3>Mit der Kartenrose</h3>
+<ol>
+<li>Legen Sie ein Dreieck mit der langen Kante genau durch beide Punkte (hier die beiden Feuer).</li>
+<li>Legen Sie das zweite Dreieck als Lineal an das erste an.</li>
+<li>Schieben Sie das erste Dreieck parallel bis zur Kartenrose, bis die Kante genau durch den <b>Mittelpunkt der Rose</b> geht. Reicht ein Zug nicht, setzen Sie das zweite Dreieck um und schieben weiter.</li>
+<li>Lesen Sie am Außenring der Rose ab. Für Trstenik → Dolfin gilt der Wert auf der Seite, in die Sie fahren, für die Gegenrichtung der Wert gegenüber (± 180°).</li>
+</ol>
+<figure class="halb"><img src="../fig/navigation-kartenrose.png" alt="Kartenrose der Übungskarte mit Missweisungsangabe"><figcaption><b>Abb.</b> Kartenrose unterhalb von Trstenik und Dolfin mit der Angabe "2°21' E 2007 (6' E)"</figcaption></figure>
+<figure><img src="../fig/navigation-dreiecke.png" alt="Zwei Navigationsdreiecke, die die Kurslinie zur Kartenrose verschieben"><figcaption><b>Abb.</b> Das obere Dreieck liegt durch beide Feuer, das untere dient als Lineal für die Parallelverschiebung</figcaption></figure>
+<div class="fig-grid" style="--n:2">
+<figure><img src="../fig/navigation-dreiecke-2a.png" alt="Parallelverschiebung, erster Schritt"><figcaption><b>Abb.</b> Reicht ein Zug nicht ...</figcaption></figure>
+<figure><img src="../fig/navigation-dreiecke-2b.png" alt="Parallelverschiebung, zweiter Schritt"><figcaption><b>Abb.</b> ... wird das Lineal-Dreieck umgesetzt</figcaption></figure>
+</div>
+<figure class="halb"><img src="../fig/navigation-kurs-ablesen.png" alt="Dreieck mit der Kante durch den Mittelpunkt der Kartenrose"><figcaption><b>Abb.</b> Die Kante geht durch den Mittelpunkt der Rose, der Kurs wird am Außenring abgelesen</figcaption></figure>
+<aside class="achtung"><h4>Achtung</h4><p>Der Winkel an der Kartenrose ist der <b>rechtweisende Kurs (rwK)</b>, bezogen auf geografisch Nord. Er ist <b>nicht</b> der Wert, den Sie am Kompass steuern. Für den Kompasskurs müssen Sie noch Missweisung und Ablenkung berücksichtigen (Abschnitte "Missweisung" und "Ablenkung" in diesem Kapitel).</p></aside>
+
+<div class="uebung" id="N3"><h4><span class="nr">N3</span>Kurs bestimmen</h4>
+<p>Bestimmen Sie den rechtweisenden Kurs zwischen den Leuchtfeuern:</p>
+<p>Trstenik → Dolfin: rwK ______° &nbsp;&nbsp;&nbsp; Dolfin → Trstenik: rwK ______°</p></div>
+
+<h3>Mit der Skala des Navigationsdreiecks</h3>
+<p>Ist keine Kartenrose in der Nähe, lesen Sie den Kurs am Dreieck selbst ab. Das geht mit einem Kursdreieck mit Gradteilung (Navigationsdreieck):</p>
+<ol>
+<li>Legen Sie die Kante des Dreiecks durch beide Punkte.</li>
+<li>Verschieben Sie es parallel, bis ein Meridian (eine senkrechte Linie der Karte) genau durch den <b>Nullpunkt</b> in der Mitte der langen Kante läuft.</li>
+<li>Lesen Sie an der Gradskala des Dreiecks dort ab, wo der Meridian sie schneidet. Auch hier gibt es zwei Werte, einen für jede Richtung.</li>
+</ol>
+<figure class="halb"><img src="../fig/navigation-dreieck-skala.png" alt="Navigationsdreieck mit Meridian durch den Nullpunkt"><figcaption><b>Abb.</b> Der Meridian läuft durch den Nullpunkt, der Kurs steht an der Skala des Dreiecks</figcaption></figure>
+<aside class="info"><h4>Gut zu wissen</h4><p>Bei manchen Dreiecken liegt der Nullpunkt direkt an der Kante, bei anderen (wie in der Abbildung) etwas darunter. Achten Sie darauf, welchen Punkt Ihr Dreieck verwendet.</p></aside>
+
+<h2>Fahrt, Zeit und Distanz</h2>
+<p>Die Geschwindigkeit auf See heißt <b>Fahrt</b> und wird in <b>Knoten (kn)</b> gemessen, auf kroatisch <i>čvor</i> (čv). Ein Knoten ist eine Seemeile pro Stunde, also 1,852 km/h oder rund 0,51 m/s. Das ist ziemlich genau eine Meridiantertie pro Sekunde.</p>
+<div class="formel">1 kn = 1 sm/h = 1,852 km/h</div>
+<p>Mit der Zeit in Minuten gelten diese drei Formeln:</p>
+<div class="formel">Fahrt F (kn) = Distanz D (sm) × 60 ÷ Zeit t (min)<br>Zeit t (min) = Distanz D (sm) × 60 ÷ Fahrt F (kn)<br>Distanz D (sm) = Fahrt F (kn) × Zeit t (min) ÷ 60</div>
+<p><b>Beispiel:</b> 4,8 sm bei 6 kn dauern 4,8 × 60 ÷ 6 = 48 min.</p>
+<aside class="achtung"><h4>Achtung: Zeitzone</h4><p>Uhrzeiten in nautischen Unterlagen stehen nicht immer in UTC (koordinierte Weltzeit). Welche Zone gilt, steht in der jeweiligen Unterlage. Die Gezeitentafeln des kroatischen Hydrografischen Instituts (HHI) etwa verwenden MEZ. Im Sommer müssen Sie dann selbst eine Stunde für die Sommerzeit addieren.</p></aside>
+
+<h2>Der Kompass</h2>
+<p>Der Kompass zeigt die Himmelsrichtung an und ist das wichtigste Navigationsinstrument an Bord. Man unterscheidet den <b>Kreiselkompass</b> der Berufsschifffahrt und den <b>Magnetkompass</b>. Auf Yachten ist der Magnetkompass in Form des Flüssigkeitskompasses Standard.</p>
+
+<h3>Der Flüssigkeitskompass</h3>
+<p>Das Gehäuse, der <b>Kompasskessel</b>, ist aus nichtmagnetischem Material und mit Kompassöl oder einem Gemisch aus destilliertem Wasser und Alkohol (gegen Einfrieren) gefüllt. Darin dreht sich die <b>Kompassrose</b> mit 360°-Teilung auf einer Iridiumspitze in einem Rubinhütchen. Unter der Rose sitzen 2, 4 oder 6 Magnetstäbe, die sie nach Norden ausrichten. Schwimmkörper verringern die Reibung, die Rose schwimmt fast. Über eine Nachfüllschraube seitlich am Kessel lässt sich Flüssigkeit nachfüllen.</p>
+<p>Die <b>Steuerstriche</b> sind Marken am Gehäuserand und müssen genau in der Längsachse des Schiffs stehen. Am vorderen Steuerstrich, nachts schwach rot beleuchtet, lesen Sie den Kurs ab. Die Rose zeigt nicht nach geografisch Nord, sondern wegen Missweisung und Ablenkung nach <b>Magnetkompass-Nord</b>.</p>
+<figure class="halb"><img src="../fig/navigation-kompass.png" alt="Kompassrose mit Himmelsrichtungen und Foto eines Steuerkompasses"><figcaption><b>Abb.</b> Himmelsrichtungen auf der Kompassrose (N 000°, E 090°, S 180°, W 270°) und ein Steuerkompass</figcaption></figure>
+
+<h2>Fachbegriffe und Abkürzungen</h2>
+<p>In der Navigation hat jede Nordrichtung, jeder Kurs und jede Peilung ein eigenes Kürzel. Lernen Sie diese genau, denn in der Prüfung werden sie ohne Erklärung verwendet.</p>
+<table>
+<thead><tr><th style="width:24%">Begriff</th><th style="width:10%">Abk.</th><th>Bedeutung</th></tr></thead>
+<tbody>
+<tr><td>Rechtweisend Nord</td><td>rwN</td><td>Geografisch Nord, die Richtung der Meridiane zum Nordpol.</td></tr>
+<tr><td>Missweisend Nord</td><td>mwN</td><td>Magnetisch Nord am Ort, also die Richtung der Feldlinien des Erdmagnetfelds. So würde ein ungestörter Kompass zeigen.</td></tr>
+<tr><td>Magnetkompass-Nord</td><td>MgN</td><td>Die Nordrichtung, die der <b>Bordkompass</b> tatsächlich anzeigt. Sie weicht wegen der Ablenkung durch das Schiff von mwN ab.</td></tr>
+<tr><td>Missweisung, Variation</td><td>Mw</td><td>Winkel zwischen rwN und mwN. Ost (E) = plus, West (W) = minus. Steht in der Kartenrose.</td></tr>
+<tr><td>Ablenkung, Deviation</td><td>Abl</td><td>Winkel zwischen mwN und MgN. Ost = plus, West = minus. Hängt vom Kurs ab und steht in der Deviationstabelle des Schiffs.</td></tr>
+<tr><td>Magnetkompass-Fehlweisung</td><td>MgFw, f</td><td>Summe aus Ablenkung und Missweisung (f = Abl + Mw), also der Winkel zwischen rwN und MgN.</td></tr>
+<tr><td>Rechtvorausrichtung</td><td>rv</td><td>Die Kielrichtung der Yacht.</td></tr>
+<tr><td>Rechtweisender Kurs</td><td>rwK</td><td>Winkel von rwN zur Rechtvorausrichtung.</td></tr>
+<tr><td>Missweisender Kurs</td><td>mwK</td><td>Winkel von mwN zur Rechtvorausrichtung.</td></tr>
+<tr><td>Magnetkompasskurs</td><td>MgK</td><td>Winkel von MgN zur Rechtvorausrichtung. Wird direkt am Steuerkompass abgelesen.</td></tr>
+<tr><td>Magnetkompasspeilung</td><td>MgP</td><td>Winkel von MgN zur Richtung eines gepeilten Objekts.</td></tr>
+<tr><td>Missweisende Peilung</td><td>mwP</td><td>Winkel von mwN zum Objekt. Das liefert ein Handpeilkompass, wenn in etwa 1 m Umkreis keine Metallteile oder Elektrik die Anzeige stören.</td></tr>
+<tr><td>Rechtweisende Peilung</td><td>rwP</td><td>Winkel von rwN zur Richtung des Objekts. Mit dem Handpeilkompass gilt rwP = mwP + Mw.</td></tr>
+<tr><td>Seitenpeilung</td><td>SP</td><td>Winkel zwischen Rechtvorausrichtung und der Richtung zum Objekt.</td></tr>
+<tr><td>Koppelort</td><td>Ok</td><td>Auch "gegisster Ort". Die Position, die aus gesteuerten Kursen, gefahrenen Distanzen und bekannten Einflüssen (z. B. Abdrift) errechnet wird.</td></tr>
+<tr><td>Beobachteter Ort</td><td>Ob</td><td>Auch "Fix". Die Position aus Peilungen (z. B. Kreuzpeilung) oder anderen Beobachtungen.</td></tr>
+<tr><td>Besteckversetzung</td><td>BV</td><td>Rechtweisende Richtung und Distanz vom Ok zum Ob, also der Vektor von Ok nach Ob.</td></tr>
+<tr><td>Kartenkurs</td><td>KaK</td><td>Der Kurs, der in der Seekarte gezeichnet wird. Nur ohne Wind- und Stromeinfluss ist er gleich dem rwK.</td></tr>
+<tr><td>Kurs durchs Wasser</td><td>KdW</td><td>Winkel von rwN zum Weg durchs Wasser: rwK plus Beschickung für Wind. Er ist kein Kompasswert.</td></tr>
+<tr><td>Kurs über Grund</td><td>KüG</td><td>Winkel von rwN zum tatsächlichen Weg über Grund: KdW plus Beschickung für Strom.</td></tr>
+<tr><td>Beschickung Wind</td><td>BW</td><td>Winkel, um den der Wind das Schiff vom rwK abdrängt (Abdrift).</td></tr>
+<tr><td>Beschickung Strom</td><td>BS</td><td>Winkel, um den der Strom das Schiff vom KdW versetzt.</td></tr>
+<tr><td>Fahrt durchs Wasser</td><td>FdW</td><td>Geschwindigkeit gegenüber dem Wasser, wie sie das Log anzeigt.</td></tr>
+<tr><td>Fahrt über Grund</td><td>FüG</td><td>Geschwindigkeit gegenüber dem Meeresgrund, wie sie das GPS anzeigt.</td></tr>
+<tr><td>Seemeile</td><td>sm</td><td>1.852 m, rund eine Breitenminute. Auch nm (nautical mile).</td></tr>
+</tbody>
+</table>
+
+<h2>Die Missweisung (Variation)</h2>
+<p>Die Kompassrose richtet sich nach dem Erdmagnetfeld aus. Dessen Feldlinien laufen aber meist nicht genau parallel zu den Meridianen. Die magnetischen Pole liegen nicht an den geografischen Polen und wandern im Lauf der Zeit. Dazu verbiegen bestimmte geologische Formationen die Feldlinien örtlich. Deshalb unterscheidet man:</p>
+<ul>
+<li><b>rechtweisend Nord (rwN)</b>: geografisch Nord, Richtung der Meridiane</li>
+<li><b>missweisend Nord (mwN)</b>: magnetisch Nord am Ort, Richtung der Feldlinien</li>
+</ul>
+<p>Den Winkel zwischen rwN und mwN nennt man <b>Missweisung (Mw)</b> oder <b>Variation</b>.</p>
+<figure class="drittel"><img src="../fig/navigation-erdmagnetfeld.png" alt="Erdkugel mit geografischen und magnetischen Polen und dem Winkel Variation"><figcaption><b>Abb.</b> Geografische und magnetische Pole liegen nicht an derselben Stelle. Der Winkel dazwischen ist die Variation.</figcaption></figure>
+<p>Ein Kurs aus der Karte lässt sich daher nicht direkt am Kompass steuern, und ein Kompasskurs nicht direkt in die Karte übertragen. Sie müssen ihn um die Missweisung berichtigen. Das nennt man <b>beschicken</b>.</p>
+<ul>
+<li><b>Rechtweisender Kurs (rwK)</b>: Winkel zwischen rwN und der Rechtvorausrichtung (rv), also der Kielrichtung</li>
+<li><b>Missweisender Kurs (mwK)</b>: Winkel zwischen mwN und der Rechtvorausrichtung</li>
+</ul>
+<div class="formel">mwK + Mw = rwK</div>
+<p>Liegt mwN <b>östlich</b> von rwN, ist die Missweisung östlich (<b>Mw Ost, +</b>). Sie wird zum mwK addiert, um den rwK zu erhalten. Liegt mwN <b>westlich</b> von rwN, ist die Missweisung westlich (<b>Mw West, −</b>) und wird abgezogen.</p>
+<div class="fig-grid" style="--n:2">
+<figure><img src="../fig/navigation-mw-ost.png" alt="Skizze: mwN 8 Grad östlich von rwN, mwK 37 Grad, rwK 45 Grad"><figcaption><b>Abb.</b> Mw 8° Ost: mwK 037° + 8° = rwK 045°</figcaption></figure>
+<figure><img src="../fig/navigation-mw-west.png" alt="Skizze: mwN 14 Grad westlich von rwN, mwK 57 Grad, rwK 43 Grad"><figcaption><b>Abb.</b> Mw 14° West: mwK 057° − 14° = rwK 043°</figcaption></figure>
+</div>
+
+<h3>Die Missweisung aus der Seekarte</h3>
+<p>Die Missweisung steht in der Kartenrose, zusammen mit dem <b>Bezugsjahr</b> und der <b>jährlichen Änderung</b> in Klammern. Für das aktuelle Jahr rechnen Sie die Änderung hoch.</p>
+<div class="fig-grid" style="--n:2">
+<figure><img src="../fig/navigation-rose-ost.png" alt="Kartenrose mit 2°30' E 2007 (6' E)"><figcaption><b>Abb.</b> Beispiel Ost: "2°30' E 2007 (6' E)": 2007 betrug die Mw 2°30' Ost, jährlich kommen 6' Ost hinzu.</figcaption></figure>
+<figure><img src="../fig/navigation-rose-west.png" alt="Kartenrose mit 1°10' W 2005 (3' W)"><figcaption><b>Abb.</b> Beispiel West: "1°10' W 2005 (3' W)": 2005 betrug die Mw 1°10' West, jährlich kommen 3' West hinzu.</figcaption></figure>
+</div>
+<ol>
+<li><b>Jahresänderung hochrechnen:</b> Anzahl der Jahre × jährliche Änderung. Die Änderung hat ein <b>eigenes Vorzeichen</b>: E = +, W = −. Bei "1°10' W (3' W)" wird die westliche Mw jedes Jahr größer. Stünde dort "(3' E)", würde sie jedes Jahr um 3' kleiner.</li>
+<li><b>Runden auf ganze Grad:</b> ab 30' aufrunden, unter 30' abrunden.</li>
+<li><b>Vorzeichen setzen:</b> Mw Ost = +, Mw West = −.</li>
+</ol>
+<table>
+<thead><tr><th>Jahr</th><th>Beispiel Ost: 2°30' E 2007 (6' E)</th><th>Jahr</th><th>Beispiel West: 1°10' W 2005 (3' W)</th></tr></thead>
+<tbody>
+<tr><td>2008</td><td>2°36' E → <b>+3°</b></td><td>2006</td><td>1°13' W → <b>−1°</b></td></tr>
+<tr><td>2009</td><td>2°42' E → <b>+3°</b></td><td>2007</td><td>1°16' W → <b>−1°</b></td></tr>
+<tr><td>2010</td><td>2°48' E → <b>+3°</b></td><td>2008</td><td>1°19' W → <b>−1°</b></td></tr>
+</tbody>
+</table>
+<p><b>Praxisbeispiel:</b> Sie haben in der Karte für Trstenik → Dolfin einen rwK von 073° gemessen (Übung N3). Im Ost-Beispiel (Mw +3°) steuern Sie mwK 073° − 3° = <b>070°</b>, im West-Beispiel (Mw −1°) mwK 073° + 1° = <b>074°</b>.</p>
+<aside class="info"><h4>Die Missweisung heute <span class="stand">Stand 2026</span></h4><p>Die Übungen arbeiten mit den Jahren 2007 bis 2014, wie sie auf der Übungskarte stehen. Seither ist die Missweisung deutlich gewachsen: Im Revier Lošinj/Pag beträgt sie Ende 2026 laut Weltmagnetfeldmodell WMM2025 etwa <b>4°40' E</b> und nimmt um rund 5,7' pro Jahr zu. Gerundet sind das <b>+5°</b>. Verwenden Sie an Bord immer die aktuelle Kartenausgabe oder ein aktuelles Modell, nie eine alte Jahreszahl.</p></aside>
+
+<div class="uebung" id="N4"><h4><span class="nr">N4</span>Missweisung hochrechnen</h4>
+<p>Berechnen Sie mit den beiden Kartenrosen oben die Missweisung für das Jahr <b>2013</b> und runden Sie auf ganze Grad.</p>
+<table>
+<thead><tr><th></th><th>Beispiel Ost</th><th>Beispiel West</th></tr></thead>
+<tbody>
+<tr><td>Mw 2013</td><td>________</td><td>________</td></tr>
+<tr><td>gerundet</td><td>________</td><td>________</td></tr>
+</tbody>
+</table></div>
+
+<div class="uebung" id="N5"><h4><span class="nr">N5</span>Rechtweisenden Kurs berechnen</h4>
+<p>Sie haben im Jahr 2013 einen missweisenden Kurs von <b>125°</b>. Wie lautet der rechtweisende Kurs mit der Missweisung aus Übung N4?</p>
+<p>rwK 2013 (Beispiel Ost): ______° &nbsp;&nbsp;&nbsp; rwK 2013 (Beispiel West): ______°</p></div>
+
+<h2>Die Ablenkung (Deviation)</h2>
+<p>Neben der Missweisung wirkt auf den Bordkompass noch die <b>Ablenkung (Abl)</b> oder <b>Deviation</b>. Eisen, Stahl, Magnete und stromführende Leitungen an Bord lenken die Kompassrose ab. Ein klassischer Fehler: ein Radio, Handy oder Lautsprecher neben dem Kompass. Spulen und Magnete darin verfälschen die Anzeige.</p>
+<p>Auch <b>GFK-Yachten</b> haben Deviation. Motor, Eisenkiel, Elektrik und Elektronik reichen dafür aus. Gehen Sie also nicht davon aus, dass Ihr Kompass ohne Ablenkung zeigt, nur weil der Rumpf aus Kunststoff ist.</p>
+<ul>
+<li>Der <b>Magnetkompasskurs (MgK)</b> ist der Winkel zwischen Magnetkompass-Nord (MgN) und der Rechtvorausrichtung. Sie lesen ihn direkt am Kompass ab.</li>
+<li>Die <b>Ablenkung (Abl)</b> ist der Winkel zwischen missweisend Nord (mwN) und Magnetkompass-Nord (MgN). Liegt MgN östlich von mwN, ist die Abl positiv, liegt es westlich, negativ.</li>
+</ul>
+<p>Die Ablenkung ist <b>für jeden Kurs anders</b>, weil sich die Störquellen an Bord mit dem Schiff drehen. Wie groß sie auf welchem Kurs ist und mit welchem Vorzeichen, lässt sich nicht allgemein sagen. Das steht <b>nur in der Deviationstabelle des jeweiligen Schiffs</b>. Anders als die Missweisung steht die Ablenkung nicht in der Seekarte.</p>
+<figure><img src="../fig/navigation-nordrichtungen.svg" alt="Skizze mit rwN, mwN, MgN und Kielrichtung, dazu die Winkel Mw, Abl, rwK, mwK und MgK"><figcaption><b>Abb.</b> Die drei Nordrichtungen und die zugehörigen Kurse. Beispielwerte, Winkel übertrieben dargestellt.</figcaption></figure>
+<aside class="info"><h4>Gut zu wissen</h4><p>Sind die Ablenkungen groß oder unbekannt, sollte ein Fachmann den Kompass <b>kompensieren</b> und eine neue Deviationstabelle erstellen. Oft wird etwa 10° als Richtwert genannt, ab dem kompensiert werden sollte. Eine feste Grenze ist das nicht: Entscheidend ist, dass Sie die Ablenkung jedes Kurses verlässlich kennen.</p></aside>
+
+<h3>Das Rechenschema</h3>
+<p>Vom Kompass zur Karte rechnen Sie <b>von oben nach unten</b> und übernehmen die Vorzeichen, wie sie sind. Von der Karte zum Kompass rechnen Sie <b>von unten nach oben</b> und kehren die Vorzeichen um: Aus Plus wird Minus und umgekehrt.</p>
+<table>
+<thead><tr><th style="width:18%">Zeile</th><th>Bedeutung</th><th style="width:34%">Richtung</th></tr></thead>
+<tbody>
+<tr><td><b>MgK</b></td><td>Kurs am Steuerkompass</td><td rowspan="5">Kompass → Karte: von oben nach unten, Vorzeichen wie angegeben<br><br>Karte → Kompass: von unten nach oben, Vorzeichen umgekehrt</td></tr>
+<tr><td>± Abl</td><td>aus der Deviationstabelle</td></tr>
+<tr><td><b>mwK</b></td><td>missweisender Kurs</td></tr>
+<tr><td>± Mw</td><td>aus der Kartenrose</td></tr>
+<tr><td><b>rwK</b></td><td>rechtweisender Kurs, Kurs in der Karte</td></tr>
+</tbody>
+</table>
+<div class="formel">MgK + Abl = mwK &nbsp;·&nbsp; mwK + Mw = rwK &nbsp;·&nbsp; MgK + f = rwK (mit f = Abl + Mw)</div>
+
+<h3>Deviationstabelle: Ablenkungstafel und Steuertafel</h3>
+<p>An Bord sollte eine Deviationstabelle liegen. Sie besteht meist aus zwei Teilen:</p>
+<ul>
+<li><b>Ablenkungstafel</b>: Abl zum <b>MgK</b>. Sie verwenden sie, wenn Sie vom Kompass auf die Karte rechnen (MgK → rwK).</li>
+<li><b>Steuertafel</b>: Abl zum <b>mwK</b>. Sie verwenden sie, wenn Sie von der Karte auf den Kompass rechnen (rwK → MgK).</li>
+</ul>
+<p>Die folgende Beispieltabelle wird auch in der Prüfung des Yachtsportverbands verwendet. Alle Übungen und Beispiele dieses Kapitels beziehen sich auf sie.</p>
+<div class="spalten">
+<table>
+<thead><tr><th class="z">Kurs</th><th class="z">Abl zum MgK<br>(Ablenkungstafel)</th><th class="z">Abl zum mwK<br>(Steuertafel)</th></tr></thead>
+<tbody>
+<tr><td class="z">000°</td><td class="z">−2°</td><td class="z">−2°</td></tr>
+<tr><td class="z">010°</td><td class="z">+1°</td><td class="z">+1°</td></tr>
+<tr><td class="z">020°</td><td class="z">+3°</td><td class="z">+3°</td></tr>
+<tr><td class="z">030°</td><td class="z">+5°</td><td class="z">+5°</td></tr>
+<tr><td class="z">040°</td><td class="z">+7°</td><td class="z">+6°</td></tr>
+<tr><td class="z">050°</td><td class="z">+8°</td><td class="z">+7°</td></tr>
+<tr><td class="z">060°</td><td class="z">+9°</td><td class="z">+8°</td></tr>
+<tr><td class="z">070°</td><td class="z">+10°</td><td class="z">+9°</td></tr>
+<tr><td class="z">080°</td><td class="z">+10°</td><td class="z">+10°</td></tr>
+<tr><td class="z">090°</td><td class="z">+10°</td><td class="z">+10°</td></tr>
+<tr><td class="z">100°</td><td class="z">+9°</td><td class="z">+10°</td></tr>
+<tr><td class="z">110°</td><td class="z">+8°</td><td class="z">+9°</td></tr>
+<tr><td class="z">120°</td><td class="z">+7°</td><td class="z">+8°</td></tr>
+<tr><td class="z">130°</td><td class="z">+6°</td><td class="z">+7°</td></tr>
+<tr><td class="z">140°</td><td class="z">+6°</td><td class="z">+6°</td></tr>
+<tr><td class="z">150°</td><td class="z">+5°</td><td class="z">+5°</td></tr>
+<tr><td class="z">160°</td><td class="z">+4°</td><td class="z">+5°</td></tr>
+<tr><td class="z">170°</td><td class="z">+3°</td><td class="z">+3°</td></tr>
+<tr><td class="z">180°</td><td class="z">+2°</td><td class="z">+2°</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th class="z">Kurs</th><th class="z">Abl zum MgK<br>(Ablenkungstafel)</th><th class="z">Abl zum mwK<br>(Steuertafel)</th></tr></thead>
+<tbody>
+<tr><td class="z">190°</td><td class="z">+2°</td><td class="z">+2°</td></tr>
+<tr><td class="z">200°</td><td class="z">+1°</td><td class="z">+1°</td></tr>
+<tr><td class="z">210°</td><td class="z">−1°</td><td class="z">−1°</td></tr>
+<tr><td class="z">220°</td><td class="z">−2°</td><td class="z">−2°</td></tr>
+<tr><td class="z">230°</td><td class="z">−3°</td><td class="z">−3°</td></tr>
+<tr><td class="z">240°</td><td class="z">−4°</td><td class="z">−4°</td></tr>
+<tr><td class="z">250°</td><td class="z">−5°</td><td class="z">−6°</td></tr>
+<tr><td class="z">260°</td><td class="z">−6°</td><td class="z">−7°</td></tr>
+<tr><td class="z">270°</td><td class="z">−8°</td><td class="z">−9°</td></tr>
+<tr><td class="z">280°</td><td class="z">−9°</td><td class="z">−10°</td></tr>
+<tr><td class="z">290°</td><td class="z">−9°</td><td class="z">−10°</td></tr>
+<tr><td class="z">300°</td><td class="z">−10°</td><td class="z">−10°</td></tr>
+<tr><td class="z">310°</td><td class="z">−10°</td><td class="z">−9°</td></tr>
+<tr><td class="z">320°</td><td class="z">−9°</td><td class="z">−8°</td></tr>
+<tr><td class="z">330°</td><td class="z">−8°</td><td class="z">−7°</td></tr>
+<tr><td class="z">340°</td><td class="z">−6°</td><td class="z">−5°</td></tr>
+<tr><td class="z">350°</td><td class="z">−4°</td><td class="z">−3°</td></tr>
+<tr><td class="z">360°</td><td class="z">−2°</td><td class="z">−2°</td></tr>
+</tbody>
+<caption>Deviationstabelle der Prüfung. Ablenkungstafel: vom Kompass auf die Karte. Steuertafel: von der Karte auf den Kompass.</caption>
+</table>
+</div>
+
+<h3>Zwischenwerte interpolieren</h3>
+<p>Die Tabelle gibt die Ablenkung nur alle 10°. Für Kurse dazwischen verteilen Sie die Differenz gleichmäßig auf die zehn Grad und runden auf ganze Grad. Die folgenden Werte sind frei gewählte Beispiele, nicht aus der Tabelle oben.</p>
+<div class="spalten">
+<div>
+<h4>Beispiel 1: Abl steigt von +2° auf +4°</h4>
+<p>Differenz +2°, verteilt auf 10°: Die Abl ändert sich je 1° MgK um <b>+0,2°</b>.</p>
+<table>
+<thead><tr><th class="z">MgK</th><th class="z">Abl</th><th class="z">gerundet</th></tr></thead>
+<tbody>
+<tr><td class="z">10°</td><td class="z">+2,0°</td><td class="z">+2°</td></tr>
+<tr><td class="z">11°</td><td class="z">+2,2°</td><td class="z">+2°</td></tr>
+<tr><td class="z">12°</td><td class="z">+2,4°</td><td class="z">+2°</td></tr>
+<tr><td class="z">13°</td><td class="z">+2,6°</td><td class="z">+3°</td></tr>
+<tr><td class="z">14°</td><td class="z">+2,8°</td><td class="z">+3°</td></tr>
+<tr><td class="z">15°</td><td class="z">+3,0°</td><td class="z">+3°</td></tr>
+<tr><td class="z">16°</td><td class="z">+3,2°</td><td class="z">+3°</td></tr>
+<tr><td class="z">17°</td><td class="z">+3,4°</td><td class="z">+3°</td></tr>
+<tr><td class="z">18°</td><td class="z">+3,6°</td><td class="z">+4°</td></tr>
+<tr><td class="z">19°</td><td class="z">+3,8°</td><td class="z">+4°</td></tr>
+<tr><td class="z">20°</td><td class="z">+4,0°</td><td class="z">+4°</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<h4>Beispiel 2: Abl steigt von −8° auf −5°</h4>
+<p>Differenz: −5° − (−8°) = +3°. Die Abl ändert sich je 1° MgK um <b>+0,3°</b>.</p>
+<table>
+<thead><tr><th class="z">MgK</th><th class="z">Abl</th><th class="z">gerundet</th></tr></thead>
+<tbody>
+<tr><td class="z">330°</td><td class="z">−8,0°</td><td class="z">−8°</td></tr>
+<tr><td class="z">331°</td><td class="z">−7,7°</td><td class="z">−8°</td></tr>
+<tr><td class="z">332°</td><td class="z">−7,4°</td><td class="z">−7°</td></tr>
+<tr><td class="z">333°</td><td class="z">−7,1°</td><td class="z">−7°</td></tr>
+<tr><td class="z">334°</td><td class="z">−6,8°</td><td class="z">−7°</td></tr>
+<tr><td class="z">335°</td><td class="z">−6,5°</td><td class="z">−7°</td></tr>
+<tr><td class="z">336°</td><td class="z">−6,2°</td><td class="z">−6°</td></tr>
+<tr><td class="z">337°</td><td class="z">−5,9°</td><td class="z">−6°</td></tr>
+<tr><td class="z">338°</td><td class="z">−5,6°</td><td class="z">−6°</td></tr>
+<tr><td class="z">339°</td><td class="z">−5,3°</td><td class="z">−5°</td></tr>
+<tr><td class="z">340°</td><td class="z">−5,0°</td><td class="z">−5°</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<h3>Rechenbeispiele mit der Deviationstabelle</h3>
+<h4>Beispiel 1: vom Kompass auf die Karte (Ablenkungstafel)</h4>
+<p>Sie steuern nach Kompass erst 120°, später 240°. Die Missweisung beträgt 2° West (−2°). Mit welchem Kurs arbeiten Sie in der Karte?</p>
+<table>
+<thead><tr><th style="width:20%"></th><th class="z">Fahrt 1</th><th class="z">Fahrt 2</th></tr></thead>
+<tbody>
+<tr><td>MgK</td><td class="z">120°</td><td class="z">240°</td></tr>
+<tr><td>Abl (Ablenkungstafel)</td><td class="z">+7°</td><td class="z">−4°</td></tr>
+<tr><td>mwK</td><td class="z">127°</td><td class="z">236°</td></tr>
+<tr><td>Mw</td><td class="z">−2°</td><td class="z">−2°</td></tr>
+<tr><td><b>rwK</b></td><td class="z"><b>125°</b></td><td class="z"><b>234°</b></td></tr>
+</tbody>
+<caption>Von oben nach unten rechnen, Abl und Mw mit ihrem Vorzeichen addieren.</caption>
+</table>
+<h4>Beispiel 2: von der Karte auf den Kompass (Steuertafel)</h4>
+<p>Sie messen in der Karte erst 270°, später 160°. Die Missweisung beträgt 3° Ost (+3°). Welchen Kurs steuern Sie am Kompass?</p>
+<table>
+<thead><tr><th style="width:20%"></th><th class="z">Fahrt 1</th><th class="z">Fahrt 2</th></tr></thead>
+<tbody>
+<tr><td><b>MgK</b></td><td class="z"><b>275°</b></td><td class="z"><b>152°</b></td></tr>
+<tr><td>Abl (Steuertafel)</td><td class="z">−8°</td><td class="z">+5°</td></tr>
+<tr><td>mwK</td><td class="z">267°</td><td class="z">157°</td></tr>
+<tr><td>Mw</td><td class="z">+3°</td><td class="z">+3°</td></tr>
+<tr><td>rwK</td><td class="z">270°</td><td class="z">160°</td></tr>
+</tbody>
+<caption>Von unten nach oben rechnen, Vorzeichen umkehren: 270° − 3° = 267°; 267° + 8° = 275°.</caption>
+</table>
+<p>Zu Fahrt 1: Der mwK 267° liegt in der Steuertafel zwischen 260° (−7°) und 270° (−9°). Die Abl ändert sich je Grad um −0,2°, bei 267° also −7° − 1,4° = −8,4°, gerundet <b>−8°</b>.</p>
+
+<div class="uebung" id="N6"><h4><span class="nr">N6</span>Vom Kompass auf die Karte</h4>
+<p>Wir schreiben das Jahr 2012. Sie steuern nach Kompass <b>130°</b>. Die Missweisung betrug 2009 <b>2°15' E</b> und nimmt jährlich um <b>4'</b> zu. Mit welchem rwK arbeiten Sie in der Karte? Verwenden Sie die Deviationstabelle oben.</p>
+<table>
+<tbody>
+<tr><td style="width:30%">MgK</td><td>______°</td></tr>
+<tr><td>Abl</td><td>______°</td></tr>
+<tr><td>mwK</td><td>______°</td></tr>
+<tr><td>Mw</td><td>______°</td></tr>
+<tr><td>rwK</td><td>______°</td></tr>
+</tbody>
+</table></div>
+
+<div class="uebung" id="N7"><h4><span class="nr">N7</span>Von der Karte auf den Kompass</h4>
+<p>Ihre Seekarte stammt aus dem Jahr 2007, die Missweisung betrug damals <b>1°18' W</b>, jährlich kommen <b>3' W</b> hinzu. Wir schreiben das Jahr 2014. In der Karte messen Sie einen Kurs von <b>097°</b>. Welchen MgK steuern Sie?</p>
+<table>
+<tbody>
+<tr><td style="width:30%">MgK</td><td>______°</td></tr>
+<tr><td>Abl</td><td>______°</td></tr>
+<tr><td>mwK</td><td>______°</td></tr>
+<tr><td>Mw</td><td>______°</td></tr>
+<tr><td>rwK</td><td>______°</td></tr>
+</tbody>
+</table></div>
+
+<h2>Koppelnavigation</h2>
+<p>Koppeln brauchen Sie immer dann, wenn Sie Ihre Position nicht durch Peilung bekannter Objekte (Berggipfel, Kirchtürme, Leuchtfeuer) bestimmen können und kein GPS zur Verfügung steht. Das ist etwa der Fall, wenn Sie außer Landsicht aufkreuzen und ständig den Kurs wechseln.</p>
+<p>Für den <b>Koppelort (Ok)</b> brauchen Sie:</p>
+<ul>
+<li>den <b>rechtweisenden Kurs</b> (aus dem MgK mit dem Rechenschema oben),</li>
+<li>die <b>gefahrene Distanz</b> (vom Log oder aus Fahrt und Zeit),</li>
+<li>die <b>Uhrzeit</b> jeder Kursänderung.</li>
+</ul>
+<p>Kurse, Kursänderungen, Uhrzeiten und Distanzen tragen Sie fortlaufend in die Karte ein. Die Teilstrecken werden aneinandergehängt, also "gekoppelt".</p>
+<figure class="halb"><img src="../fig/navigation-koppeln.png" alt="Koppelnavigation in der Seekarte mit Kursen 348 und 257 Grad und Uhrzeiten"><figcaption><b>Abb.</b> Eingetragene Koppelkurse mit Uhrzeiten bis zum Koppelort Ok um 11:40 Uhr</figcaption></figure>
+<h4>Beispiel</h4>
+<p>Sie fahren von Punkt A mit 8 kn auf 315° (Nordwest). Nach 15 min haben Sie 8 × 15 ÷ 60 = <b>2 sm</b> zurückgelegt und stehen 2 sm nordwestlich von A, in Punkt B. Von B fahren Sie mit 6 kn auf 270° (West). Nach 30 min haben Sie 6 × 30 ÷ 60 = <b>3 sm</b> zurückgelegt und stehen 3 sm westlich von B, in Punkt C. Berücksichtigen Sie dabei auch bekannte Einflüsse wie Wind und Strom, heißen diese Punkte Koppelorte.</p>
+
+<h2>Kreuzpeilung</h2>
+<p>Bei der Kreuzpeilung peilen Sie mit dem <b>Handpeilkompass</b> zwei bekannte Objekte an, zum Beispiel einen Kirchturm und ein Leuchtfeuer. Sie rechnen die Peilungen in rechtweisende Peilungen um (rwP = mwP + Mw) und zeichnen sie in die Karte. Der Schnittpunkt ist Ihr <b>beobachteter Ort (Ob)</b>.</p>
+<figure class="halb"><img src="../fig/navigation-kreuzpeilung.png" alt="Kreuzpeilung auf Kirche und Leuchtfeuer mit Schnittpunkt als Schiffsposition"><figcaption><b>Abb.</b> Peilung der Kirche mit 290° und des Leuchtfeuers mit 205°: Im Schnittpunkt liegt der Ob</figcaption></figure>
+<aside class="merke"><h4>Merke</h4><p>Wählen Sie die <b>nächstgelegenen</b> Peilobjekte, denn Peilfehler wachsen mit der Entfernung. Die Peillinien sollten sich möglichst in einem großen Winkel schneiden, nahe 90°. Und vergessen Sie die Missweisung nicht.</p></aside>
+
+<h2>Kompasskontrolle</h2>
+<p>Vergleichen Sie die Anzeige des Steuerkompasses mit einer <b>rechtweisenden Peilung (rwP)</b> aus der Seekarte, etwa der Richtung einer Richtfeuerlinie bei einer Hafeneinfahrt. Der Unterschied ist die <b>Fehlweisung f</b>, die Summe aus Ablenkung und Missweisung. Ziehen Sie die Missweisung aus der Karte ab, bleibt die Ablenkung. Sie gilt aber nur für diesen einen Kurs bzw. diese eine Peilrichtung an Bord, denn die Ablenkung ändert sich mit dem Kurs.</p>
+<p><b>Beispiel:</b> Sie liegen genau in der Richtfeuerlinie. Laut Karte hat sie die Richtung rwP 090°. Der Steuerkompass zeigt für diese Richtung MgP 095°. Die Missweisung laut Karte beträgt −2°.</p>
+<div class="spalten">
+<table>
+<thead><tr><th colspan="2">Fehlweisung ermitteln</th></tr></thead>
+<tbody>
+<tr><td>MgP (Steuerkompass)</td><td class="r">095°</td></tr>
+<tr><td>f = rwP − MgP</td><td class="r">−5°</td></tr>
+<tr><td>rwP (aus der Karte)</td><td class="r">090°</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th colspan="2">Ablenkung herausrechnen</th></tr></thead>
+<tbody>
+<tr><td>f</td><td class="r">−5°</td></tr>
+<tr><td>Mw (Karte)</td><td class="r">−2°</td></tr>
+<tr><td>Abl = f − Mw</td><td class="r">−3°</td></tr>
+</tbody>
+</table>
+</div>
+<p>Probe: Abl −3° + Mw −2° = f −5°; MgP 095° + f (−5°) = rwP 090°.</p>
+
+<h2>Lot und Echolot</h2>
+<div class="spalten">
+<div>
+<h4>Das Handlot</h4>
+<p>Das Handlot ist eine Lotleine mit einem Senkblei. In die Leine ist jeden Meter eine Marke (ein Knoten) eingebunden, so können Sie die Tiefe mitzählen. Fahren Sie beim Loten langsam und achten Sie darauf, dass die Leine nicht in den Propeller gerät.</p>
+</div>
+<div>
+<h4>Das Echolot</h4>
+<p>Das Echolot sendet Ultraschallimpulse zum Grund und misst die Zeit, bis das Echo zurückkommt. Daraus berechnet es die Tiefe und zeigt sie an.</p>
+</div>
+</div>
+<div class="fig-grid" style="--n:2">
+<figure><img src="../fig/navigation-handlot.png" alt="Handlot mit Lotleine und Senkblei"><figcaption><b>Abb.</b> Handlot</figcaption></figure>
+<figure><img src="../fig/navigation-echolot.png" alt="Anzeige eines Echolots mit 51,0 Metern"><figcaption><b>Abb.</b> Echolotanzeige</figcaption></figure>
+</div>
+<aside class="achtung"><h4>Achtung</h4><p>Das Echolot misst die Tiefe <b>ab dem Geber</b> im Rumpf. Ob die Anzeige die Tiefe unter dem Kiel, unter der Wasseroberfläche oder unter dem Geber zeigt, hängt vom eingestellten <b>Offset</b> ab. Kontrollieren Sie diese Einstellung auf jedem Schiff und kennen Sie Ihren Tiefgang. Die Tiefen in der Seekarte beziehen sich auf das <b>Kartennull</b>, nicht auf den aktuellen Wasserstand.</p></aside>
+
+<h2>Besteckversetzung und Stromdreieck</h2>
+<p>Oft stimmen Koppelort (Ok) und später beobachteter Ort (Ob) nicht überein, weil Strom oder Wind das Schiff versetzt haben. Richtung und Distanz vom Ok zum Ob heißen <b>Besteckversetzung (BV)</b>. Mit einem <b>Stromdreieck</b> in der Karte ermitteln Sie Richtung und Stärke der Versetzung und berücksichtigen sie für den weiteren Kurs.</p>
+<h4>Beispiel</h4>
+<p>Sie starten um 14:00 Uhr an einem bekannten Punkt und steuern rwK 100° (nach Kompass entsprechend MgK, umgerechnet mit Abl und Mw). Das Log zeigt 4 kn Fahrt durchs Wasser. Nach 1 Stunde tragen Sie den Koppelort ein: 4 sm auf 100° vom Start. Dort sollten Sie sein.</p>
+<p>Tatsächlich nähern Sie sich einer Einzelgefahrenstelle, die laut Koppelort noch nicht so nah sein dürfte. Per Peilung oder GPS bestimmen Sie Ihren tatsächlichen Ort Ob. Er liegt 3,4 sm in Richtung 120° vom Start. Verbinden Sie Start, Ok und Ob, ergibt sich das Stromdreieck:</p>
+<figure><img src="../fig/navigation-stromdreieck.svg" alt="Stromdreieck: Start, Koppelort auf 100 Grad 4 sm, beobachteter Ort auf 120 Grad 3,4 sm, Stromvektor 225 Grad 1,4 sm"><figcaption><b>Abb.</b> Stromdreieck nach 1 Stunde: Die Strecke von Ok nach Ob ist die Versetzung durch den Strom</figcaption></figure>
+<table>
+<thead><tr><th style="width:40%">Größe</th><th>Wert</th></tr></thead>
+<tbody>
+<tr><td>rwK (= KdW, hier ohne Windabdrift)</td><td>100°</td></tr>
+<tr><td>Fahrt durchs Wasser (FdW, Log)</td><td>4 kn</td></tr>
+<tr><td>Kurs über Grund (KüG)</td><td>120°</td></tr>
+<tr><td>Fahrt über Grund (FüG)</td><td>3,4 kn</td></tr>
+<tr><td>Beschickung Strom (BS)</td><td>+20°</td></tr>
+<tr><td>Besteckversetzung, Stromrichtung</td><td>rund 225°</td></tr>
+<tr><td>Versetzung in 1 h, Stromstärke</td><td>rund 1,4 sm, also 1,4 kn</td></tr>
+</tbody>
+</table>
+<p>Durch den Strom sind Sie über Grund nur 3,4 sm in der Stunde vorangekommen statt 4 sm, und Ihr Kurs über Grund liegt 20° rechts vom gesteuerten Kurs. Wie Wind und Strom entstehen und wirken, erfahren Sie im Kapitel Wetter.</p>
+
+<h2>Kartenarbeit mit mehreren Faktoren</h2>
+<p>Wind und Strom verlängern das Rechenschema um zwei Zeilen. Unter den rwK kommen die Beschickung für Wind (BW) und der Kurs durchs Wasser (KdW), darunter die Beschickung für Strom (BS) und der Kurs über Grund (KüG).</p>
+<div class="formel">MgK + Abl = mwK · mwK + Mw = rwK · rwK + BW = KdW · KdW + BS = KüG</div>
+<p>Drängt Wind oder Strom das Schiff nach <b>Backbord</b>, ist die Beschickung <b>negativ</b> (linksdrehender Einfluss). Drängt er nach <b>Steuerbord</b>, ist sie <b>positiv</b> (rechtsdrehender Einfluss).</p>
+
+<h3>Beispiel 1: vom Kompass auf den rechtweisenden Kurs</h3>
+<p>Wir schreiben das Jahr 2010. Es ist windstill, es gibt keinen Strom, und Sie fahren unter Motor vom Leuchtfeuer <b>Dolfin</b> zum Leuchtfeuer <b>Trstenik</b>. Am Kompass liegt <b>MgK 256°</b> an.</p>
+<ul>
+<li>Die Kartenrose gibt 2°21' E 2007 (6' E) an. 2010 sind das 2°39' E, aufgerundet <b>Mw +3°</b>.</li>
+<li>Laut Ablenkungstafel liegt MgK 256° zwischen 250° (−5°) und 260° (−6°): −5,6°, gerundet <b>Abl −6°</b>.</li>
+<li>Von oben nach unten gerechnet: mwK 250°, <b>rwK 253°</b>. Das ist genau der Kartenkurs Dolfin → Trstenik aus Übung N3.</li>
+</ul>
+<p>Umgekehrt, bei der Törnplanung: rwK 253° aus der Karte, Mw +3° ergibt mwK 250°. Die Steuertafel gibt bei 250° Abl −6°, also steuern Sie <b>MgK 256°</b>.</p>
+<p>Nach 1 Stunde mit 3 kn koppeln Sie Ihren Ort: <b>44°40'30'' N / 14°37'14'' E</b>, in Dezimalminuten 44°40,5' N / 14°37,2' E. Weil weder Wind noch Strom gewirkt haben, stimmt der Koppelort mit dem beobachteten Ort überein (Ok = Ob).</p>
+
+<h3>Beispiel 2: vom Kurs über Grund auf den Kompasskurs</h3>
+<p>Vom Ob aus Beispiel 1 nehmen Sie Kurs auf das Kap Sveti Damjan (Rt Sv. Damjan) auf Cres. Der gewünschte <b>KüG</b> ist <b>230°</b>, die Mw weiterhin +3°. Inzwischen ist Wind aus Nordwest aufgekommen. Er verursacht 4° Abdrift, der Strom aus derselben Richtung zusätzlich 1°. Beide drängen das Schiff nach Backbord: <b>BW −4°</b>, <b>BS −1°</b>. Solche Werte erhalten Sie zum Beispiel aus einem Stromdreieck.</p>
+<p>Sie rechnen von unten nach oben und kehren die Vorzeichen um: KdW = 230° + 1° = 231°, rwK = 231° + 4° = 235°, mwK = 235° − 3° = 232°. Die Steuertafel gibt bei 232° Abl −3°, also MgK = 232° + 3° = <b>235°</b>.</p>
+<div class="spalten">
+<table>
+<thead><tr><th colspan="2">Rechenhilfe Beispiel 1 (↓)</th></tr></thead>
+<tbody>
+<tr><td>MgK</td><td class="r">256°</td></tr>
+<tr><td>Abl</td><td class="r">−6°</td></tr>
+<tr><td>mwK</td><td class="r">250°</td></tr>
+<tr><td>Mw</td><td class="r">+3°</td></tr>
+<tr><td>rwK</td><td class="r"><b>253°</b></td></tr>
+<tr><td>BW</td><td class="r">0°</td></tr>
+<tr><td>KdW</td><td class="r">253°</td></tr>
+<tr><td>BS</td><td class="r">0°</td></tr>
+<tr><td>KüG</td><td class="r">253°</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th colspan="2">Rechenhilfe Beispiel 2 (↑)</th></tr></thead>
+<tbody>
+<tr><td>MgK</td><td class="r"><b>235°</b></td></tr>
+<tr><td>Abl</td><td class="r">−3°</td></tr>
+<tr><td>mwK</td><td class="r">232°</td></tr>
+<tr><td>Mw</td><td class="r">+3°</td></tr>
+<tr><td>rwK</td><td class="r">235°</td></tr>
+<tr><td>BW</td><td class="r">−4°</td></tr>
+<tr><td>KdW</td><td class="r">231°</td></tr>
+<tr><td>BS</td><td class="r">−1°</td></tr>
+<tr><td>KüG</td><td class="r">230°</td></tr>
+</tbody>
+</table>
+</div>
+<aside class="tipp"><h4>Prüfungstipp</h4><p>Schreiben Sie das Schema immer vollständig untereinander und tragen Sie zuerst die bekannten Werte ein. Pfeil nach unten: Vorzeichen übernehmen. Pfeil nach oben: Vorzeichen umkehren. Für die Abl gilt: nach unten die Ablenkungstafel (MgK), nach oben die Steuertafel (mwK).</p></aside>
+
+<h2>Seekartenübung</h2>
+<div class="uebung" id="N8"><h4><span class="nr">N8</span>Seekartenübung auf der Karte 100-17</h4>
+<p>Sie brauchen die Übungskarte 100-17 und die Deviationstabelle dieses Kapitels.</p>
+<ol>
+<li>Wir schreiben das Jahr 2008. Lesen Sie die Missweisung an der östlichsten Kartenrose ab. Mw 2008: ________, gerundet: ______°<br>
+Sie starten in Novalja auf der Insel Pag und fahren genau West (______°) 2,1 sm, dann genau Süd (______°) 2,2 sm. Um 10:00 Uhr zeigt das GPS: <b>44°31'12'' N / 14°50'12'' E</b> (44°31,2' N / 14°50,2' E).</li>
+<li>Ab jetzt fahren Sie einen Kartenkurs von <b>235°</b> mit <b>6 kn</b>. Welchen MgK steuern Sie? ______°</li>
+<li>Nach 2 Stunden bestimmen Sie den Ok: ____°____'____'' N / ____°____'____'' E</li>
+<li>Wie viele Seemeilen sind Sie in diesen 2 Stunden gefahren? ______ sm</li>
+<li>Sie peilen das Leuchtfeuer Grujica mit rwP 295° und das Leuchtfeuer Kamenjak mit rwP 205°. Ihr Ob: ____°____'____'' N / ____°____'____'' E</li>
+<li>Neuer Kurs ab dem Ob: rwK <b>125°</b>. Welchen MgK steuern Sie? ______°</li>
+<li>Nach 4,2 sm sehen Sie auf das Echolot. Welche Wassertiefe zeigt es (laut Karte)? ______ m</li>
+<li>Sie fahren in die südliche Bucht von Sv. Ante auf der Insel Silba und ankern. Wie viele Seemeilen sind Sie insgesamt gefahren? ______ sm</li>
+</ol></div>
+</section>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" height="330" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<defs><marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2530"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef7c00"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c5877"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8312b"/></marker></defs>
+<polygon points="90,110 334.2,153.1 272.6,215.4" fill="#fbf3ea" stroke="none"/>
+<line x1="90" y1="280" x2="90" y2="20" stroke="#1d2530" stroke-width="1.5" marker-end="url(#ai)"/><text x="98" y="28" fill="#1d2530" font-weight="bold">rwN</text>
+<line x1="90" y1="110" x2="334.2" y2="153.1" stroke="#2c5877" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="90" y1="110" x2="272.6" y2="215.4" stroke="#ef7c00" stroke-width="2.2" marker-end="url(#ao)"/>
+<line x1="334.2" y1="153.1" x2="272.6" y2="215.4" stroke="#c8312b" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#ar)"/>
+<circle cx="90" cy="110" r="4" fill="#1d2530"/><text x="82" y="102" text-anchor="end" fill="#1d2530">Start 14:00</text>
+<circle cx="334.2" cy="153.1" r="5" fill="none" stroke="#2c5877" stroke-width="1.5"/><text x="344.2" y="147.1" fill="#2c5877" font-weight="bold">Ok 15:00</text>
+<circle cx="272.6" cy="215.4" r="5" fill="none" stroke="#ef7c00" stroke-width="1.5"/><circle cx="272.6" cy="215.4" r="1.5" fill="#ef7c00"/><text x="262.6" y="235.4" fill="#ef7c00" font-weight="bold" text-anchor="end">Ob 15:00</text>
+<text x="212.1" y="123.5" fill="#2c5877" text-anchor="middle" transform="rotate(10 212.1 123.5)">rwK 100° · FdW 4 kn → 4 sm</text>
+<text x="175.3" y="180.7" fill="#ef7c00" text-anchor="middle" transform="rotate(30 175.3 180.7)">KüG 120° · FüG 3,4 kn → 3,4 sm</text>
+<text x="315.4" y="190.2" fill="#c8312b" font-weight="bold">Strom 225° · 1,4 sm</text>
+<rect x="370" y="150" width="185" height="112" rx="6" fill="#fff" stroke="#ef7c00" stroke-width="1"/>
+<text x="380" y="170" fill="#1d2530" font-weight="bold">Ergebnis nach 1 h</text>
+<text x="380" y="190" fill="#2c5877">rwK 100°, FdW 4 kn</text>
+<text x="380" y="210" fill="#ef7c00">KüG 120°, FüG 3,4 kn</text>
+<text x="380" y="230" fill="#c8312b">BV (Strom): 225° / 1,4 sm</text>
+<text x="380" y="250" fill="#c8312b">Stromstärke 1,4 kn</text>
+</svg>
