@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Segelprofi Lehrbuch FB 2 / FB 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..900&family=Red+Hat+Text:wght@400..600&family=Red+Hat+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cover.css">
+<style>
+@page { size: A4; margin: 18mm 17mm 20mm; }
+@page :first { margin: 0; }
+:root { --ink:#1d2530; --muted:#5a6270; --accent:#2c5877; --line:rgba(29,37,48,.16); --card:#f6f4ef; --warn:#9a4b16; --warn-bg:#f4e6d8; --ok:#2f6b4f; --ok-bg:#e3eee7; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; font: 400 10.2pt/1.5 "Red Hat Text", system-ui, sans-serif; color: var(--ink); }
+h1, h2, h3, h4 { font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 500; letter-spacing: -.01em; margin: 0; }
+h2 { font-size: 21pt; line-height: 1.12; color: var(--accent); margin: 2px 0 10px; font-weight: 450; }
+h3 { font-size: 12.6pt; margin: 16px 0 6px; }
+h4 { font-size: 10.6pt; margin: 12px 0 4px; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 18px; }
+li { margin: 0 0 3px; }
+strong { font-weight: 600; }
+small, .muted { color: var(--muted); }
+.kicker { font-size: 8.4pt; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0; }
+
+/* Teile und Kapitel */
+.teil { break-before: page; }
+.teilkopf { background: var(--accent); color: #fff; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
+.teilkopf .kicker { color: rgba(255,255,255,.75); }
+.teilkopf h1 { font-size: 24pt; font-weight: 450; }
+.teilkopf p { margin: 4px 0 0; color: rgba(255,255,255,.88); }
+.kap { margin-top: 20px; }
+.kicker, h2, h3, h4, .teilkopf { break-after: avoid; }
+.kopfblock { break-inside: avoid; break-after: avoid; }
+.kap.neu { break-before: page; margin-top: 0; }
+
+/* Kästen */
+.box { border-radius: 9px; padding: 9px 12px; margin: 10px 0; break-inside: avoid; }
+.box > :last-child { margin-bottom: 0; }
+.box .k { font-size: 8.2pt; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 3px; }
+.merke { background: var(--ok-bg); border-left: 4px solid var(--ok); }
+.merke .k { color: var(--ok); }
+.gut { background: var(--card); border-left: 4px solid #b9b2a3; }
+.gut .k { color: var(--muted); }
+.achtung { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+.achtung .k { color: var(--warn); }
+.kroatien { background: #e4edf4; border-left: 4px solid var(--accent); }
+.kroatien .k { color: var(--accent); }
+
+/* Auf einen Blick */
+.blick { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; border: 1px solid var(--line); border-radius: 9px; margin: 6px 0 12px; break-inside: avoid; overflow: hidden; }
+.blick div { padding: 7px 10px; border-left: 1px solid var(--line); }
+.blick div:first-child { border-left: 0; }
+.blick span { display: block; font-size: 7.8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.blick b { font-weight: 600; }
+
+/* Funksprüche */
+.spruch { border: 1.5px solid var(--accent); border-radius: 9px; margin: 10px 0; break-inside: avoid; overflow: hidden; }
+.spruch .kopf { background: var(--accent); color: #fff; padding: 6px 11px; display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; }
+.spruch .kopf strong { font-family: "Red Hat Display", sans-serif; font-weight: 600; font-size: 10.6pt; margin-right: auto; }
+.spruch .kopf span { font-size: 8.6pt; color: rgba(255,255,255,.9); }
+.spruch ol { list-style: none; padding: 8px 12px 9px; margin: 0; font-family: "Red Hat Mono", ui-monospace, "DejaVu Sans Mono", monospace; font-size: 9.3pt; line-height: 1.55; }
+.spruch li { margin: 0; }
+.spruch em { font-style: normal; color: var(--warn); font-family: "Red Hat Text", sans-serif; }
+.spruch .antwort { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 4px; }
+
+/* Tabellen */
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.6pt; break-inside: auto; }
+th { text-align: left; font-weight: 600; border-bottom: 2px solid var(--accent); padding: 5px 7px; }
+td { padding: 5px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr { break-inside: avoid; }
+td.zahl, th.zahl { white-space: nowrap; }
+.zwei { columns: 2; column-gap: 18px; }
+.zwei > * { break-inside: avoid; }
+
+/* Schritte */
+.schritte { counter-reset: s; list-style: none; padding: 0; }
+.schritte > li { counter-increment: s; position: relative; padding-left: 30px; margin-bottom: 7px; break-inside: avoid; }
+.schritte > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 50%; background: var(--accent); color: #fff; font: 600 9pt/21px "Red Hat Display", sans-serif; text-align: center; }
+
+/* Inhalt */
+.inhalt { columns: 2; column-gap: 22px; }
+.inhalt .t { break-inside: avoid; margin-bottom: 10px; }
+.inhalt h4 { color: var(--accent); margin: 0 0 3px; }
+.inhalt ol { padding-left: 22px; margin: 0; }
+.inhalt li { display: list-item; }
+.inhalt .pn { float: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Übungen */
+.uebung { border-bottom: 1px solid var(--line); padding: 6px 0; break-inside: avoid; display: grid; grid-template-columns: 24px 1fr; gap: 6px; }
+.uebung .n { font: 600 10pt "Red Hat Display", sans-serif; color: var(--accent); }
+.uebung code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; }
+.texte .t { break-inside: avoid; border-bottom: 1px solid var(--line); padding: 5px 0; }
+.texte .en { color: var(--muted); font-style: italic; }
+.frage { break-inside: avoid; margin-bottom: 6px; }
+
+.rueck { break-before: page; height: 250mm; display: flex; flex-direction: column; justify-content: flex-end; }
+.rueck img { width: 50mm; margin-bottom: 10px; }
+
+/* ===== Zusätze Lehrbuch FB 2 / FB 3 ===== */
+figure { margin: 8px auto 12px; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; display: block; margin: 0 auto; }
+figcaption { font-size: 8.4pt; color: var(--muted); margin-top: 4px; }
+.b35 { width: 35%; } .b40 { width: 40%; } .b45 { width: 45%; } .b65 { width: 65%; } .b55 { width: 55%; } .b60 { width: 60%; } .b70 { width: 70%; } .b80 { width: 80%; } .b85 { width: 85%; } .b90 { width: 90%; }
+.ganz img { max-height: 228mm; width: auto; }
+.ganz.h195 img { max-height: 195mm; }
+.bilder2.b45 { width: 45%; margin-left: auto; margin-right: auto; }
+.legende { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.legende .box { margin: 5px 0; }
+.bilder2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; break-inside: avoid; margin: 8px 0 12px; }
+.bilder2 figure { margin: 0; }
+.bilder2.hoch img { max-height: 238mm; width: auto; }
+.text-bild { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; break-inside: avoid; margin: 4px 0 8px; }
+.text-bild figure { margin: 0; }
+.text-bild.breit { grid-template-columns: 0.8fr 1.2fr; align-items: center; }
+.text-bild figure.klein img { width: 22mm; }
+table.eng { font-size: 9pt; }
+table.eng td, table.eng th { padding: 3px 6px; }
+table.schmal { width: auto; min-width: 55%; }
+.mitte td, .mitte th { text-align: center; }
+table.rechnung { width: auto; margin: 6px 0 10px; font-family: "Red Hat Mono", monospace; font-size: 9.4pt; }
+table.rechnung td, table.rechnung th { padding: 2px 12px 2px 4px; }
+table.rechnung td:first-child { font-weight: 600; font-family: "Red Hat Text", sans-serif; }
+table.rechnung.leer td { padding: 7px 14px 7px 4px; }
+.kette { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+.kette table { margin: 0; }
+.luecken { font-family: "Red Hat Mono", monospace; font-size: 9.4pt; margin: 10px 0; }
+.luecken-tab td { padding: 12px 7px; }
+.formeln { display: grid; gap: 10px; margin: 8px 0 14px; }
+.formeln > div { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.formeln > div > span:first-child { width: 105px; }
+.bruch { display: inline-flex; flex-direction: column; text-align: center; font-weight: 400; }
+.bruch i { font-style: normal; padding: 1px 8px; }
+.bruch i:first-child { border-bottom: 1.2px solid var(--ink); }
+.rang td:first-child { width: 26px; font-weight: 700; color: var(--accent); }
+td.ton { white-space: nowrap; font-size: 10.5pt; color: var(--accent); width: 95px; letter-spacing: .05em; }
+.flaggen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px 14px; margin: 8px 0 12px; }
+.flaggen > div { position: relative; padding-left: 44px; min-height: 36px; font-size: 8.6pt; line-height: 1.3; break-inside: avoid; }
+.flaggen img { position: absolute; left: 0; top: 1px; width: 36px; border: 1px solid var(--line); }
+.flaggen b { font-family: "Red Hat Display", sans-serif; font-size: 10pt; color: var(--accent); }
+.flaggen span { display: block; }
+.flaggen code { display: block; font-size: 8.6pt; color: var(--muted); letter-spacing: .08em; }
+.wimpel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 12px; text-align: center; font-size: 8.8pt; margin: 8px 0 12px; }
+.wimpel img { width: 100%; display: block; margin-bottom: 3px; border: 1px solid var(--line); }
+.knoten { display: grid; gap: 16px; }
+.knoten > div { break-inside: avoid; }
+.knoten img { max-height: 98mm; max-width: 100%; display: block; margin: 4px auto 0; }
+.knoten h4 { font-size: 13pt; color: var(--accent); }
+ul.haken { list-style: none; padding-left: 0; }
+ul.haken li { position: relative; padding-left: 18px; }
+ul.haken li::before { content: ""; position: absolute; left: 0; top: 3px; width: 9px; height: 9px; border: 1.3px solid var(--accent); border-radius: 2px; }
+.devi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.devi table { font-size: 9.4pt; }
+.devi td { padding: 2.5px 4px; }
+.devi .steuer th { border-bottom-color: var(--warn); }
+.uebung { grid-template-columns: 30px 1fr; }
+.uebung ol { margin-top: 4px; }
+.schluss { font-family: "Red Hat Display", sans-serif; font-size: 12.5pt; color: var(--accent); text-align: center; margin-top: 22px; }
+.copy { font-size: 8pt; margin-top: 16px; }
+</style>
+</head>
+<body>
+<!-- ============ TITEL ============ -->
+<section class="titel fb">
+  <img class="logo" src="cover-logo.png" alt="Segelprofi · Näher am Wind · www.segelprofi.at">
+  <div class="titelblock">
+    <div class="zeile1">LERNUNTERLAGEN</div>
+    <div class="zum">zum</div>
+    <div class="zeile2">Österreichischen<br>Bootsführerschein<br>FB 2 / FB 3</div>
+    <div class="ausgabe">Lehrbuch · Ausgabe 2027</div>
+  </div>
+  <img class="foto" src="cover-foto-fb.jpg" alt="">
+  <div class="kontakt">SEGELPROFI - NÄHER AM WIND | Tel: +43 / 676 / 938 07 77 | E-Mail: office@segelprofi.at | www.segelprofi.at</div>
+</section>
+
+<!-- ============ INHALT ============ -->
+<section>
+  <p class="kicker">Überblick</p>
+  <h2>Inhalt</h2>
+  <div class="inhalt">
+    <div class="t"><h4>Teil 1 · Grundlagen</h4><ol start="1"><li>Dein Bootsführerschein<span class="pn" data-k="Kapitel 1"></span></li><li>Seemannssprache<span class="pn" data-k="Kapitel 2"></span></li></ol></div>
+    <div class="t"><h4>Teil 2 · Wetter</h4><ol start="3"><li>Luftdruck, Wind und Fronten<span class="pn" data-k="Kapitel 3"></span></li><li>Wetterkarte und Beaufort<span class="pn" data-k="Kapitel 4"></span></li><li>Lokale Winde, Abdrift und Strom<span class="pn" data-k="Kapitel 5"></span></li><li>Wind und Wetter in der Adria<span class="pn" data-k="Kapitel 6"></span></li><li>Gezeiten<span class="pn" data-k="Kapitel 7"></span></li></ol></div>
+    <div class="t"><h4>Teil 3 · Navigation</h4><ol start="8"><li>Gradnetz und Position<span class="pn" data-k="Kapitel 8"></span></li><li>Entfernung und Fahrtzeit<span class="pn" data-k="Kapitel 9"></span></li><li>Kurs aus der Karte<span class="pn" data-k="Kapitel 10"></span></li><li>Seekarte und Kompass<span class="pn" data-k="Kapitel 11"></span></li><li>Missweisung<span class="pn" data-k="Kapitel 12"></span></li><li>Ablenkung und Deviationstabelle<span class="pn" data-k="Kapitel 13"></span></li><li>Koppeln, Peilen, Versetzung<span class="pn" data-k="Kapitel 14"></span></li></ol></div>
+    <div class="t"><h4>Teil 4 · Seekarte und Seezeichen</h4><ol start="15"><li>Abkürzungen und Kartenzeichen<span class="pn" data-k="Kapitel 15"></span></li><li>Betonnung<span class="pn" data-k="Kapitel 16"></span></li><li>Leuchtfeuer<span class="pn" data-k="Kapitel 17"></span></li></ol></div>
+    <div class="t"><h4>Teil 5 · Regeln und Signale</h4><ol start="18"><li>Ausweichregeln<span class="pn" data-k="Kapitel 18"></span></li><li>Lichter und Signalkörper<span class="pn" data-k="Kapitel 19"></span></li><li>Schallsignale<span class="pn" data-k="Kapitel 20"></span></li><li>Flaggen und Buchstabieren<span class="pn" data-k="Kapitel 21"></span></li><li>Notsignale und Seefunk<span class="pn" data-k="Kapitel 22"></span></li></ol></div>
+    <div class="t"><h4>Teil 6 · Seemannschaft und Technik</h4><ol start="23"><li>Schiffsführung und Mann über Bord<span class="pn" data-k="Kapitel 23"></span></li><li>Ankern<span class="pn" data-k="Kapitel 24"></span></li><li>Motor und Technik<span class="pn" data-k="Kapitel 25"></span></li><li>Brandschutz<span class="pn" data-k="Kapitel 26"></span></li><li>Knoten<span class="pn" data-k="Kapitel 27"></span></li></ol></div>
+    <div class="t"><h4>Anhang</h4><ol type="A"><li>Unterwegs in Kroatien<span class="pn" data-k="Anhang A"></span></li><li>Deviationstabelle<span class="pn" data-k="Anhang B"></span></li><li>Lösungen der Übungen<span class="pn" data-k="Anhang C"></span></li></ol></div>
+  </div>
+
+  <h3>So arbeitest du mit diesem Heft</h3>
+  <p>Das Heft folgt dem Kurs: zuerst Wetter, dann Navigation mit der Seekarte, danach Seezeichen, Regeln und Signale, am Ende Seemannschaft und Technik. Prüfungsstoff ist vor allem Navigation, Ausweichregeln, Lichter, Seezeichen und Wetter. Bei der Technik reicht das, was du an Bord wirklich brauchst.</p>
+  <p>Für die Übungen brauchst du die kroatische Seekarte 100-17 (Lošinj – Molat), einen Navigationszirkel und zwei Kursdreiecke. Wenn dir etwas davon fehlt: Wir haben ein preiswertes Navigationsset im Kurs. Rechne die Übungen selbst, bevor du in die Lösungen im Anhang C schaust.</p>
+  <div class="legende">
+  <div class="box merke"><div class="k">Merke</div><p>Grüne Kästen enthalten Prüfungswissen. Das solltest du sicher können.</p></div>
+  <div class="box gut"><div class="k">Gut zu wissen</div><p>Graue Kästen sind Hintergrund für die Praxis. Für die Prüfung nicht entscheidend.</p></div>
+  <div class="box kroatien"><div class="k">Im Kursrevier</div><p>Blaue Kästen zeigen, was in Kroatien gilt. Dort machst du auch die praktische Prüfung.</p></div>
+  <div class="box achtung"><div class="k">Achtung</div><p>Orange Kästen warnen vor typischen Fehlern und Gefahren.</p></div>
+  </div>
+</section>
+
+<!-- ============ TEIL 1 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 1</p><h1>Grundlagen</h1><p>Was dein Schein erlaubt und wie man an Bord spricht.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 1</p>
+    <h2>Dein Bootsführerschein</h2>
+    <p>Der österreichische Befähigungsausweis wird vom Yachtsportverband Österreichs (YSVÖ) ausgestellt. Der YSVÖ ist vom Verkehrsministerium als Prüfungsorganisation anerkannt, heute ist das das Bundesministerium für Innovation, Mobilität und Infrastruktur (BMIMI). Segelprofi ist eine vom YSVÖ lizenzierte Ausbildungsstätte. Du machst den Schein für Segel- oder Motoryachten oder für beides, jeweils für einen Fahrtbereich.</p>
+    <table>
+      <thead><tr><th>Fahrtbereich</th><th>Gilt für</th></tr></thead>
+      <tbody>
+        <tr><td><strong>FB 1</strong></td><td>Fahrten bis 3 sm von der Küste</td></tr>
+        <tr><td><strong>FB 2</strong></td><td>Küstenfahrt bis 20 sm von der Küste</td></tr>
+        <tr><td><strong>FB 3</strong></td><td>küstennahe Fahrt bis 200 sm von der Küste</td></tr>
+        <tr><td>FB 4</td><td>weltweite Fahrt</td></tr>
+      </tbody>
+    </table>
+    <p>Theorie und Praxis prüft ein vom YSVÖ zugelassener Prüfer auf einer ausgerüsteten Yacht in Kroatien. Die Prüfer dürfen auch das International Certificate (ICC) abnehmen.</p>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Viele Fragen und Beispiele beziehen sich auf Kroatien, weil dort Kurs und Prüfung stattfinden. Für Törns in anderen Revieren brauchst du einen passenden Revierführer.</p></div>
+  </div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 2</p>
+    <h2>Seemannssprache</h2>
+    <p>An Bord haben fast alle Dinge eigene Namen. Das ist kein Selbstzweck: Ein kurzes, eindeutiges Kommando verhindert Missverständnisse, wenn es schnell gehen muss. Du und deine Crew solltet diese Begriffe kennen.</p>
+    <table class="eng">
+      <tbody>
+        <tr><td><strong>Backbord</strong></td><td>links, in Fahrtrichtung gesehen</td></tr>
+        <tr><td><strong>Steuerbord</strong></td><td>rechts, in Fahrtrichtung gesehen</td></tr>
+        <tr><td><strong>Bug</strong></td><td>vorderer Teil des Schiffs</td></tr>
+        <tr><td><strong>Heck, achtern</strong></td><td>hinterer Teil des Schiffs</td></tr>
+        <tr><td><strong>Luv</strong></td><td>die dem Wind zugewandte Seite</td></tr>
+        <tr><td><strong>Lee</strong></td><td>die dem Wind abgewandte Seite</td></tr>
+        <tr><td><strong>Kurs</strong></td><td>Richtung, die das Schiff steuert</td></tr>
+        <tr><td>Takelage</td><td>alles, was zum Segeln gehört: Mast, Baum, Segel, Leinen</td></tr>
+        <tr><td>Stehendes Gut</td><td>Drahtseile, die den Mast halten</td></tr>
+        <tr><td>Wanten</td><td>halten den Mast seitlich</td></tr>
+        <tr><td>Stag</td><td>hält den Mast nach vorn und achtern</td></tr>
+        <tr><td>Laufendes Gut</td><td>Leinen zum Setzen und Bedienen der Segel</td></tr>
+        <tr><td>Fall</td><td>Leine zum Hochziehen eines Segels</td></tr>
+        <tr><td>Schot</td><td>Leine zum Einstellen eines Segels</td></tr>
+        <tr><td>Großsegel</td><td>Hauptsegel am Mast</td></tr>
+        <tr><td>Fock, Genua</td><td>Vorsegel, die Genua ist größer</td></tr>
+        <tr><td>Liek</td><td>Kante eines Segels</td></tr>
+        <tr><td>Winsch</td><td>Winde für Schoten und Fallen</td></tr>
+        <tr><td>Ende</td><td>ein Stück Tauwerk</td></tr>
+        <tr><td>Bändsel</td><td>kurzes, dünnes Ende zum Festbinden</td></tr>
+        <tr><td>Klampe</td><td>Beschlag zum Belegen einer Leine</td></tr>
+        <tr><td>Poller</td><td>Pfahl an Land zum Festmachen</td></tr>
+        <tr><td>Fender</td><td>Polster, das den Rumpf schützt</td></tr>
+        <tr><td>Plicht, Cockpit</td><td>Sitz- und Arbeitsplatz an Deck</td></tr>
+        <tr><td>Pinne</td><td>Steuerhebel kleinerer Boote</td></tr>
+        <tr><td>Kajüte</td><td>Raum unter Deck</td></tr>
+        <tr><td>Koje</td><td>Schlafplatz</td></tr>
+        <tr><td>Pantry, Kombüse</td><td>Küche an Bord</td></tr>
+        <tr><td>Kiel</td><td>unterster Längsverband des Rumpfes</td></tr>
+        <tr><td>Bilge</td><td>tiefster Raum im Rumpf über dem Kiel</td></tr>
+        <tr><td>Spiegel</td><td>Heckplatte einer Yacht</td></tr>
+        <tr><td>Echolot</td><td>misst die Wassertiefe</td></tr>
+        <tr><td>Impeller</td><td>Gummiflügelrad der Kühlwasserpumpe</td></tr>
+        <tr><td>GFK</td><td>glasfaserverstärkter Kunststoff, Material der meisten Rümpfe</td></tr>
+        <tr><td>GPS</td><td>Global Positioning System, Satellitennavigation</td></tr>
+        <tr><td>Terrestrische Navigation</td><td>Navigation mit Landmarken in Küstennähe</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ TEIL 2 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 2</p><h1>Wetter</h1><p>Woher der Wind kommt, wie stark er wird und was er mit dem Schiff macht.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 3</p>
+    <h2>Luftdruck, Wind und Fronten</h2>
+    <p>Wind entsteht, weil die Luft vom hohen zum tiefen Luftdruck strömt. Den Luftdruck misst das Barometer in Hektopascal (hPa), früher in Millibar (mbar, gleicher Zahlenwert). Linien gleichen Luftdrucks auf der Wetterkarte heißen <strong>Isobaren</strong>. Sie sind meist im Abstand von 5 hPa gezeichnet. H steht für Hoch, T für Tief.</p>
+    <figure class="b70"><img src="fb-bilder/w-druck.png" alt=""><figcaption>Luft strömt aus dem Hoch ins Tief.</figcaption></figure>
+    <p>Für die Windstärke zählt nicht, wie hoch der Druck ist, sondern wie stark er sich auf kurzer Strecke ändert. <strong>Je enger die Isobaren, desto stärker der Wind.</strong> 5 hPa Unterschied bedeuten in unseren Breiten auf 300 sm etwa 3 Bft, auf 200 sm etwa 5 Bft und auf 100 sm etwa 7 Bft.</p>
+    <figure class="b70"><img src="fb-bilder/w-isobaren.png" alt=""><figcaption>Isobarenkarte (Beispiel): Tiefdruckrinne bei Slowenien, Hochdruckkeil über Italien.</figcaption></figure>
+    <div class="box merke"><div class="k">Merke</div><p>Fällt das Barometer schnell, kommt Wind. Fällt es um mehr als 1 hPa pro Stunde, musst du mit 6 bis 8 Bft rechnen. In Kroatien kündigt schnell steigender Druck oft Bora an, schnell fallender Druck Jugo.</p></div>
+
+    <h3>Fronten</h3>
+    <table>
+      <tbody>
+        <tr><td><strong>Warmfront</strong></td><td>Grenze, an der warme Luft auf kalte trifft, an der Vorderseite eines Tiefs. Davor fällt der Luftdruck, dann kommen dichte Wolken, lang anhaltender Regen und schlechte Sicht.</td></tr>
+        <tr><td><strong>Kaltfront</strong></td><td>Kalte Luft schiebt sich unter die warme und hebt sie an, an der Rückseite des Tiefs. Typisch sind Schauer, Gewitter, starke Böen und Winddrehungen.</td></tr>
+        <tr><td><strong>Okklusion</strong></td><td>Die schnellere Kaltfront hat die Warmfront eingeholt, beide verschmelzen.</td></tr>
+      </tbody>
+    </table>
+    <figure class="b70"><img src="fb-bilder/w-fronten.png" alt=""><figcaption>Kartensymbole: Warmfront (Halbkreise), Kaltfront (Dreiecke), Okklusion (beides).</figcaption></figure>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 4</p>
+    <h2>Wetterkarte und Beaufort</h2>
+    <p>Auf Wetterkarten zeigt ein Kreis die Bewölkung in Achteln (0/8 wolkenlos bis 8/8 bedeckt). Am Kreis hängt der Windpfeil: Er zeigt in die Richtung, <strong>aus der</strong> der Wind kommt. Jede ganze Fieder steht für 2 Bft, eine halbe für 1 Bft.</p>
+    <figure class="b35"><img src="fb-bilder/w-symbole.png" alt=""><figcaption>Bewölkung und weitere Wettersymbole.</figcaption></figure>
+
+    <h3>Die Beaufortskala</h3>
+    <table class="eng">
+      <thead><tr><th>Bft</th><th>Bezeichnung</th><th class="zahl">Knoten</th><th class="zahl">m/s</th><th>Auswirkung auf See</th><th class="zahl">Welle etwa</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>Windstille</td><td class="zahl">&lt; 1</td><td class="zahl">0–0,2</td><td>spiegelglatte See</td><td class="zahl">0 m</td></tr>
+        <tr><td>1</td><td>leiser Zug</td><td class="zahl">1–3</td><td class="zahl">0,3–1,5</td><td>kleine Kräuselwellen</td><td class="zahl">0,1 m</td></tr>
+        <tr><td>2</td><td>leichte Brise</td><td class="zahl">4–6</td><td class="zahl">1,6–3,3</td><td>kleine Wellen, Kämme brechen nicht</td><td class="zahl">0,2 m</td></tr>
+        <tr><td>3</td><td>schwache Brise</td><td class="zahl">7–10</td><td class="zahl">3,4–5,4</td><td>Kämme beginnen zu brechen</td><td class="zahl">0,6 m</td></tr>
+        <tr><td>4</td><td>mäßige Brise</td><td class="zahl">11–16</td><td class="zahl">5,5–7,9</td><td>vielfach weiße Schaumkronen</td><td class="zahl">1 m</td></tr>
+        <tr><td>5</td><td>frische Brise</td><td class="zahl">17–21</td><td class="zahl">8,0–10,7</td><td>mäßige Wellen, überall Schaumkronen</td><td class="zahl">2 m</td></tr>
+        <tr><td><strong>6</strong></td><td><strong>starker Wind</strong></td><td class="zahl">22–27</td><td class="zahl">10,8–13,8</td><td>größere Wellen, Gischt</td><td class="zahl">3 m</td></tr>
+        <tr><td><strong>7</strong></td><td><strong>steifer Wind</strong></td><td class="zahl">28–33</td><td class="zahl">13,9–17,1</td><td>See türmt sich, Schaumstreifen</td><td class="zahl">4 m</td></tr>
+        <tr><td><strong>8</strong></td><td><strong>stürmischer Wind</strong></td><td class="zahl">34–40</td><td class="zahl">17,2–20,7</td><td>mäßig hohe Wellenberge</td><td class="zahl">5,5 m</td></tr>
+        <tr><td>9</td><td>Sturm</td><td class="zahl">41–47</td><td class="zahl">20,8–24,4</td><td>hohe Wellenberge, dichte Schaumstreifen</td><td class="zahl">7 m</td></tr>
+        <tr><td>10</td><td>schwerer Sturm</td><td class="zahl">48–55</td><td class="zahl">24,5–28,4</td><td>sehr hohe Wellen, See weiß</td><td class="zahl">9 m</td></tr>
+        <tr><td>11</td><td>orkanartiger Sturm</td><td class="zahl">56–63</td><td class="zahl">28,5–32,6</td><td>außergewöhnlich hohe Wellen</td><td class="zahl">11,5 m</td></tr>
+        <tr><td>12</td><td>Orkan</td><td class="zahl">ab 64</td><td class="zahl">ab 32,7</td><td>Luft voller Schaum und Gischt</td><td class="zahl">über 14 m</td></tr>
+      </tbody>
+    </table>
+    <div class="box merke"><div class="k">Merke</div><p>Ab 6 Bft spricht man von Starkwind, ab 8 Bft von Sturm. Faustformel: Knoten geteilt durch 2 ergibt ungefähr Meter pro Sekunde. 1 Knoten = 1 Seemeile pro Stunde = 1,852 km/h.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 5</p>
+    <h2>Lokale Winde, Abdrift und Strom</h2>
+    <table>
+      <tbody>
+        <tr><td><strong>Seewind</strong></td><td>Tagsüber erwärmt sich das Land schneller als das Meer. Die Luft über Land steigt auf und zieht kühlere Luft vom Meer nach. Der Seewind weht auflandig, Quellwolken über Land sind ein Zeichen dafür.</td></tr>
+        <tr><td><strong>Landwind</strong></td><td>Nachts kühlt das Land stärker ab als das Wasser. Jetzt steigt die Luft über dem Meer auf und der Wind weht vom Land aufs Meer.</td></tr>
+        <tr><td><strong>Ablandiger Wind</strong></td><td>Im Hafen spürst du ihn kaum. Draußen auf freiem Wasser ist er deutlich stärker als in der geschützten Marina.</td></tr>
+        <tr><td><strong>Fallböen</strong></td><td>Bei ablandigem Wind fallen vor Steilküsten oft heftige Böen herab. Unter der Steilküste in Lee bist du dann nicht geschützt.</td></tr>
+        <tr><td><strong>Düseneffekt</strong></td><td>Zwischen zwei Inseln wird der Wind zusammengepresst und weht deutlich stärker.</td></tr>
+        <tr><td><strong>Kap-Effekt</strong></td><td>An einem Kap ändern sich Windrichtung und Stärke oft schnell und stark.</td></tr>
+      </tbody>
+    </table>
+    <figure class="b55"><img src="fb-bilder/w-duese-kap.png" alt=""><figcaption>Düseneffekt zwischen zwei Inseln, Kap-Effekt an einer Landspitze.</figcaption></figure>
+
+    <h3>Windabdrift</h3>
+    <p>Wind drückt das Schiff seitlich vom Kurs ab. Bei Am-Wind-Kurs sind das bis 10°, bei Halbwindkurs bis 5°. Weht der Wind von Steuerbord, wird das Schiff nach Backbord versetzt: Die Abdrift bekommt das Vorzeichen <strong>minus</strong>. Weht er von Backbord, ist es <strong>plus</strong>.</p>
+    <div class="bilder2 b45"><figure><img src="fb-bilder/w-abdrift.png" alt=""></figure><figure><img src="fb-bilder/w-abdrift2.png" alt=""></figure></div>
+    <div class="text-bild">
+      <div><h3>Strom</h3><p>Stromversetzung ist die Versetzung nach Richtung und Distanz durch Meeres- oder Gezeitenströmung. Wie du sie in der Karte berücksichtigst, steht in Kapitel 14.</p></div>
+      <figure><img src="fb-bilder/w-strom.png" alt=""><figcaption>Strom quer zum Kurs versetzt das Schiff.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 6</p>
+    <h2>Wind und Wetter in der Adria</h2>
+    <p>Die Adria gilt bei vielen als Badewanne. Das ist ein gefährlicher Irrtum: Bora und Jugo können Orkanstärke erreichen. Im Sommer herrschen nordwestliche Winde vor und das Wetter ist meist ruhig und trocken. Im Winterhalbjahr wechseln sich Bora und Jugo ab, man spricht von Borawetter und Jugowetter.</p>
+    <div class="box merke"><div class="k">Merke</div><p>Plane Törn und Tagesetappen nach dem erwarteten Wind und kenne immer einen geschützten Hafen oder eine Bucht in der Nähe. Rechne für die Rückkehr zur Basis einen Reservetag ein.</p></div>
+
+    <h3>Die wichtigsten Winde</h3>
+    <table class="eng">
+      <thead><tr><th>Wind</th><th>aus</th><th>Dauer</th><th>Charakter</th><th>Anzeichen</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bora</strong> (Bura)</td><td>NNO bis O</td><td>Sommer meist bis 3 Tage, Winter bis 3 Wochen</td><td>kalt, trocken, extrem böig, Fallwind von den Küstengebirgen, kann Orkanstärke erreichen</td><td>Wolkenwalze (unten scharf begrenzt) über den Bergkämmen, Barometer steigt</td></tr>
+        <tr><td><strong>Jugo</strong> (Schirokko)</td><td>OSO bis SSO</td><td>bis 3 Tage, im Winter bis 3 Wochen</td><td>warm, feucht, gleichmäßig, baut hohe Wellen auf, meist Regen, volle Stärke nach 1½ bis 2 Tagen</td><td>Dunst im Süden, bleigraue Wolken ziehen nach NW, Barometer fällt, Dünung aus SO</td></tr>
+        <tr><td><strong>Maestral</strong></td><td>NW bis WNW</td><td>von Vormittag bis Abend</td><td>Schönwetterwind, am stärksten am frühen Nachmittag</td><td>regelmäßig bei stabilem Hochdruck</td></tr>
+        <tr><td>Levante (Levantara)</td><td>O</td><td>bis 3 Tage</td><td>aus einem Mittelmeertief, vor allem Nordadria, Regen</td><td>fallender Luftdruck</td></tr>
+        <tr><td>Nevera</td><td>W bis SW</td><td>wenige Stunden</td><td>Gewittersturm im Sommer, Böen, Regen, Hagel</td><td>Schwüle, Barometer fällt plötzlich, Gewitterwolken</td></tr>
+        <tr><td>Burin</td><td>vom Land</td><td>nachts</td><td>schwacher Landwind in Schönwetterperioden, bei Brač bis 5 Bft</td><td>keine besonderen</td></tr>
+        <tr><td>Tramontana</td><td>N</td><td>meist wenige Stunden</td><td>kalter Nordwind, eine Form der Bora, vor allem Südadria</td><td>wie Bora</td></tr>
+      </tbody>
+    </table>
+    <figure class="b60"><img src="fb-bilder/w-windkarte.png" alt=""><figcaption>Die Windrichtungen an der kroatischen Küste.</figcaption></figure>
+    <div class="box achtung"><div class="k">Achtung</div><p>Die Bora ist am Morgen am heftigsten und lässt gegen Abend meist nach. Setzt sie am Abend wieder ein, hält sie an. Hört der Maestral plötzlich auf, folgen oft nach einem ruhigen Tag Bora oder Jugo.</p></div>
+
+    <h3>Gewitter, Nebel, Strömung</h3>
+    <p><strong>Gewitter</strong> sind von Juni bis September am häufigsten, am meisten im Juli und in der Nordadria. Sie kommen meist von Italien und ziehen mit 15 bis 20 kn über die Adria, oft am späten Nachmittag bis in die Nacht. Sie dauern 1 bis 5 Stunden und bringen schwere Böen aus SW bis NW.</p>
+    <p><strong>Nebel</strong> gibt es fast nur im Winterhalbjahr und eher im Norden. Im Sommer ist er selten.</p>
+    <p><strong>Strömung:</strong> Eine Küstenströmung läuft an der kroatischen Küste nach Nordwesten, um den Golf von Venedig und an der italienischen Küste nach Südosten zurück, meist mit 0,5 bis 1 kn. In engen Durchfahrten und bei starkem Wind sind auch mehrere Knoten möglich. Anhaltender Wind erzeugt eine Triftströmung, die die Küstenströmung verstärken oder umkehren kann.</p>
+    <div class="box kroatien"><div class="k">Im Kursrevier</div><p>Den Seewetterbericht bekommst du in jeder Marina am Aushang, über UKW-Funk (Anhang A) und im Internet beim kroatischen Wetterdienst DHMZ unter meteo.hr, auch auf Englisch. Einheimische, vor allem Wirte und Marinapersonal, kennen das Wetter vor Ort meist gut.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 7</p>
+    <h2>Gezeiten</h2>
+    <p>In der Adria gibt es zweimal am Tag Hochwasser und Niedrigwasser. Der Tidenhub ist klein: in der Nordadria bis etwa 1 m, im Süden nur etwa 0,2 m. Für die Navigation spielt er in Kroatien eine Nebenrolle. Für die Nordadria stehen genaue Werte in Gezeitentafeln.</p>
+    <figure class="b60"><img src="fb-bilder/w-gezeiten.png" alt=""><figcaption>Kartennull, Gezeit und Tiefgang.</figcaption></figure>
+    <p><strong>Kartennull</strong> ist der Wasserstand, auf den sich die Tiefen in der Seekarte beziehen. Er ist so tief gewählt, dass das Wasser fast nie darunter fällt. In Kroatien ist das ein mittleres Springniedrigwasser. In Revieren mit großem Tidenhub, etwa im Ärmelkanal mit bis zu 12 m, ist es meist der niedrigste mögliche Wasserstand (LAT). Dort musst du jeden Törn mit Gezeitentafel und Stromatlas planen.</p>
+    <p>Höhen in der Seekarte, etwa von Bergen und Leuchtfeuern, beziehen sich auf einen anderen, höheren Bezugswasserstand. Welchen, steht im Titelfeld der Karte.</p>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Gezeitentafeln geben für Bezugsorte die Zeiten und Höhen von Hoch- und Niedrigwasser an, für Anschlussorte die Unterschiede dazu. Hafenhandbücher und Revierführer liefern Häfen, Buchten, Gefahren und Leuchtfeuer eines Reviers. Für Kroatien empfehlen wir den Revierführer "888 Häfen und Buchten" von Karl-Heinz Beständig.</p></div>
+  </div>
+</section>
+
+<!-- ============ TEIL 3 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 3</p><h1>Navigation</h1><p>Position, Entfernung und Kurs aus der Seekarte, dann vom Kartenkurs zum Kompasskurs. Leg die Seekarte 100-17 bereit.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 8</p>
+    <h2>Gradnetz und Position</h2>
+    <div class="text-bild">
+      <div>
+        <p>Die Erde ist mit einem Gradnetz überzogen. <strong>Breitengrade</strong> laufen parallel zum Äquator, je 90° nach Norden und Süden. <strong>Längengrade</strong>, auch Meridiane, laufen von Pol zu Pol, je 180° nach Osten und Westen vom Nullmeridian durch Greenwich bei London. Die Meridiane treffen sich an den Polen, sie sind also nicht parallel.</p>
+        <p>Eine Position besteht aus zwei Werten: der Breite (N oder S) und der Länge (E oder W). Kroatien liegt nördlich des Äquators und östlich von Greenwich, wir arbeiten also immer mit N und E.</p>
+      </div>
+      <figure><img src="fb-bilder/n-globus.png" alt=""></figure>
+    </div>
+    <div class="box merke"><div class="k">Merke</div><p>1 Grad = 60 Minuten, 1 Minute = 60 Sekunden. Zuerst wird immer die Breite genannt, dann die Länge, zum Beispiel <strong>44°35'51"N / 14°52'24"E</strong>. Mit Dezimalminuten geschrieben: 44°35,85'N / 14°52,40'E. Rechnung: Sekunden durch 60 teilen und zu den Minuten zählen (51" : 60 = 0,85').</p></div>
+    <p>Auf der Seekarte findest du die Einteilung am Rand. Die Breite liest du am linken oder rechten Rand ab, sie nimmt nach Norden (oben) zu. Die Länge liest du am oberen oder unteren Rand ab, sie nimmt nach Osten (rechts) zu. Auf der Karte 100-17 liegen die Längengrade 14° und 15°. Der 44. Breitengrad liegt auf der Karte südlich davon, der 45. auf der Karte nördlich.</p>
+    <figure class="b55"><img src="fb-bilder/n-ecke.png" alt=""><figcaption>Linke untere Ecke der Karte 100-17, stark vergrößert. Ein Kästchen am Rand entspricht 12 Sekunden.</figcaption></figure>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Position messen</p>
+    <h3>So bestimmst du eine Position</h3>
+    <ol class="schritte">
+      <li>Stich mit dem Zirkel in den Punkt und öffne ihn bis zur nächsten Breitenlinie (waagrechte Hilfslinie).</li>
+      <li>Übertrage den Abstand an den seitlichen Kartenrand und lies die Breite ab.</li>
+      <li>Genauso mit der nächsten Längenlinie (senkrecht) und dem oberen oder unteren Rand für die Länge.</li>
+    </ol>
+    <p>Am Anfang geht es mit den Kursdreiecken oft leichter. Mit etwas Übung ist der Zirkel schneller und genauer.</p>
+    <figure class="ganz h195"><img src="fb-bilder/n-raster.png" alt=""></figure>
+  </div>
+  <div class="kap neu">
+    <div class="bilder2 hoch"><figure><img src="fb-bilder/n-pos2.png" alt=""></figure><figure><img src="fb-bilder/n-pos3.png" alt=""></figure></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Übungen</p>
+    <h3>Übung N1: Position messen</h3>
+    <div class="text-bild">
+      <div>
+        <p>Bestimme die Position des Leuchtfeuers auf der Insel Trstenik, östlich von Cres im oberen Teil der Karte. Miss am Sternchen am Fuß des Leuchtfeuers.</p>
+        <p class="luecken">______° ______' ______" N / ______° ______' ______" E</p>
+        <p class="luecken">in Dezimalminuten: ______° ______,___' N / ______° ______,___' E</p>
+      </div>
+      <figure><img src="fb-bilder/n-tristenik.png" alt=""></figure>
+    </div>
+    <h3>Übung N2: Position finden</h3>
+    <p>Welcher Ort liegt auf 44°35'51"N / 14°52'24"E (44°35,85'N / 14°52,40'E)?</p>
+    <p class="luecken">Es ist: ____________________________________________</p>
+    <p class="muted">Die Lösungen stehen in Anhang C.</p>
+  </div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 9</p>
+    <h2>Entfernung und Fahrtzeit</h2>
+    <p>Eine Seemeile (sm) ist genau eine Breitenminute. Darum misst du Entfernungen <strong>immer am seitlichen Kartenrand</strong>, auf der Höhe der Strecke. Die Längenminuten am oberen Rand sind keine Seemeilen, weil die Meridiane zu den Polen hin zusammenlaufen.</p>
+    <table class="schmal">
+      <tbody>
+        <tr><td>1 Seemeile</td><td>= 1 Breitenminute = 1852 m</td></tr>
+        <tr><td>1 Seemeile</td><td>= 10 Kabellängen</td></tr>
+        <tr><td>1 Kabellänge</td><td>= 0,1 sm = 185,2 m</td></tr>
+        <tr><td>1 Knoten (kn)</td><td>= 1 sm pro Stunde = 1,852 km/h</td></tr>
+      </tbody>
+    </table>
+    <p>Ein Kästchen am Kartenrand ist 12 Sekunden breit. Das sind 0,2 Minuten, also 0,2 sm oder 2 Kabellängen. Eine Strecke von 3 sm und 2 Kabellängen schreibt man heute meist als 3,2 sm.</p>
+    <div class="bilder2"><figure><img src="fb-bilder/n-kabel.png" alt=""></figure><figure><img src="fb-bilder/n-entf1.png" alt=""></figure></div>
+    <h3>So misst du eine Entfernung</h3>
+    <ol class="schritte">
+      <li>Nimm die Strecke zwischen beiden Punkten in den Zirkel.</li>
+      <li>Setz den Zirkel am seitlichen Kartenrand an, ungefähr auf gleicher Höhe.</li>
+      <li>Zähl die Minuten (Seemeilen) und Kästchen (0,2 sm) dazwischen.</li>
+    </ol>
+    <h3>Übung N3: Entfernung messen</h3>
+    <p>Miss die Entfernung zwischen den Leuchtfeuern auf Trstenik und Dolfin (jeweils am Sternchen).</p>
+    <p class="luecken">Entfernung: __________ sm</p>
+  </div>
+
+  <div class="kap neu">
+    <figure class="b65"><img src="fb-bilder/n-entf2.png" alt=""><figcaption>Die Entfernung Trstenik – Dolfin im Zirkel und am Kartenrand abgelesen.</figcaption></figure>
+    <h3>Rechnen mit Fahrt, Zeit und Distanz</h3>
+    <p>Gerechnet wird mit Minuten, deshalb steht in jeder Formel der Faktor 60.</p>
+    <div class="formeln">
+      <div><span>Fahrt (kn)</span> = <span class="bruch"><i>Distanz (sm) × 60</i><i>Zeit (min)</i></span></div>
+      <div><span>Zeit (min)</span> = <span class="bruch"><i>Distanz (sm) × 60</i><i>Fahrt (kn)</i></span></div>
+      <div><span>Distanz (sm)</span> = <span class="bruch"><i>Fahrt (kn) × Zeit (min)</i><i>60</i></span></div>
+    </div>
+    <div class="box merke"><div class="k">Beispiel</div><p>Du fährst 6 kn. In 40 Minuten schaffst du 6 × 40 : 60 = 4 sm. Für 9 sm brauchst du 9 × 60 : 6 = 90 Minuten.</p></div>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Zeiten in Seewetterberichten und Navigationsunterlagen stehen meist in UTC. In Kroatien gilt im Winter UTC + 1 Stunde, im Sommer UTC + 2 Stunden.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 10</p>
+    <h2>Kurs aus der Karte</h2>
+    <p>Der Kurs ist der Winkel zwischen Nord und der Fahrtrichtung, im Uhrzeigersinn gezählt von 000° bis 360°. Du misst ihn mit zwei Kursdreiecken: Das eine legst du an die Kurslinie, mit dem zweiten schiebst du das erste parallel bis zur Kartenrose.</p>
+    <ol class="schritte">
+      <li>Leg die lange Kante des ersten Dreiecks genau durch beide Punkte.</li>
+      <li>Leg das zweite Dreieck an und schieb das erste parallel bis zum Mittelpunkt der Kartenrose. Reicht ein Zug nicht, setz das zweite Dreieck um und schieb weiter.</li>
+      <li>Lies den Kurs am Rand der Rose ab, auf der Seite, in die du fährst. Der Gegenkurs liegt genau gegenüber (± 180°).</li>
+    </ol>
+    <figure class="b80"><img src="fb-bilder/n-kurs1.png" alt=""><figcaption>Die Kurslinie von Trstenik nach Dolfin, darunter die Kartenrose.</figcaption></figure>
+    <figure class="b90"><img src="fb-bilder/n-kurs2.png" alt=""><figcaption>Mit zwei Dreiecken zur Kartenrose verschieben.</figcaption></figure>
+  </div>
+
+  <div class="kap neu">
+    <figure class="b55"><img src="fb-bilder/n-kurs3.png" alt=""><figcaption>Kurs am Rand der Kartenrose ablesen.</figcaption></figure>
+    <h3>Ohne Kartenrose</h3>
+    <p>Ein Navigationsdreieck hat selbst eine Gradskala. Schieb es parallel, bis die Nullmarke genau auf einem Meridian (senkrechte Linie) liegt, und lies den Kurs dort an der Skala ab. Auch hier gibt es zwei Werte, Kurs und Gegenkurs. Achtung: Bei manchen Dreiecken liegt die Nullmarke direkt an der Kante, bei anderen etwas darunter.</p>
+    <figure class="b45"><img src="fb-bilder/n-dreieck.png" alt=""></figure>
+    <h3>Übung N4: Kurs bestimmen</h3>
+    <p class="luecken">Trstenik nach Dolfin: ______°<span style="display:inline-block;width:12mm"></span>Dolfin nach Trstenik: ______°</p>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 11</p>
+    <h2>Seekarte und Kompass</h2>
+    <p>Norden ist auf der Seekarte immer oben. Im Titelfeld stehen Name, Maßstab und weitere Angaben. Auf kroatischen Karten ist Land gelb, Wasser bis 10 m Tiefe hellblau und tieferes Wasser weiß.</p>
+    <h3>Mercatorprojektion</h3>
+    <p>Die gekrümmte Erdoberfläche lässt sich nicht verzerrungsfrei auf ein Blatt bringen. Seekarten nutzen die Mercatorprojektion: Die Erde wird auf einen Zylinder abgebildet, der den Äquator berührt. Meridiane und Breitenkreise werden zu geraden Linien, die sich rechtwinkelig schneiden. Zu den Polen hin wird alles größer dargestellt.</p>
+    <div class="box merke"><div class="k">Merke: Vorteile der Mercatorkarte</div><ul><li>Die Karte ist winkeltreu, Winkel in der Karte entsprechen denen in der Natur.</li><li>Ein Kurs ist eine gerade Linie.</li><li>Entfernungen liest du am seitlichen Kartenrand ab.</li></ul></div>
+    <table class="schmal">
+      <thead><tr><th>Kartenart</th><th>Maßstab</th></tr></thead>
+      <tbody>
+        <tr><td>Hafenkarte, Hafenplan</td><td>1 : 5.000 bis 1 : 50.000</td></tr>
+        <tr><td>Küstenkarte</td><td>1 : 60.000 bis 1 : 200.000</td></tr>
+        <tr><td>Übersegler</td><td>1 : 200.000 bis 1 : 1.000.000</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Der Kompass</h3>
+    <div class="text-bild">
+      <div>
+        <p>Auf Yachten ist der Magnetkompass Standard, auf großen Schiffen zusätzlich der Kreiselkompass. Im Kessel des Fluidkompasses schwimmt die Kompassrose in Flüssigkeit, unter ihr sitzen Magnete, die sie nach Norden ausrichten. Die Flüssigkeit dämpft die Bewegung und friert nicht ein.</p>
+        <p>Den Kurs liest du am <strong>Steuerstrich</strong> ab, der genau in Längsrichtung des Schiffs eingebaut ist. Nachts ist die Rose schwach rot beleuchtet.</p>
+      </div>
+      <figure><img src="fb-bilder/n-kompass.png" alt=""></figure>
+    </div>
+    <div class="box achtung"><div class="k">Achtung</div><p>Der Kompass zeigt nicht nach geografisch Nord. Zwei Fehler kommen dazu: die Missweisung (Kapitel 12) und die Ablenkung durch das eigene Schiff (Kapitel 13).</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Begriffe</p>
+    <h3>Die Abkürzungen der Navigation</h3>
+    <table class="eng">
+      <thead><tr><th>Abk.</th><th>Begriff</th><th>Bedeutung</th></tr></thead>
+      <tbody>
+        <tr><td><strong>rwN</strong></td><td>rechtweisend Nord</td><td>geografisch Nord, die Richtung der Meridiane</td></tr>
+        <tr><td><strong>mwN</strong></td><td>missweisend Nord</td><td>magnetisch Nord, vom Erdmagnetfeld vorgegeben</td></tr>
+        <tr><td><strong>MgN</strong></td><td>Magnetkompass-Nord</td><td>die Nordrichtung, die dein Kompass an Bord zeigt</td></tr>
+        <tr><td><strong>Mw</strong></td><td>Missweisung, Variation</td><td>Winkel zwischen rwN und mwN, steht in der Seekarte</td></tr>
+        <tr><td><strong>Abl</strong></td><td>Ablenkung, Deviation</td><td>Winkel zwischen mwN und MgN, steht in der Deviationstabelle des Schiffs</td></tr>
+        <tr><td>MgFw</td><td>Magnetkompass-Fehlweisung</td><td>Abl und Mw zusammen</td></tr>
+        <tr><td>rv</td><td>rechtvoraus</td><td>Kielrichtung des Schiffs</td></tr>
+        <tr><td><strong>rwK</strong></td><td>rechtweisender Kurs</td><td>Winkel zwischen rwN und rv. Mit ihm arbeitest du in der Karte (Kartenkurs, KaK).</td></tr>
+        <tr><td><strong>mwK</strong></td><td>missweisender Kurs</td><td>Winkel zwischen mwN und rv</td></tr>
+        <tr><td><strong>MgK</strong></td><td>Magnetkompasskurs</td><td>Winkel zwischen MgN und rv, liest du direkt am Kompass ab</td></tr>
+        <tr><td>KdW</td><td>Kurs durchs Wasser</td><td>rwK plus Windabdrift</td></tr>
+        <tr><td><strong>KüG</strong></td><td>Kurs über Grund</td><td>tatsächlicher Weg über Grund, mit Wind und Strom</td></tr>
+        <tr><td>BW, BS</td><td>Beschickung Wind, Strom</td><td>Korrektur für Abdrift durch Wind bzw. Strom</td></tr>
+        <tr><td>FdW</td><td>Fahrt durchs Wasser</td><td>Geschwindigkeit, die die Logge anzeigt</td></tr>
+        <tr><td>FüG</td><td>Fahrt über Grund</td><td>Geschwindigkeit über dem Meeresgrund, zeigt das GPS</td></tr>
+        <tr><td>MgP</td><td>Magnetkompasspeilung</td><td>Richtung zu einem Objekt, am Kompass gemessen</td></tr>
+        <tr><td>rwP</td><td>rechtweisende Peilung</td><td>Peilung bezogen auf rwN. Beim Handpeilkompass fern von Metall kannst du die Abl vernachlässigen, die Mw nicht.</td></tr>
+        <tr><td>SP</td><td>Seitenpeilung</td><td>Winkel zwischen rv und der Richtung zum Objekt</td></tr>
+        <tr><td><strong>Ok</strong></td><td>Koppelort, gegisster Ort</td><td>aus Kurs, Fahrt und Zeit errechnete Position</td></tr>
+        <tr><td><strong>Ob</strong></td><td>beobachteter Ort, Fix</td><td>aus Peilungen oder GPS ermittelte Position</td></tr>
+        <tr><td>BV</td><td>Besteckversetzung</td><td>Richtung und Entfernung vom Ok zum Ob</td></tr>
+        <tr><td>sm, nm</td><td>Seemeile, nautische Meile</td><td>1852 m</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 12</p>
+    <h2>Missweisung</h2>
+    <div class="text-bild">
+      <div>
+        <p>Die Kompassnadel richtet sich nach dem Erdmagnetfeld. Die magnetischen Pole liegen aber nicht an den geografischen Polen und wandern sogar langsam. Darum zeigt der Kompass nach missweisend Nord (mwN), die Karte nach rechtweisend Nord (rwN).</p>
+        <p>Den Winkel zwischen beiden nennt man <strong>Missweisung (Mw)</strong> oder Variation. Sie hängt vom Ort ab und steht in der Kartenrose, mit Bezugsjahr und jährlicher Änderung.</p>
+      </div>
+      <figure><img src="fb-bilder/n-mw.png" alt=""></figure>
+    </div>
+    <div class="box merke"><div class="k">Merke</div><p><strong>mwK + Mw = rwK</strong>. Missweisung nach Osten (E) ist plus, nach Westen (W) ist minus. Diese Umrechnung nennt man Beschicken.</p></div>
+    <div class="bilder2"><figure><img src="fb-bilder/n-mw-ost.png" alt=""><figcaption>Mw 8° Ost: mwK 037° + 8° = rwK 045°</figcaption></figure><figure><img src="fb-bilder/n-mw-west.png" alt=""><figcaption>Mw 14° West: mwK 057° − 14° = rwK 043°</figcaption></figure></div>
+  </div>
+
+  <div class="kap neu">
+    <h3>Die Missweisung aus der Kartenrose</h3>
+    <figure class="b80"><img src="fb-bilder/n-rosen.png" alt=""></figure>
+    <table>
+      <thead><tr><th></th><th>Beispiel Ost (links)</th><th>Beispiel West (rechts)</th></tr></thead>
+      <tbody>
+        <tr><td>Angabe in der Rose</td><td>2°30'E 2007 (6'E)</td><td>1°10'W 2005 (3'W)</td></tr>
+        <tr><td>Bedeutung</td><td>2007 betrug die Mw 2°30' Ost und wird jedes Jahr um 6' größer</td><td>2005 betrug die Mw 1°10' West und wird jedes Jahr um 3' größer</td></tr>
+        <tr><td>2010</td><td>2°30' + 3 × 6' = 2°48'E, gerundet <strong>+3°</strong></td><td>1°10' + 5 × 3' = 1°25'W, gerundet <strong>−1°</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="box merke"><div class="k">Merke: so rechnest du</div><ol><li>Jahre seit dem Bezugsjahr zählen und mit der jährlichen Änderung malnehmen.</li><li>Zum Wert in der Rose zählen.</li><li>Auf ganze Grad runden: ab 30' aufrunden, unter 30' abrunden.</li><li>Vorzeichen: E = plus, W = minus.</li></ol></div>
+    <p>Beispiel: Du hast in der Karte 073° gemessen. Bei Mw +3° steuerst du 070° (mwK = rwK − Mw). Bei Mw −1° steuerst du 074°.</p>
+    <h3>Übung N5: Missweisung für 2013</h3>
+    <table class="luecken-tab">
+      <thead><tr><th>Beispiel Ost</th><th>Beispiel West</th></tr></thead>
+      <tbody><tr><td>Mw 2013: ________ gerundet: ______°</td><td>Mw 2013: ________ gerundet: ______°</td></tr></tbody>
+    </table>
+    <h3>Übung N6: Rechtweisender Kurs für 2013</h3>
+    <p>Du hast 2013 einen missweisenden Kurs von 125° berechnet. Wie lautet der rwK?</p>
+    <table class="luecken-tab">
+      <tbody><tr><td>mit Ostabweichung: rwK ______°</td><td>mit Westabweichung: rwK ______°</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 13</p>
+    <h2>Ablenkung und Deviationstabelle</h2>
+    <div class="text-bild">
+      <div>
+        <p>Eisen, Stahl, Motor, Lautsprecher und Stromkabel an Bord lenken den Kompass zusätzlich ab. Das ist die <strong>Ablenkung (Abl)</strong> oder Deviation. Sie hängt vom Schiff und vom gefahrenen Kurs ab, darum steht sie nicht in der Seekarte, sondern in der Deviationstabelle des Schiffs.</p>
+        <p>Bis 10° gleicht man die Ablenkung rechnerisch aus. Ist sie größer, muss ein Fachmann den Kompass kompensieren.</p>
+      </div>
+      <figure><img src="fb-bilder/n-abl.png" alt=""></figure>
+    </div>
+    <div class="box achtung"><div class="k">Achtung</div><p>Leg nichts Magnetisches neben den Kompass: kein Handy, kein Funkgerät, keinen Lautsprecher, kein Werkzeug.</p></div>
+    <div class="box merke"><div class="k">Merke: die Rechenkette</div>
+      <div class="kette">
+        <table class="rechnung"><tbody><tr><td>MgK</td><td></td></tr><tr><td>Abl</td><td>±</td></tr><tr><td>mwK</td><td></td></tr><tr><td>Mw</td><td>±</td></tr><tr><td>rwK</td><td></td></tr></tbody></table>
+        <div><p><strong>Vom Kompass zur Karte</strong> rechnest du von oben nach unten und nimmst die Vorzeichen, wie sie sind: MgK + Abl = mwK, mwK + Mw = rwK. Die Abl stammt aus der <strong>Ablenkungstafel</strong> (Eingang MgK).</p><p><strong>Von der Karte zum Kompass</strong> rechnest du von unten nach oben und drehst die Vorzeichen um: rwK − Mw = mwK, mwK − Abl = MgK. Die Abl stammt aus der <strong>Steuertafel</strong> (Eingang mwK).</p></div>
+      </div>
+    </div>
+    <h3>Beispiele mit der Tabelle in Anhang B</h3>
+    <div class="zwei">
+      <div>
+        <p><strong>Kompass zur Karte.</strong> Du steuerst nach Kompass 120°, später 240°. Mw 2° West.</p>
+        <table class="rechnung"><thead><tr><th></th><th>Fahrt 1</th><th>Fahrt 2</th></tr></thead><tbody><tr><td>MgK</td><td>120°</td><td>240°</td></tr><tr><td>Abl</td><td>+07°</td><td>−04°</td></tr><tr><td>mwK</td><td>127°</td><td>236°</td></tr><tr><td>Mw</td><td>−02°</td><td>−02°</td></tr><tr><td>rwK</td><td><strong>125°</strong></td><td><strong>234°</strong></td></tr></tbody></table>
+      </div>
+      <div>
+        <p><strong>Karte zum Kompass.</strong> In der Karte misst du 270°, später 160°. Mw 3° Ost.</p>
+        <table class="rechnung"><thead><tr><th></th><th>Fahrt 1</th><th>Fahrt 2</th></tr></thead><tbody><tr><td>MgK</td><td><strong>276°</strong></td><td><strong>152°</strong></td></tr><tr><td>Abl</td><td>−09°</td><td>+05°</td></tr><tr><td>mwK</td><td>267°</td><td>157°</td></tr><tr><td>Mw</td><td>+03°</td><td>+03°</td></tr><tr><td>rwK</td><td>270°</td><td>160°</td></tr></tbody></table>
+      </div>
+    </div>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Yachten aus GFK haben meist kaum Ablenkung. Dann zeigt der Kompass den mwK und du musst nur die Missweisung berücksichtigen.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <h3>Zwischenwerte aus der Tabelle</h3>
+    <p>Die Tabelle hat Werte in 10°-Schritten. Liegt dein Kurs dazwischen, teilst du den Unterschied gleichmäßig auf und rundest auf ganze Grad. Beispiel: 330° hat −8°, 340° hat −5°. Der Unterschied von 3° verteilt sich auf 10 Schritte, also 0,3° pro Grad.</p>
+    <table class="schmal mitte">
+      <thead><tr><th>MgK</th><th>330°</th><th>331°</th><th>332°</th><th>333°</th><th>334°</th><th>335°</th><th>336°</th><th>337°</th><th>338°</th><th>339°</th><th>340°</th></tr></thead>
+      <tbody><tr><td>Abl genau</td><td>−8</td><td>−7,7</td><td>−7,4</td><td>−7,1</td><td>−6,8</td><td>−6,5</td><td>−6,2</td><td>−5,9</td><td>−5,6</td><td>−5,3</td><td>−5</td></tr>
+      <tr><td>gerundet</td><td>−8°</td><td>−8°</td><td>−7°</td><td>−7°</td><td>−7°</td><td>−7°</td><td>−6°</td><td>−6°</td><td>−6°</td><td>−5°</td><td>−5°</td></tr></tbody>
+    </table>
+    <h3>Übung N7: Vom Kompass zur Karte</h3>
+    <p>Es ist 2012. Du steuerst nach Kompass 130°. Die Mw betrug 2009 2°15' E und nimmt jährlich um 4' zu. Mit welchem Kurs arbeitest du in der Karte?</p>
+    <table class="rechnung leer"><tbody><tr><td>MgK</td><td>______°</td></tr><tr><td>Abl</td><td>______°</td></tr><tr><td>mwK</td><td>______°</td></tr><tr><td>Mw</td><td>______°</td></tr><tr><td>rwK</td><td>______°</td></tr></tbody></table>
+    <h3>Übung N8: Von der Karte zum Kompass</h3>
+    <p>Deine Karte ist von 2007, die Mw betrug damals 1°18' W mit 3' jährlicher Zunahme. Jetzt ist 2014 und du misst in der Karte 097°. Welchen Kurs steuerst du nach Kompass?</p>
+    <table class="rechnung leer"><tbody><tr><td>MgK</td><td>______°</td></tr><tr><td>Abl</td><td>______°</td></tr><tr><td>mwK</td><td>______°</td></tr><tr><td>Mw</td><td>______°</td></tr><tr><td>rwK</td><td>______°</td></tr></tbody></table>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 14</p>
+    <h2>Koppeln, Peilen, Versetzung</h2>
+    <h3>Koppelnavigation</h3>
+    <p>Ohne GPS und ohne Landmarken zum Peilen bleibt die Koppelnavigation. Aus Kurs (rwK), Fahrt und Zeit errechnest du, wo du bist, und trägst jeden Abschnitt mit Uhrzeit in die Karte ein. Die Abschnitte werden aneinander "gekoppelt". Den errechneten Ort nennt man Koppelort (Ok).</p>
+    <div class="box merke"><div class="k">Beispiel</div><p>Du startest bei A mit 315° und 8 kn. Nach 15 Minuten bist du 2 sm nordwestlich von A, bei B. Von dort fährst du 270° mit 6 kn. Nach 30 Minuten bist du 3 sm westlich von B, bei C.</p></div>
+    <h3>Kreuzpeilung</h3>
+    <div class="text-bild">
+      <div>
+        <p>Du peilst mit dem Handpeilkompass zwei bekannte Objekte an, etwa eine Kirche und ein Leuchtfeuer. Rechne die Peilungen auf rechtweisend um (Mw berücksichtigen) und zeichne sie in die Karte. Wo sich die Linien kreuzen, bist du: der beobachtete Ort (Ob).</p>
+        <p>Nimm möglichst nahe Objekte, deren Peilungen sich in einem Winkel um 90° schneiden. Peilfehler wachsen mit der Entfernung.</p>
+      </div>
+      <figure><img src="fb-bilder/n-kreuzpeil.png" alt=""></figure>
+    </div>
+    <h3>Kompasskontrolle</h3>
+    <p>Fährst du genau auf einer Richtfeuerlinie, kennst du aus der Karte die rechtweisende Richtung (rwP). Der Unterschied zum Kompasskurs ist die Fehlweisung f = Abl + Mw. Ziehst du die Mw ab, kennst du die Ablenkung für diesen Kurs. Beispiel: rwP 090°, MgK 095°, f = −5°. Bei Mw −2° beträgt die Abl −3°.</p>
+    <h3>Lot und Echolot</h3>
+    <div class="text-bild">
+      <div><p>Das Echolot misst die Zeit, die ein Ultraschallsignal zum Grund und zurück braucht, und zeigt daraus die Wassertiefe. Das Handlot ist eine Leine mit Bleigewicht und einer Markierung je Meter. Fahr beim Loten langsam und pass auf, dass die Leine nicht in den Propeller kommt.</p></div>
+      <figure><img src="fb-bilder/n-lot.png" alt=""></figure>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <h3>Besteckversetzung und Stromdreieck</h3>
+    <p>Oft liegt der Ort, den du gekoppelt hast (Ok), nicht dort, wo du tatsächlich bist (Ob). Strom und Wind haben dich versetzt. Die Strecke von Ok nach Ob heißt <strong>Besteckversetzung</strong>. Aus ihr zeichnest du das Stromdreieck und korrigierst den Kurs, damit du dein Ziel erreichst.</p>
+    <figure class="b90"><img src="fb-bilder/n-stromdreieck.png" alt=""></figure>
+    <p>Im Beispiel bist du um 14 Uhr mit KdW 100° und 4 kn gestartet. Nach einer Stunde zeigt dir die Peilung, dass du 1,5 sm vom Koppelort entfernt bist. Dein tatsächlicher Kurs über Grund war 120°, die Fahrt über Grund nur 3,4 kn.</p>
+
+    <h3>Beispielrechnung mit allen Werten</h3>
+    <div class="zwei">
+      <div>
+        <p><strong>Beispiel 1: Kompass zur Karte.</strong> Jahr 2010, kein Wind, kein Strom. Von Dolfin nach Trstenik steuerst du nach Kompass 253°. Mw 2007: 2°30'E (6'E), für 2010 also 2°48'E, gerundet +3°. Die Abl bei 250° ist −5°.</p>
+        <table class="rechnung"><tbody><tr><td>MgK</td><td>253°</td></tr><tr><td>Abl</td><td>−05°</td></tr><tr><td>mwK</td><td>248°</td></tr><tr><td>Mw</td><td>+03°</td></tr><tr><td>rwK</td><td><strong>251°</strong></td></tr></tbody></table>
+        <p>Nach einer Stunde mit 3 kn bist du auf 44°40,5'N / 14°37,2'E. Ohne Wind und Strom stimmen Ok und Ob überein.</p>
+      </div>
+      <div>
+        <p><strong>Beispiel 2: Karte zum Kompass.</strong> Weiter zum Kap Sveti Damjan auf Cres, KüG 230°. Wind aus NW versetzt dich um 4° nach Backbord, Strom um 1°. Versetzung nach Backbord ist minus, nach Steuerbord plus.</p>
+        <table class="rechnung"><tbody><tr><td>MgK</td><td><strong>235°</strong></td></tr><tr><td>Abl</td><td>−03°</td></tr><tr><td>mwK</td><td>232°</td></tr><tr><td>Mw</td><td>+03°</td></tr><tr><td>rwK</td><td>235°</td></tr><tr><td>BW</td><td>−04°</td></tr><tr><td>KdW</td><td>231°</td></tr><tr><td>BS</td><td>−01°</td></tr><tr><td>KüG</td><td>230°</td></tr></tbody></table>
+        <p>Von unten nach oben gerechnet, mit umgedrehten Vorzeichen.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <h3>Übung N9: Kartenarbeit mit der Seekarte 100-17</h3>
+    <div class="uebung"><span class="n">1</span><div>Es ist 2008. Lies die Missweisung an der östlichsten Kartenrose ab.<br>Mw: __________ gerundet: ______°</div></div>
+    <div class="uebung"><span class="n"></span><div>Du startest in Novalja auf Pag und fährst genau West (______°) 2,1 sm, dann genau Süd (______°) 2,2 sm. Um 10 Uhr zeigt das GPS 44°31'12"N / 014°50'12"E (44°31,2'N / 014°50,2'E).</div></div>
+    <div class="uebung"><span class="n">2</span><div>Ab jetzt fährst du einen Kartenkurs von 235° mit 6 kn. Welchen MgK steuerst du (Mw und Abl aus Anhang B)? ______°</div></div>
+    <div class="uebung"><span class="n">3</span><div>Wo ist dein Koppelort nach 2 Stunden?<br>______°______'______" N / ______°______'______" E</div></div>
+    <div class="uebung"><span class="n">4</span><div>Wie viele Seemeilen bist du in diesen 2 Stunden gefahren? ______ sm</div></div>
+    <div class="uebung"><span class="n">5</span><div>Du peilst das Leuchtfeuer Grujica mit 295° und das Leuchtfeuer Kamenjak mit 205°, beide rechtweisend. Wo bist du tatsächlich (Ob)?<br>______°______'______" N / ______°______'______" E</div></div>
+    <div class="uebung"><span class="n">6</span><div>Ab dem Ob fährst du 125° rechtweisend. Welchen MgK steuerst du? ______°</div></div>
+    <div class="uebung"><span class="n">7</span><div>Nach 4,2 sm schaust du aufs Echolot. Wassertiefe: ______ m</div></div>
+    <div class="uebung"><span class="n">8</span><div>Du fährst in die südliche Bucht von Sv. Ante auf Silba und ankerst. Wie viele Seemeilen bist du insgesamt gefahren? ______ sm</div></div>
+    <p class="muted">Lösungen in Anhang C.</p>
+  </div>
+</section>
+
+<!-- ============ TEIL 4 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 4</p><h1>Seekarte und Seezeichen</h1><p>Was in der Karte steht und was draußen im Wasser schwimmt.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 15</p>
+    <h2>Abkürzungen und Kartenzeichen</h2>
+    <p>In der Prüfung musst du nicht jede Abkürzung übersetzen können. Es reicht zu wissen, wofür sie steht. Fragt der Prüfer nach "m", genügt: Das ist eine Angabe zur Grundbeschaffenheit. Die Abkürzungen können groß oder klein geschrieben sein.</p>
+    <table class="eng">
+      <thead><tr><th>Kroatische Karte</th><th>Kroatisch</th><th>Deutsch</th><th>Deutsche Karte</th></tr></thead>
+      <tbody>
+        <tr><td>Gr</td><td>Greben</td><td>Fels</td><td>Fls.</td></tr>
+        <tr><td>Bk</td><td>Brak</td><td>Riff</td><td>R.</td></tr>
+        <tr><td>Hr</td><td>Hrid</td><td>Klippe</td><td>Klp.</td></tr>
+        <tr><td>Plić</td><td>Plićina</td><td>Untiefe</td><td>Untf.</td></tr>
+        <tr><td>L</td><td>Luka</td><td>Hafen</td><td>Hfn.</td></tr>
+        <tr><td colspan="4"><strong>Grundbeschaffenheit</strong></td></tr>
+        <tr><td>k</td><td>Kamen</td><td>Steine</td><td>St.</td></tr>
+        <tr><td>m</td><td>Mulj</td><td>Schlick</td><td>Sk.</td></tr>
+        <tr><td>p</td><td>Pijesak</td><td>Sand</td><td>Sd.</td></tr>
+        <tr><td>s</td><td>Šljunak</td><td>Kies</td><td>K.</td></tr>
+        <tr><td>šk</td><td>Školjke</td><td>Muscheln</td><td>M.</td></tr>
+        <tr><td>kor</td><td>Koralji</td><td>Korallen</td><td>Kor.</td></tr>
+        <tr><td>t</td><td>Trava</td><td>Seegras</td><td>Grs.</td></tr>
+        <tr><td colspan="4"><strong>Sonstiges</strong></td></tr>
+        <tr><td>čv</td><td>Čvor</td><td>Knoten</td><td>kn</td></tr>
+        <tr><td>V pl, V ka</td><td>Vidi plan, Vidi kartu</td><td>siehe Plan, siehe Karte</td><td></td></tr>
+      </tbody>
+    </table>
+    <table class="eng">
+      <thead><tr><th>Vermerk auf kroatischen Karten</th><th>Bedeutung</th></tr></thead>
+      <tbody>
+        <tr><td>Van snage</td><td>außer Kraft</td></tr>
+        <tr><td>Zabranjeno sidrenje</td><td>Ankern verboten</td></tr>
+        <tr><td>Zabranjena plovidba</td><td>Befahren verboten</td></tr>
+        <tr><td>Zabranjena plovidba i ribarenje</td><td>Befahren und Fischen verboten</td></tr>
+        <tr><td>Zabranjena plovidba, zadržavanje, sidrenje i ribarenje</td><td>Befahren, Aufenthalt, Ankern und Fischen verboten</td></tr>
+        <tr><td>Zabranjeno sidrenje, zaustavljanje i pristajanje</td><td>Ankern, Anhalten und Anlegen verboten</td></tr>
+        <tr><td>Prostor za vježbe gađanja</td><td>militärisches Schießübungsgebiet</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kap neu">
+    <h3>Die wichtigsten Kartenzeichen</h3>
+    <p>Alle Zeichen stehen in der "Karte 1", einem Heft, das es im Seekartenhandel gibt.</p>
+    <figure class="b85"><img src="fb-bilder/k-zeichen1.png" alt=""></figure>
+  </div>
+  <div class="kap neu">
+    <figure class="b85"><img src="fb-bilder/k-zeichen2.png" alt=""></figure>
+    <div class="box merke"><div class="k">Merke: Verkehrstrennungsgebiet</div><p>Zwei Einbahnwege mit einer Trennzone dazwischen. Mit dem Sportboot meidest du es. Musst du es queren, dann auf kürzestem Weg, mit dem Kurs möglichst im rechten Winkel zur Verkehrsrichtung. Boote unter 20 m und Segler dürfen die Großschifffahrt im Verkehrsweg nicht behindern.</p></div>
+  </div>
+  <div class="kap neu">
+    <figure class="ganz"><img src="fb-bilder/k-beispiel.png" alt=""></figure>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 16</p>
+    <h2>Betonnung</h2>
+    <p>Europa und damit auch Kroatien gehört zur Betonnungsregion A. Es gibt zwei Systeme: Das Lateralsystem bezeichnet die Seiten eines Fahrwassers, das Kardinalsystem zeigt, auf welcher Seite einer Gefahr freies Wasser ist.</p>
+    <h3>Lateralsystem</h3>
+    <figure class="b90"><img src="fb-bilder/b-lateral.png" alt=""></figure>
+    <table>
+      <thead><tr><th></th><th>Backbordseite</th><th>Fahrwassermitte</th><th>Steuerbordseite</th></tr></thead>
+      <tbody>
+        <tr><td>Farbe</td><td>rot</td><td>rot-weiß senkrecht gestreift</td><td>grün</td></tr>
+        <tr><td>Form</td><td>Stumpftonne, Spiere oder Stange</td><td>Kugel- oder Spierentonne</td><td>Spitztonne, Spiere oder Stange</td></tr>
+        <tr><td>Toppzeichen</td><td>roter Zylinder</td><td>roter Ball</td><td>grüner Kegel, Spitze oben</td></tr>
+        <tr><td>Licht</td><td>rot</td><td>weiß</td><td>grün</td></tr>
+      </tbody>
+    </table>
+    <div class="text-bild">
+      <div class="box merke"><div class="k">Merke</div><p>Von See kommend, also in den Hafen hinein, liegt <strong>Rot an Backbord und Grün an Steuerbord</strong>. Beim Auslaufen ist es umgekehrt.</p></div>
+      <figure><img src="fb-bilder/b-mitte.png" alt=""></figure>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <h3>Kardinalsystem</h3>
+    <p>Kardinalzeichen stehen in einer Himmelsrichtung von der Gefahr. Du fährst auf der Seite vorbei, nach der das Zeichen benannt ist: an einem Nordzeichen nördlich vorbei. Die Toppzeichen sind zwei schwarze Kegel, die Farben sind Schwarz und Gelb, das Licht ist weiß.</p>
+    <div class="text-bild breit">
+      <figure><img src="fb-bilder/b-kardinal.png" alt=""></figure>
+      <table class="eng">
+        <thead><tr><th>Zeichen</th><th>Toppzeichen</th><th>Farbe</th><th>Licht (Funkeln)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Nord</strong></td><td>beide Spitzen oben</td><td>schwarz über gelb</td><td>ununterbrochen</td></tr>
+          <tr><td><strong>Ost</strong></td><td>Spitzen voneinander weg</td><td>schwarz, gelbes Band</td><td>3er-Gruppe</td></tr>
+          <tr><td><strong>Süd</strong></td><td>beide Spitzen unten</td><td>gelb über schwarz</td><td>6er-Gruppe und ein langer Blitz</td></tr>
+          <tr><td><strong>West</strong></td><td>Spitzen zueinander</td><td>gelb, schwarzes Band</td><td>9er-Gruppe</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box merke"><div class="k">Merke</div><p>Die Spitzen zeigen dorthin, wo die schwarzen Teile sind. Die Zahl der Funkel folgt dem Zifferblatt einer Uhr: Ost auf 3, Süd auf 6, West auf 9. Funkelfeuer (Q) blitzt etwa 60-mal pro Minute, schnelles Funkelfeuer (VQ) etwa 120-mal.</p></div>
+    <p>Nicht jede Gefahr ist betonnt, und es stehen nicht immer alle vier Zeichen um eine Gefahr.</p>
+  </div>
+
+  <div class="kap neu">
+    <h3>Einzelgefahrenzeichen</h3>
+    <div class="text-bild">
+      <div><p>Es steht direkt auf einer kleinen Gefahr, die du rundum mit Abstand umfahren kannst. Schwarz mit roten Bändern, Toppzeichen zwei schwarze Bälle, weißes Licht mit Zweiergruppe Blitze.</p></div>
+      <figure class="klein"><img src="fb-bilder/b-einzelgefahr.png" alt=""></figure>
+    </div>
+    <h3>Sonderzeichen</h3>
+    <div class="text-bild">
+      <div><p>Sonderzeichen markieren besondere Gebiete, zum Beispiel militärische Übungsgebiete, Schüttstellen, Messstationen oder Badezonen. Sie sind gelb, oft mit einem gelben liegenden Kreuz als Toppzeichen, und zeigen gelbes Licht.</p></div>
+      <figure><img src="fb-bilder/b-sonder.png" alt=""></figure>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 17</p>
+    <h2>Leuchtfeuer</h2>
+    <p>Leuchtfeuer helfen nachts bei der Navigation an der Küste und markieren Untiefen, Riffe oder Wracks. Es gibt Leuchttürme, Leuchttonnen und Feuerschiffe. Jedes Feuer hat eine eigene <strong>Kennung</strong> aus Farbe, Rhythmus und Wiederkehr. So kannst du es eindeutig erkennen und eine Hafeneinfahrt nicht mit der nächsten verwechseln. Alle Angaben stehen in der Seekarte und im Leuchtfeuerverzeichnis.</p>
+    <table class="eng">
+      <thead><tr><th>Kroatisch</th><th>International</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>B, C, Ž</td><td>W, R, G</td><td>weiß, rot, grün</td></tr>
+        <tr><td>Bl</td><td>Fl</td><td>Blitzfeuer: kurzes Licht, längere Dunkelheit</td></tr>
+        <tr><td>Bl(3)</td><td>Fl(3)</td><td>Blitzgruppe, hier 3 Blitze</td></tr>
+        <tr><td>DBl</td><td>LFl</td><td>Blinkfeuer: langer Blitz, mindestens 2 Sekunden</td></tr>
+        <tr><td>K</td><td>Q</td><td>Funkelfeuer, sehr schnelle Blitze</td></tr>
+        <tr><td>Pk</td><td>Oc</td><td>unterbrochenes Feuer: Licht länger als Dunkelheit</td></tr>
+        <tr><td>Izo</td><td>Iso</td><td>Gleichtaktfeuer: Licht und Dunkelheit gleich lang</td></tr>
+        <tr><td>Pm</td><td>Al</td><td>Wechselfeuer: wechselt die Farbe</td></tr>
+        <tr><td>Sekt</td><td>Sect</td><td>Feuer mit Sektoren verschiedener Farbe</td></tr>
+        <tr><td>Pot</td><td></td><td>verdunkelter Sektor</td></tr>
+      </tbody>
+    </table>
+    <figure class="b80"><img src="fb-bilder/l-kennung.png" alt=""></figure>
+  </div>
+
+  <div class="kap neu">
+    <h3>Kennungen lesen</h3>
+    <table class="eng">
+      <tbody>
+        <tr><td class="zahl"><strong>Ž Bl 3s 9m 5M</strong></td><td>grüne Blitze, alle 3 Sekunden, Feuerhöhe 9 m, Tragweite 5 sm</td></tr>
+        <tr><td class="zahl"><strong>B Bl(3) 10s 7M</strong></td><td>weiße Dreiergruppe, alle 10 Sekunden, Tragweite 7 sm</td></tr>
+        <tr><td class="zahl"><strong>BC DBl 10s 26m 11/8M</strong></td><td>weißes und rotes Blinkfeuer (Sektoren), alle 10 Sekunden, Feuerhöhe 26 m, Tragweite weiß 11 sm, rot 8 sm. Beispiel Trstenik, mit verdunkeltem Sektor.</td></tr>
+      </tbody>
+    </table>
+    <div class="bilder2"><figure><img src="fb-bilder/l-trstenik.png" alt=""><figcaption>Leuchtfeuer Trstenik mit Sektoren</figcaption></figure><figure><img src="fb-bilder/l-sicht.png" alt=""><figcaption>Tragweite und Sichtweite</figcaption></figure></div>
+    <table>
+      <tbody>
+        <tr><td><strong>Tragweite</strong></td><td>Wie weit das Licht bei guter Sicht reicht, ohne Erdkrümmung.</td></tr>
+        <tr><td><strong>Sichtweite</strong></td><td>Wie weit du das Feuer wegen der Erdkrümmung tatsächlich siehst. Sie hängt von Feuerhöhe und deiner Augenhöhe ab.</td></tr>
+      </tbody>
+    </table>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Änderungen an Leuchtfeuern, Kabeln oder Wracks werden laufend in den Karten berichtigt. Den Stand der letzten Berichtigung findest du am unteren Kartenrand.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <h3>Feuer für Fahrwasser und Häfen</h3>
+    <table>
+      <tbody>
+        <tr><td><strong>Leitfeuer</strong></td><td>Ein Feuer mit Sektoren. Im weißen Mittelsektor bist du richtig. Von See kommend warnt links meist ein roter, rechts ein grüner Sektor.</td></tr>
+        <tr><td><strong>Richtfeuer</strong></td><td>Zwei Feuer hintereinander, das hintere (Oberfeuer) steht höher. Siehst du beide genau übereinander, bist du auf Kurs. Steht das Oberfeuer links vom Unterfeuer, bist du zu weit links: Steuer zur Seite des Unterfeuers.</td></tr>
+        <tr><td><strong>Quermarkenfeuer</strong></td><td>Steht etwa quer zur Fahrtrichtung und zeigt mit einem farbigen Sektor, wo du den Kurs ändern sollst.</td></tr>
+        <tr><td><strong>Torfeuer</strong></td><td>Zwei gleiche Feuer an beiden Seiten eines Fahrwassers. Du fährst zwischen ihnen durch.</td></tr>
+      </tbody>
+    </table>
+    <figure class="b80"><img src="fb-bilder/l-leitricht.png" alt=""></figure>
+  </div>
+</section>
+
+<!-- ============ TEIL 5 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 5</p><h1>Regeln und Signale</h1><p>Wer ausweicht, was du nachts siehst und wie Schiffe sich verständigen.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 18</p>
+    <h2>Ausweichregeln</h2>
+    <p>Die Kollisionsverhütungsregeln (KVR) gelten weltweit auf See. Jeder Schiffsführer muss alles tun, um einen Zusammenstoß zu vermeiden. Rechne immer damit, dass der andere dich übersieht, und denk daran, dass ein Großschiff weder schnell bremsen noch schnell drehen kann.</p>
+    <div class="box merke"><div class="k">Merke: Ausweichen und Kurshalten</div><p>Wer ausweichen muss, tut es früh und deutlich, am besten nach Steuerbord oder hinter dem Heck des anderen. Wer Wegerecht hat, hält Kurs und Geschwindigkeit. Wird es aber eng, muss auch er handeln: das Manöver des letzten Augenblicks.</p></div>
+    <h3>Wer weicht wem aus</h3>
+    <p>Von oben nach unten: Jedes Fahrzeug weicht allen aus, die in der Liste über ihm stehen.</p>
+    <table class="rang">
+      <tbody>
+        <tr><td>1</td><td>manövrierunfähige Fahrzeuge</td></tr>
+        <tr><td>2</td><td>manövrierbehinderte Fahrzeuge, etwa Bagger, Kabelleger, Tonnenleger</td></tr>
+        <tr><td>3</td><td>tiefgangbehinderte Fahrzeuge</td></tr>
+        <tr><td>4</td><td>fischende Fahrzeuge (mit Netz oder Schleppleine, nicht Angler)</td></tr>
+        <tr><td>5</td><td>Segelfahrzeuge, nur unter Segel</td></tr>
+        <tr><td>6</td><td>Maschinenfahrzeuge, dazu zählt ein Segler unter Motor</td></tr>
+      </tbody>
+    </table>
+    <div class="box achtung"><div class="k">Ausnahmen</div><p>Wer überholt, weicht immer aus, auch der Segler. Im engen Fahrwasser und im Verkehrstrennungsgebiet dürfen Segler und Boote unter 20 m die Großschifffahrt nicht behindern.</p></div>
+
+    <h3>Segler untereinander</h3>
+    <ol class="schritte">
+      <li>Haben beide den Wind von verschiedenen Seiten, weicht der mit <strong>Wind von Backbord</strong> aus.</li>
+      <li>Haben beide den Wind von derselben Seite, weicht der in <strong>Luv</strong> dem in Lee aus: Lee vor Luv.</li>
+    </ol>
+    <h3>Maschinenfahrzeuge untereinander</h3>
+    <ol class="schritte">
+      <li><strong>Entgegenkommend:</strong> Beide ändern den Kurs nach Steuerbord und passieren sich Backbord an Backbord.</li>
+      <li><strong>Kreuzend:</strong> Wer den anderen an seiner Steuerbordseite sieht, weicht aus. Rechts vor links wie im Straßenverkehr.</li>
+    </ol>
+    <h3>Überholen</h3>
+    <p>Überholer ist, wer von achtern aufkommt, aus einem Bereich, in dem er nachts nur das Hecklicht des anderen sähe (mehr als 22,5° achterlicher als querab). Der Überholer weicht aus, links oder rechts. Der Überholte hält Kurs und Geschwindigkeit.</p>
+  </div>
+
+  <div class="kap neu">
+    <figure class="ganz"><img src="fb-bilder/r-wegerecht.png" alt=""></figure>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 19</p>
+    <h2>Lichter und Signalkörper</h2>
+    <p>Von Sonnenuntergang bis Sonnenaufgang und bei verminderter Sicht führt jedes Fahrzeug Positionslichter. Tagsüber zeigen bestimmte Fahrzeuge schwarze Signalkörper wie Bälle, Kegel oder Rhomben. Aus Lichtern und Signalkörpern erkennst du, was das andere Fahrzeug tut und wer ausweicht.</p>
+    <div class="text-bild">
+      <table class="eng">
+        <thead><tr><th>Licht</th><th>Farbe</th><th>Sektor</th></tr></thead>
+        <tbody>
+          <tr><td>Topplicht</td><td>weiß</td><td>225°, nach vorn</td></tr>
+          <tr><td>Seitenlicht Steuerbord</td><td>grün</td><td>112,5°</td></tr>
+          <tr><td>Seitenlicht Backbord</td><td>rot</td><td>112,5°</td></tr>
+          <tr><td>Hecklicht</td><td>weiß</td><td>135°, nach achtern</td></tr>
+          <tr><td>Rundumlicht</td><td>je nach Zweck</td><td>360°</td></tr>
+          <tr><td>Schlepplicht</td><td>gelb</td><td>135°, über dem Hecklicht</td></tr>
+        </tbody>
+      </table>
+      <figure><img src="fb-bilder/p-winkel.png" alt=""></figure>
+    </div>
+    <p class="muted">Die Winkel stammen aus der alten Kompasseinteilung in 32 Strich zu 11,25°: Topplicht 20 Strich, Seitenlicht 10 Strich, Hecklicht 12 Strich.</p>
+
+    <h3>Fahrzeuge in Fahrt</h3>
+    <table class="eng">
+      <tbody>
+        <tr><td><strong>Segler unter 7 m</strong>, Ruderboot</td><td>eine weiße Lampe griffbereit, die rechtzeitig gezeigt wird</td></tr>
+        <tr><td><strong>Segler unter 20 m</strong></td><td>Seitenlichter und Hecklicht, auch als Zweifarbenlaterne am Bug oder als <strong>Dreifarbenlaterne</strong> im Masttopp (nur unter Segel)</td></tr>
+        <tr><td><strong>Segler</strong> (jede Länge)</td><td>Seitenlichter und Hecklicht. Zusätzlich darf er im Topp rot über grün rundum zeigen, aber nicht zusammen mit der Dreifarbenlaterne.</td></tr>
+        <tr><td><strong>Segler unter Motor</strong></td><td>gilt als Maschinenfahrzeug: Topplicht dazu. Tagsüber ein Kegel mit der Spitze nach unten.</td></tr>
+        <tr><td><strong>Maschinenfahrzeug unter 50 m</strong></td><td>Topplicht, Seitenlichter, Hecklicht. Unter 12 m darf ein weißes Rundumlicht Topp- und Hecklicht ersetzen. Unter 7 m und höchstens 7 kn reicht ein weißes Rundumlicht.</td></tr>
+        <tr><td><strong>Maschinenfahrzeug über 50 m</strong></td><td>zwei Topplichter, das achtere höher. Dazu Seitenlichter und Hecklicht.</td></tr>
+        <tr><td><strong>Schleppverband</strong></td><td>zwei Topplichter übereinander, bei Schlepplänge über 200 m drei. Gelbes Schlepplicht über dem Hecklicht. Tagsüber bei über 200 m ein Rhombus an beiden Fahrzeugen. Der Anhang zeigt Seitenlichter und Hecklicht.</td></tr>
+      </tbody>
+    </table>
+    <figure class="ganz"><img src="fb-bilder/p-licht1.png" alt=""></figure>
+  </div>
+
+  <div class="kap neu">
+    <h3>Fahrzeuge mit besonderen Aufgaben</h3>
+    <table class="eng">
+      <thead><tr><th>Fahrzeug</th><th>Nachts (rundum)</th><th>Tagsüber</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Trawler</strong> (schleppt Netz)</td><td>grün über weiß, dazu achtern höher ein Topplicht ab 50 m</td><td>zwei Kegel Spitze an Spitze (Stundenglas), unter 20 m auch ein Korb</td></tr>
+        <tr><td><strong>anderer Fischer</strong></td><td>rot über weiß. Reicht das Gerät mehr als 150 m weit, zusätzlich ein weißes Rundumlicht in Richtung des Geräts.</td><td>Stundenglas, in Richtung des Geräts ein Kegel Spitze oben</td></tr>
+        <tr><td><strong>manövrierunfähig</strong></td><td>rot über rot</td><td>zwei Bälle</td></tr>
+        <tr><td><strong>manövrierbehindert</strong></td><td>rot, weiß, rot</td><td>Ball, Rhombus, Ball</td></tr>
+        <tr><td><strong>tiefgangbehindert</strong></td><td>drei rote übereinander</td><td>Zylinder</td></tr>
+        <tr><td><strong>Lotse im Dienst</strong></td><td>weiß über rot</td><td>Flagge H</td></tr>
+        <tr><td><strong>Minenräumer</strong></td><td>drei grüne als Dreieck</td><td>drei Bälle als Dreieck</td></tr>
+        <tr><td><strong>vor Anker</strong></td><td>ein weißes Rundumlicht vorn, ab 50 m ein zweites achtern tiefer</td><td>ein Ball vorn</td></tr>
+        <tr><td><strong>auf Grund</strong></td><td>Ankerlichter und rot über rot</td><td>drei Bälle</td></tr>
+      </tbody>
+    </table>
+    <p>Fahrzeuge in Fahrt zeigen dabei zusätzlich Seitenlichter und Hecklicht, sobald sie Fahrt durchs Wasser machen.</p>
+    <div class="box merke"><div class="k">Merke</div><p>Rot über Rot, der Kapitän ist tot (manövrierunfähig). Grün über Weiß, Trawler auf Reis'. Rot über Weiß, Fischer auf Reis'. Weiß über Rot, Lotsenboot.</p></div>
+    <div class="box kroatien"><div class="k">Im Kursrevier</div><p>Die Bilder auf den nächsten Seiten zeigen auch Lichter für Polizei- und Zollboote und für Fahrzeuge mit gefährlicher Ladung. Diese sind nicht in den KVR, sondern national geregelt.</p></div>
+  </div>
+  <div class="kap neu"><figure class="ganz"><img src="fb-bilder/p-licht2.png" alt=""></figure></div>
+  <div class="kap neu"><figure class="ganz"><img src="fb-bilder/p-licht3.png" alt=""></figure></div>
+  <div class="kap neu"><figure class="ganz"><img src="fb-bilder/p-licht4.png" alt=""></figure></div>
+  <div class="kap neu">
+    <h3>Signalkörper bei Tag</h3>
+    <figure class="b90"><img src="fb-bilder/p-tag.png" alt=""></figure>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 20</p>
+    <h2>Schallsignale</h2>
+    <p>Ein kurzer Ton dauert etwa 1 Sekunde, ein langer 4 bis 6 Sekunden. Schiffe ab 12 m brauchen eine Pfeife oder ein Horn, ab 20 m zusätzlich eine Glocke. Kleinere Boote müssen ein anderes Gerät für ein deutliches Schallsignal dabeihaben.</p>
+    <h3>Manöversignale, wenn sich Schiffe sehen</h3>
+    <table class="eng">
+      <tbody>
+        <tr><td class="ton">●</td><td>Ich ändere meinen Kurs nach Steuerbord.</td></tr>
+        <tr><td class="ton">● ●</td><td>Ich ändere meinen Kurs nach Backbord.</td></tr>
+        <tr><td class="ton">● ● ●</td><td>Meine Maschine geht rückwärts.</td></tr>
+        <tr><td class="ton">● ● ● ● ●</td><td>Zweifel- und Warnsignal: Ich verstehe deine Absicht nicht. Weichst du genug aus?</td></tr>
+        <tr><td class="ton">▬</td><td>Ich nähere mich einer Krümmung im Fahrwasser, wo ich nicht sehen kann.</td></tr>
+        <tr><td class="ton">▬ ▬ ●</td><td>Im engen Fahrwasser: Ich will dich an deiner Steuerbordseite überholen.</td></tr>
+        <tr><td class="ton">▬ ▬ ● ●</td><td>Im engen Fahrwasser: Ich will dich an deiner Backbordseite überholen.</td></tr>
+        <tr><td class="ton">▬ ● ▬ ●</td><td>Zustimmung des Überholten.</td></tr>
+      </tbody>
+    </table>
+    <h3>Nebelsignale bei verminderter Sicht</h3>
+    <table class="eng">
+      <tbody>
+        <tr><td class="ton">▬</td><td>Maschinenfahrzeug mit Fahrt durchs Wasser, mindestens alle 2 Minuten</td></tr>
+        <tr><td class="ton">▬ ▬</td><td>Maschinenfahrzeug in Fahrt, aber ohne Fahrt durchs Wasser, mindestens alle 2 Minuten</td></tr>
+        <tr><td class="ton">▬ ● ●</td><td>Segler, Fischer, manövrierunfähige, manövrierbehinderte, tiefgangbehinderte Fahrzeuge und Schlepper, mindestens alle 2 Minuten</td></tr>
+        <tr><td class="ton">Glocke</td><td>vor Anker: jede Minute 5 Sekunden lang rasch läuten, ab 100 m Länge achtern zusätzlich ein Gong. Auf Grund: zusätzlich vorher und nachher 3 einzelne Glockenschläge.</td></tr>
+        <tr><td class="ton">kleines Boot</td><td>Unter 12 m: statt dieser Signale mindestens alle 2 Minuten ein anderes kräftiges Schallsignal.</td></tr>
+      </tbody>
+    </table>
+    <div class="box merke"><div class="k">Merke</div><p>Bei Nebel: Geschwindigkeit runter, Ausguck verstärken, Positionslichter an, Schallsignale geben, Radar und AIS nutzen, Rettungswesten an.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 21</p>
+    <h2>Flaggen und Buchstabieren</h2>
+    <p>Jede Flagge des Internationalen Signalbuchs steht für einen Buchstaben und hat allein gesetzt eine feste Bedeutung. Im Funk buchstabierst du mit dem internationalen Buchstabieralphabet.</p>
+    <div class="flaggen">
+      <div><img src="fb-bilder/flag-A.png" alt=""><b>A</b> Alfa<span>Ich habe Taucher unten. Halte dich frei, fahr langsam vorbei.</span><code>· –</code></div>
+      <div><img src="fb-bilder/flag-B.png" alt=""><b>B</b> Bravo<span>Ich lade, lösche oder befördere gefährliche Güter.</span><code>– · · ·</code></div>
+      <div><img src="fb-bilder/flag-C.png" alt=""><b>C</b> Charlie<span>Ja.</span><code>– · – ·</code></div>
+      <div><img src="fb-bilder/flag-D.png" alt=""><b>D</b> Delta<span>Halte dich frei, ich manövriere mit Schwierigkeiten.</span><code>– · ·</code></div>
+      <div><img src="fb-bilder/flag-E.png" alt=""><b>E</b> Echo<span>Ich ändere meinen Kurs nach Steuerbord.</span><code>·</code></div>
+      <div><img src="fb-bilder/flag-F.png" alt=""><b>F</b> Foxtrot<span>Ich bin manövrierunfähig, nimm Verbindung mit mir auf.</span><code>· · – ·</code></div>
+      <div><img src="fb-bilder/flag-G.png" alt=""><b>G</b> Golf<span>Ich brauche einen Lotsen. Bei Fischern: Ich hole Netze ein.</span><code>– – ·</code></div>
+      <div><img src="fb-bilder/flag-H.png" alt=""><b>H</b> Hotel<span>Ich habe einen Lotsen an Bord.</span><code>· · · ·</code></div>
+      <div><img src="fb-bilder/flag-I.png" alt=""><b>I</b> India<span>Ich ändere meinen Kurs nach Backbord.</span><code>· ·</code></div>
+      <div><img src="fb-bilder/flag-J.png" alt=""><b>J</b> Juliett<span>Ich habe Feuer und gefährliche Ladung an Bord. Halte dich frei.</span><code>· – – –</code></div>
+      <div><img src="fb-bilder/flag-K.png" alt=""><b>K</b> Kilo<span>Ich möchte mit dir Verbindung aufnehmen.</span><code>– · –</code></div>
+      <div><img src="fb-bilder/flag-L.png" alt=""><b>L</b> Lima<span>Stopp dein Fahrzeug sofort.</span><code>· – · ·</code></div>
+      <div><img src="fb-bilder/flag-M.png" alt=""><b>M</b> Mike<span>Meine Maschine ist gestoppt, ich mache keine Fahrt durchs Wasser.</span><code>– –</code></div>
+      <div><img src="fb-bilder/flag-N.png" alt=""><b>N</b> November<span>Nein.</span><code>– ·</code></div>
+      <div><img src="fb-bilder/flag-O.png" alt=""><b>O</b> Oscar<span>Mensch über Bord!</span><code>– – –</code></div>
+      <div><img src="fb-bilder/flag-P.png" alt=""><b>P</b> Papa<span>Im Hafen: Alle an Bord, wir laufen aus. Bei Fischern auf See: Meine Netze hängen an einem Hindernis fest.</span><code>· – – ·</code></div>
+      <div><img src="fb-bilder/flag-Q.png" alt=""><b>Q</b> Quebec<span>An Bord ist alles gesund, ich bitte um freie Verkehrserlaubnis.</span><code>– – · –</code></div>
+      <div><img src="fb-bilder/flag-R.png" alt=""><b>R</b> Romeo<span>allein ohne Bedeutung</span><code>· – ·</code></div>
+      <div><img src="fb-bilder/flag-S.png" alt=""><b>S</b> Sierra<span>Meine Maschine geht rückwärts.</span><code>· · ·</code></div>
+      <div><img src="fb-bilder/flag-T.png" alt=""><b>T</b> Tango<span>Halte dich frei, ich fische im Gespann.</span><code>–</code></div>
+      <div><img src="fb-bilder/flag-U.png" alt=""><b>U</b> Uniform<span>Du begibst dich in Gefahr.</span><code>· · –</code></div>
+      <div><img src="fb-bilder/flag-V.png" alt=""><b>V</b> Victor<span>Ich brauche Hilfe.</span><code>· · · –</code></div>
+      <div><img src="fb-bilder/flag-W.png" alt=""><b>W</b> Whiskey<span>Ich brauche ärztliche Hilfe.</span><code>· – –</code></div>
+      <div><img src="fb-bilder/flag-X.png" alt=""><b>X</b> X-Ray<span>Unterbrich dein Vorhaben und achte auf meine Signale.</span><code>– · · –</code></div>
+      <div><img src="fb-bilder/flag-Y.png" alt=""><b>Y</b> Yankee<span>Mein Anker hält nicht, ich treibe.</span><code>– · – –</code></div>
+      <div><img src="fb-bilder/flag-Z.png" alt=""><b>Z</b> Zulu<span>Ich brauche einen Schlepper. Bei Fischern: Ich setze Netze aus.</span><code>– – · ·</code></div>
+    </div>
+    <div class="box merke"><div class="k">Merke</div><p><strong>N über C</strong> ist ein Notsignal: Ich bin in Not und brauche sofort Hilfe. <strong>A</strong> siehst du oft an Tauchbooten und Tauchbojen. <strong>O</strong> heißt Mensch über Bord.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <h3>Zahlenwimpel und Zahlen im Funk</h3>
+    <div class="wimpel">
+      <div><img src="fb-bilder/flag-0.png" alt=""><b>0</b> Nadazero</div>
+      <div><img src="fb-bilder/flag-1.png" alt=""><b>1</b> Unaone</div>
+      <div><img src="fb-bilder/flag-2.png" alt=""><b>2</b> Bissotwo</div>
+      <div><img src="fb-bilder/flag-3.png" alt=""><b>3</b> Terrathree</div>
+      <div><img src="fb-bilder/flag-4.png" alt=""><b>4</b> Kartefour</div>
+      <div><img src="fb-bilder/flag-5.png" alt=""><b>5</b> Pantafive</div>
+      <div><img src="fb-bilder/flag-6.png" alt=""><b>6</b> Soxisix</div>
+      <div><img src="fb-bilder/flag-7.png" alt=""><b>7</b> Setteseven</div>
+      <div><img src="fb-bilder/flag-8.png" alt=""><b>8</b> Oktoeight</div>
+      <div><img src="fb-bilder/flag-9.png" alt=""><b>9</b> Novenine</div>
+    </div>
+    <p>Komma heißt im Funk "Decimal", Punkt heißt "Stop". Im Alltag sprechen die meisten Funker die Zahlen einfach auf Englisch, das ist auch erlaubt. Mehr dazu im Lehrbuch Funk.</p>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 22</p>
+    <h2>Notsignale und Seefunk</h2>
+    <p>Mit diesen Signalen, einzeln oder zusammen, rufst du in Seenot um Hilfe. Missbrauch ist verboten und kann teuer werden.</p>
+    <figure class="b85"><img src="fb-bilder/s-not.png" alt=""></figure>
+    <div class="box merke"><div class="k">Merke</div><p>Die wichtigsten Notsignale an Bord: MAYDAY auf UKW Kanal 16, DSC-Notalarm mit der roten DISTRESS-Taste, rote Handfackel und rote Fallschirmrakete, orangener Rauch, Heben und Senken der ausgestreckten Arme. SOS ist · · · – – – · · · (dreimal kurz, dreimal lang, dreimal kurz).</p></div>
+    <div class="box kroatien"><div class="k">Im Kursrevier</div><p>In Kroatien müssen Notsignale (Fackeln, Raketen) an Bord sein. Seenotrettung (MRCC Rijeka): Telefon <strong>195</strong>, UKW Kanal 16. Nach einem Zusammenstoß musst du neben der Hilfeleistung binnen 24 Stunden das nächste Hafenamt informieren.</p></div>
+
+    <h3>Seefunk in Kürze</h3>
+    <p>Für ein UKW-Funkgerät an Bord brauchst du ein Funkzeugnis, das SRC (Short Range Certificate). Es ist nicht Teil des Bootsführerscheins. Im Notfall darf aber jeder einen Notruf absetzen. Ausführlich steht alles im Lehrbuch Funk.</p>
+    <table class="eng">
+      <tbody>
+        <tr><td><strong>Kanal 16</strong></td><td>Not-, Dringlichkeits- und Anrufkanal. Hör ihn auf See immer mit. Nur für Notfälle und kurze Anrufe, danach wechselst du auf einen Arbeitskanal.</td></tr>
+        <tr><td><strong>Kanal 70</strong></td><td>nur für den digitalen Selektivruf DSC, kein Sprechfunk. Der DISTRESS-Knopf sendet hier den Notalarm mit deiner MMSI und Position.</td></tr>
+        <tr><td>Schiff zu Schiff</td><td>zum Beispiel Kanal 06, 08, 72, 77</td></tr>
+        <tr><td>MMSI</td><td>neunstellige Rufnummer der Funkanlage. Damit sieht die Küstenfunkstelle sofort, wer ruft.</td></tr>
+      </tbody>
+    </table>
+    <table class="eng">
+      <thead><tr><th>Meldung</th><th>Wann</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MAYDAY</strong></td><td>Notfall: unmittelbare Gefahr für Menschenleben oder Schiff, etwa Mensch über Bord außer Sicht, Feuer, Wassereinbruch</td></tr>
+        <tr><td><strong>PAN PAN</strong></td><td>Dringlichkeit: dringende Lage ohne unmittelbare Lebensgefahr, etwa Ruderbruch, Maschinenausfall nahe der Küste, Verletzter</td></tr>
+        <tr><td><strong>SECURITE</strong></td><td>Sicherheit: Warnung an andere, etwa treibender Container, Sturmwarnung</td></tr>
+      </tbody>
+    </table>
+    <div class="spruch">
+      <div class="kopf"><strong>MAYDAY-Notruf (Beispiel)</strong><span>Kanal 16, nach dem DSC-Notalarm</span></div>
+      <ol>
+        <li>MAYDAY MAYDAY MAYDAY</li>
+        <li>THIS IS HELGA HELGA HELGA, CALL SIGN OEX1234, MMSI 203999123</li>
+        <li>MAYDAY HELGA, CALL SIGN OEX1234, MMSI 203999123</li>
+        <li>MY POSITION 44°46' NORTH 014°08' EAST</li>
+        <li>MAN OVER BOARD, LOST SIGHT OF PERSON</li>
+        <li>REQUIRE IMMEDIATE ASSISTANCE</li>
+        <li>FOUR PERSONS ON BOARD, SAILING YACHT 12 METERS</li>
+        <li>OVER</li>
+      </ol>
+    </div>
+    <p>Das MRCC Rijeka bestätigt den Notruf und koordiniert die Rettung. Mit SILENCE MAYDAY ordnet es Funkstille an: Dann ist jeder Funkverkehr verboten, der nichts mit dem Notfall zu tun hat.</p>
+    <div class="box kroatien"><div class="k">Im Kursrevier</div><p>Die kroatischen Küstenfunkstellen sind Rijeka Radio, Split Radio und Dubrovnik Radio. Seewetterberichte und Warnungen senden sie täglich um 0545, 1245, 1945 und 0045 UTC, angekündigt auf Kanal 16 bzw. per DSC. Die Hafenämter senden laufend Seewetter in mehreren Sprachen, zum Beispiel auf Kanal 67, 69 und 73. Sie sind auf Kanal 10 erreichbar.</p></div>
+  </div>
+</section>
+
+<!-- ============ TEIL 6 ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Teil 6</p><h1>Seemannschaft und Technik</h1><p>Führen, retten, ankern, und was du über Motor, Strom und Feuer wissen musst.</p></div>
+
+  <div class="kap">
+    <p class="kicker">Kapitel 23</p>
+    <h2>Schiffsführung und Mann über Bord</h2>
+    <p>Der Skipper trägt die volle Verantwortung für Schiff und Crew und entscheidet allein. Seine Kommandos sind kurz, klar und in Seemannssprache. Vor dem Törn macht er sich mit dem Schiff und seinen Manövriereigenschaften vertraut und kennt die Regeln des Reviers.</p>
+    <div class="box merke"><div class="k">Merke: Sicherheitseinweisung vor dem Ablegen</div><ul><li>Rettungswesten: wo, wie anlegen, wann tragen</li><li>Feuerlöscher, Löschdecke und Notausstieg</li><li>Gas: Haupthahn nach jedem Kochen schließen</li><li>Funkgerät und Notruf, Notsignale, Rettungsinsel</li><li>Mann-über-Bord-Manöver, Erste-Hilfe-Kasten, Lenzpumpe, Seeventile</li></ul></div>
+    <div class="box kroatien"><div class="k">Im Kursrevier</div><p>Vor Badestränden gilt in einem 300-m-Streifen höchstens 5 kn, Gleitfahrt ist dort verboten. Halte mindestens 100 m Abstand von Tauchbojen und Tauchbooten mit Flagge A. Schwimmer dürfen sich bis 100 m vom Ufer entfernen, dort musst du besonders aufpassen.</p></div>
+
+    <h3>Mensch über Bord</h3>
+    <p>Übe das Manöver vor jedem Törn mit einem Fender. Jeder an Bord muss wissen, was zu tun ist, denn auch der Skipper kann über Bord gehen.</p>
+    <ol class="schritte">
+      <li>Laut rufen: "Mensch über Bord!" und am Plotter die MOB-Taste drücken.</li>
+      <li>Ein Crewmitglied zeigt mit ausgestrecktem Arm ständig auf die Person und lässt sie nicht aus den Augen.</li>
+      <li>Rettungsring oder Rettungsboje zuwerfen.</li>
+      <li>Sofort ein Rettungsmanöver fahren. Bei Bedarf Notruf: MAYDAY, wenn die Person außer Sicht ist oder in Lebensgefahr.</li>
+      <li>Langsam und von Lee an die Person heran. Motor auskuppeln, wenn sie am Heck ist, damit sie nicht in den Propeller gerät.</li>
+      <li>Die Person an Bord holen, versorgen und einen Notruf gegebenenfalls widerrufen.</li>
+    </ol>
+    <div class="box achtung"><div class="k">Achtung</div><p>Geht jemand nachts über Bord und wird nicht gefunden, musst du bis zum nächsten Morgen weitersuchen und sofort die nächste Hafenbehörde informieren.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 24</p>
+    <h2>Ankern</h2>
+    <ol class="schritte">
+      <li>Ankerplatz wählen: guter Grund (Sand, Schlick), Schutz vor dem erwarteten Wind, genug Platz zum Schwojen.</li>
+      <li>Das Schiff gegen den Wind drehen und stoppen.</li>
+      <li>Anker langsam fallen lassen, während das Schiff leicht achteraus treibt.</li>
+      <li>Genug Kette stecken, dann mit langsamer Rückwärtsfahrt prüfen, ob der Anker hält.</li>
+      <li>Peilungen an Land merken oder den Ankeralarm am Plotter einschalten.</li>
+    </ol>
+    <div class="box merke"><div class="k">Merke: wie viel Kette</div><p>Mindestens 3-mal die Wassertiefe, besser 5-mal. Bei 10 m Tiefe also 30 bis 50 m Kette. Bei Starkwind und Sturm noch mehr. Den Kreis, den das Schiff am Anker dreht, nennt man Schwojkreis.</p></div>
+    <figure class="b85"><img src="fb-bilder/a-kette.png" alt=""><figcaption>Ankergeschirr am Bug.</figcaption></figure>
+    <p><strong>Anker lichten:</strong> Langsam auf den Anker zufahren und dabei die Kette einholen. Sitzt er fest, mit wenig Fahrt im Kreis um ihn herumfahren oder das Schiff über den Anker drücken, bis er freikommt.</p>
+    <div class="text-bild">
+      <div>
+        <p><strong>Ankerarten:</strong> Der Stockanker ist der klassische Anker. Auf Yachten sind Patentanker üblich: Pflugschar- (CQR, Delta), Bruce- und Danforth-Anker. Jeder hält auf bestimmtem Grund besonders gut.</p>
+        <table class="eng">
+          <thead><tr><th>Länge</th><th>Gewicht</th><th>Patentanker</th><th>Kette</th></tr></thead>
+          <tbody>
+            <tr><td>6 m</td><td>2 t</td><td>8 kg</td><td>50 m, 6 mm</td></tr>
+            <tr><td>8 m</td><td>4 t</td><td>10 kg</td><td>60 m, 6 mm</td></tr>
+            <tr><td>10 m</td><td>6 t</td><td>15 kg</td><td>70 m, 6 mm</td></tr>
+            <tr><td>12 m</td><td>9 t</td><td>18 kg</td><td>70 m, 8 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure><img src="fb-bilder/a-anker.png" alt=""></figure>
+    </div>
+    <div class="box achtung"><div class="k">Achtung</div><p>Ankere bei unsicherem Wetter nicht zu nah am Ufer, dort brechen sich die Wellen am stärksten. In Kroatien ist ein Anker mit mindestens 30 m Kette oder Leine vorgeschrieben.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 25</p>
+    <h2>Motor und Technik</h2>
+    <p>Technik wird in der Prüfung nur am Rand gefragt. Wichtig ist, was du an Bord kontrollieren und im Notfall selbst machen kannst.</p>
+    <h3>Diesel und Benzin</h3>
+    <table class="eng">
+      <thead><tr><th></th><th>Dieselmotor</th><th>Benzinmotor</th></tr></thead>
+      <tbody>
+        <tr><td>Zündung</td><td>Selbstzünder: Luft wird stark verdichtet und heiß, der eingespritzte Diesel entzündet sich von selbst</td><td>Fremdzünder: eine Zündkerze zündet das Benzin-Luft-Gemisch</td></tr>
+        <tr><td>Vorteile</td><td>sicher, sparsam, robust</td><td>leicht, viel Leistung</td></tr>
+        <tr><td>Nachteile</td><td>schwerer</td><td>Explosionsgefahr durch Benzindämpfe, Zündanlage störanfällig</td></tr>
+        <tr><td>An Bord</td><td>Standard auf Segel- und Motoryachten</td><td>vor allem Außenborder</td></tr>
+      </tbody>
+    </table>
+    <div class="text-bild">
+      <div>
+        <p><strong>Viertakter</strong> brauchen für einen Arbeitsablauf vier Kolbenhübe: Ansaugen, Verdichten, Arbeiten, Ausstoßen. Ventile steuern den Gaswechsel, geschmiert wird über eine Ölpumpe.</p>
+        <p><strong>Zweitakter</strong> schaffen das in zwei Hüben. Statt Ventilen gibt es Schlitze in der Zylinderwand. Das Öl ist meist dem Benzin beigemischt, oft im Verhältnis 1:50 oder 1:25. Frag beim Mieten immer nach dem richtigen Mischverhältnis.</p>
+      </div>
+      <figure><img src="fb-bilder/m-viertakt.png" alt=""></figure>
+    </div>
+    <div class="box achtung"><div class="k">Achtung</div><p>Benzin-Innenborder: Vor dem Start immer den Motorraum lüften (Gebläse einschalten). Benzindämpfe sind schwerer als Luft, sammeln sich in der Bilge und können beim Starten explodieren. Einen Diesel nie leerfahren, sonst musst du die Einspritzanlage entlüften.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <h3>Kühlung und Auspuff</h3>
+    <div class="text-bild">
+      <div>
+        <p>Die meisten Yachtmotoren haben eine <strong>Zweikreiskühlung</strong>: Süßwasser mit Kühlmittel kühlt den Motor, ein Wärmetauscher gibt die Wärme an Seewasser ab. Das Seewasser pumpt der <strong>Impeller</strong> an, ein Gummiflügelrad, das verschleißt.</p>
+        <p>Das Seewasser kühlt danach auch die Abgase und läuft mit ihnen über den "nassen Auspuff" außenbords. Wassersammler und Schwanenhals verhindern, dass Wasser in den Motor zurückläuft.</p>
+      </div>
+      <figure><img src="fb-bilder/m-impeller.jpg" alt=""></figure>
+    </div>
+    <div class="box merke"><div class="k">Merke: Kühlwasserkontrolle</div><p>Nach dem Starten schaust du am Auspuff, ob Kühlwasser kommt. Kommt keines, Motor sofort stoppen: Seeventil offen? Seewasserfilter verstopft? Impeller kaputt? Sonst überhitzt der Motor.</p></div>
+    <figure class="b80"><img src="fb-bilder/m-abgas.png" alt=""><figcaption>Nasser Auspuff mit Wassersammler, Schalldämpfer und Schwanenhals.</figcaption></figure>
+
+    <h3>Motorcheck vor dem Start</h3>
+    <ul class="haken">
+      <li>Ölstand am Peilstab: nicht zu wenig, nicht zu viel</li>
+      <li>Kühlmittel im Ausgleichsbehälter</li>
+      <li>Seeventil für das Kühlwasser offen, Seewasserfilter sauber</li>
+      <li>Keilriemen gespannt: In der Mitte lässt er sich etwa 1 bis 1,5 cm eindrücken</li>
+      <li>Bilge trocken, kein Öl oder Diesel</li>
+      <li>Nach dem Start: Kühlwasser am Auspuff, Öldruck- und Ladekontrolle erloschen</li>
+    </ul>
+    <div class="box gut"><div class="k">Gut zu wissen</div><p>Ältere Diesel stellst du nicht mit dem Zündschlüssel ab, sondern mit einem Stoppzug, der die Einspritzpumpe abstellt. Schaltest du nur den Schlüssel oder den Hauptschalter aus, läuft der Motor weiter und kann die Lichtmaschine beschädigen.</p></div>
+  </div>
+
+  <div class="kap neu">
+    <h3>Antrieb und Propeller</h3>
+    <figure class="b80"><img src="fb-bilder/m-antrieb.jpg" alt=""><figcaption>Saildrive (links) und Wellenantrieb (rechts).</figcaption></figure>
+    <p>Beim <strong>Wellenantrieb</strong> führt die Welle durch die Stopfbuchse aus dem Rumpf zum Propeller. Beim <strong>Saildrive</strong> geht der Antrieb senkrecht durch den Rumpf. Ein Getriebe kennt nur vorwärts, neutral und rückwärts, die Geschwindigkeit regelst du mit dem Gas. Bei der <strong>Einhebelschaltung</strong> bedienst du Gang und Gas mit einem Hebel. Bei der Zweihebelschaltung legst du den Gang nur bei Standgas ein.</p>
+    <p>Segelyachten haben meist Zwei- oder Faltpropeller, die unter Segel wenig bremsen. Motoryachten haben Dreiflügler mit besserem Wirkungsgrad. Ein Propeller 14 × 17 hat 14 Zoll Durchmesser und 17 Zoll Steigung (1 Zoll = 25,4 mm). Beim Außenborder schützt ein Scherstift das Getriebe bei Grundberührung.</p>
+    <div class="text-bild">
+      <div>
+        <h3>Radeffekt</h3>
+        <p>Der Propeller schiebt das Heck beim Einkuppeln seitlich weg, als würde er wie ein Rad am Grund laufen. Ein rechtsdrehender Propeller zieht das Heck bei Rückwärtsfahrt nach Backbord. Rückwärts ist der Effekt am stärksten. Du kannst ihn beim An- und Ablegen nutzen oder er überrascht dich.</p>
+        <div class="box merke"><div class="k">Merke</div><p>Frag bei der Übernahme, in welche Richtung der Propeller dreht, und probier den Radeffekt in einer ruhigen Bucht aus, bevor du in den Hafen gehst.</p></div>
+      </div>
+      <figure><img src="fb-bilder/m-radeffekt.png" alt=""></figure>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <h3>Strom an Bord</h3>
+    <p>Meist gibt es eine Starterbatterie für den Motor und eine oder mehrere Verbraucherbatterien für Licht, Kühlschrank und Elektronik. Geladen werden sie von der Lichtmaschine, am Landstrom über ein Ladegerät oder per Solar.</p>
+    <ul>
+      <li>Batterien in <strong>Reihe</strong> geschaltet: Die Spannung steigt (2 × 12 V = 24 V).</li>
+      <li>Batterien <strong>parallel</strong> geschaltet: Die Kapazität in Amperestunden (Ah) steigt.</li>
+      <li>Beim Laden kann <strong>Knallgas</strong> entstehen. Batteriefach lüften, kein offenes Feuer, keine Funken.</li>
+      <li>Leere Batterien können im Winter einfrieren. Nur geregelte Ladegeräte verwenden.</li>
+      <li>Heute sind fast alle Bootsbatterien wartungsfrei (Gel, AGM) oder Lithium. Bei offenen Bleibatterien nur destilliertes Wasser nachfüllen.</li>
+    </ul>
+    <div class="text-bild">
+      <div>
+        <h3>Opferanoden</h3>
+        <p>Im Salzwasser zersetzen sich unterschiedliche Metalle, die leitend verbunden sind (galvanische Korrosion). Opferanoden aus Zink oder Aluminium sind "unedler" als Propeller und Welle und zersetzen sich an ihrer Stelle. Prüf sie regelmäßig. Sind sie zu etwa einem Drittel abgetragen, kommen neue drauf. Anoden nie mit Farbe oder Antifouling streichen.</p>
+      </div>
+      <figure><img src="fb-bilder/m-anode.jpg" alt=""></figure>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 26</p>
+    <h2>Brandschutz</h2>
+    <p>Feuer an Bord ist einer der gefährlichsten Notfälle. Die vorgeschriebenen Löschmittel stehen in den Bootspapieren. Jeder an Bord muss wissen, wo Feuerlöscher, Löschdecke und Notausstieg sind.</p>
+    <figure class="b80"><img src="fb-bilder/f-brand.png" alt=""><figcaption>Brandklassen und geeignete Löschmittel.</figcaption></figure>
+    <div class="box achtung"><div class="k">Achtung</div><p>Fett- und Metallbrände (Klassen F und D) niemals mit Wasser löschen. Gas- und Vergaserbrände erst löschen, wenn die Zufuhr unterbrochen ist. Den Feuerlöscher kurz stoßweise einsetzen und von unten in die Flammen zielen.</p></div>
+    <h3>Feuer vermeiden</h3>
+    <table>
+      <tbody>
+        <tr><td><strong>Tanken</strong></td><td>Motor und Herd aus, nicht rauchen, Luken schließen. Keine Kanister an Deck oder unter Deck füllen. Übergelaufenen Treibstoff sofort aufnehmen, die Tankstelle hat Bindemittel.</td></tr>
+        <tr><td><strong>Gas</strong></td><td>Haupthahn nach dem Kochen schließen. Lass dich bei der Übergabe in Herd und Heizung einweisen.</td></tr>
+        <tr><td><strong>Benzin-Innenborder</strong></td><td>vor dem Start den Motorraum lüften</td></tr>
+        <tr><td><strong>Rauchen</strong></td><td>nicht unter Deck, nie in der Koje. Keine Kippen über Bord werfen, der Wind trägt die Glut zurück.</td></tr>
+        <tr><td><strong>Löscher</strong></td><td>frei zugänglich lagern, Fach kennzeichnen. Prüffrist beachten (Plakette). Ein angebrauchter Löscher muss neu befüllt werden.</td></tr>
+        <tr><td><strong>Notausstieg</strong></td><td>Ein Beiboot auf dem Vorschiff kann eine Luke verdecken, die du als Notausstieg brauchst.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Kapitel 27</p>
+    <h2>Knoten</h2>
+    <p>Ein guter Knoten ist schnell gemacht, hält sicher und lässt sich auch nach Belastung wieder lösen. Diese sieben musst du im Schlaf können. Üben geht nur mit einer Leine in der Hand.</p>
+    <div class="knoten">
+      <div><h4>Achtknoten</h4><p>Stopper am Ende einer Schot, damit sie nicht aus dem Block rauscht.</p><img src="fb-bilder/kn-achter.jpg" alt=""></div>
+      <div><h4>Palstek</h4><p>Feste Schlinge, die sich nicht zuzieht. Zum Beispiel über einen Poller.</p><img src="fb-bilder/kn-pal.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="kap neu">
+    <div class="knoten">
+      <div><h4>Kreuzknoten</h4><p>Verbindet zwei gleich dicke Leinen. Hält nur, solange beide unter Zug sind.</p><img src="fb-bilder/kn-kreuz.jpg" alt=""></div>
+      <div><h4>Schotstek</h4><p>Verbindet zwei verschieden dicke Leinen. Auch er hält nur unter Zug.</p><img src="fb-bilder/kn-schot.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="kap neu">
+    <div class="knoten">
+      <div><h4>Webeleinstek</h4><p>Für Fender an der Reling.</p><img src="fb-bilder/kn-webe.jpg" alt=""></div>
+      <div><h4>Roringstek</h4><p>Befestigt eine Leine an einem Ring, etwa am Roring des Ankers.</p><img src="fb-bilder/kn-roring.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="kap neu">
+    <div class="knoten">
+      <div><h4>Klampenschlag</h4><p>Belegt eine Festmacherleine auf der Klampe: einmal rundum, dann Kreuzschläge, zum Schluss ein Kopfschlag.</p><img src="fb-bilder/kn-klampe.jpg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANHANG ============ -->
+<section class="teil">
+  <div class="teilkopf"><p class="kicker">Anhang</p><h1>Zum Nachschlagen</h1></div>
+
+  <div class="kap">
+    <p class="kicker">Anhang A</p>
+    <h2>Unterwegs in Kroatien</h2>
+    <h3>Einreise über See</h3>
+    <p>Wer mit dem eigenen Boot über See einreist, fährt auf direktem Weg den nächsten Einklarierungshafen (Port of Entry) an. Dort meldest du dich bei der Grenzpolizei (die Crewliste wird bestätigt), beim Hafenamt und, wenn nötig, beim Zoll. Welche Schritte genau nötig sind, hängt davon ab, aus welchem Land du kommst. Prüf das vor dem Törn.</p>
+    <h3>Anmeldung beim Hafenamt</h3>
+    <p>Ein ausländisches Boot wird bei der ersten Ankunft persönlich beim Hafenamt (Lučka kapetanija) gemeldet und im System e-Nautika erfasst. Dort zahlst du die jährliche Gebühr für Schiffssicherheit und die Kurtaxe. Folgejahre kannst du online melden. Bring mit:</p>
+    <ul><li>Bootspapiere und Versicherungsnachweis</li><li>Befähigungsausweis des Skippers, bei Funkgerät auch das Funkzeugnis</li><li>Crewliste</li></ul>
+    <p>Bei Charteryachten erledigt die Charterfirma das meiste. Sie meldet auch die Crewliste an. Bei der Ausreise musst du wieder ausklarieren.</p>
+    <div class="box kroatien"><div class="k">Im Kursrevier</div><ul><li>Jedes Boot mit Motor braucht einen Bootsführer mit Befähigungsausweis, auch ein Beiboot mit Außenborder. Denk daran, wenn jemand aus der Crew mit dem Dingi fahren will.</li><li>Eine Haftpflichtversicherung ist Pflicht.</li><li>Für die Einhaltung der Vorschriften haftet der Skipper.</li></ul></div>
+    <h3>Wichtige Nummern und Kanäle</h3>
+    <table>
+      <tbody>
+        <tr><td><strong>Seenotrettung, MRCC Rijeka</strong></td><td>Telefon 195 · UKW Kanal 16</td></tr>
+        <tr><td><strong>Europäischer Notruf</strong></td><td>112</td></tr>
+        <tr><td><strong>Hafenämter</strong></td><td>UKW Kanal 10</td></tr>
+        <tr><td><strong>Seewetter</strong></td><td>Küstenfunkstellen täglich 0545, 1245, 1945 und 0045 UTC. Hafenämter laufend, zum Beispiel Kanal 67, 69, 73. Internet: meteo.hr</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Stand Ausgabe 2027. Regeln und Gebühren ändern sich: Prüf vor dem Törn die aktuellen Angaben beim Hafenamt oder beim kroatischen Verkehrsministerium.</p>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Anhang B</p>
+    <h2>Deviationstabelle</h2>
+    <p>Diese Beispieltabelle verwendet auch der YSVÖ bei der Prüfung.</p>
+    <div class="devi">
+      <table class="mitte">
+        <thead><tr><th colspan="2">Ablenkungstafel<br><small>Kompass → Karte</small></th></tr><tr><th>MgK</th><th>Abl</th></tr></thead>
+        <tbody>
+          <tr><td>000°</td><td>−2°</td></tr><tr><td>010°</td><td>+1°</td></tr><tr><td>020°</td><td>+3°</td></tr><tr><td>030°</td><td>+5°</td></tr><tr><td>040°</td><td>+7°</td></tr><tr><td>050°</td><td>+8°</td></tr><tr><td>060°</td><td>+9°</td></tr><tr><td>070°</td><td>+10°</td></tr><tr><td>080°</td><td>+10°</td></tr><tr><td>090°</td><td>+10°</td></tr><tr><td>100°</td><td>+9°</td></tr><tr><td>110°</td><td>+8°</td></tr><tr><td>120°</td><td>+7°</td></tr><tr><td>130°</td><td>+6°</td></tr><tr><td>140°</td><td>+6°</td></tr><tr><td>150°</td><td>+5°</td></tr><tr><td>160°</td><td>+4°</td></tr><tr><td>170°</td><td>+3°</td></tr><tr><td>180°</td><td>+2°</td></tr>
+        </tbody>
+      </table>
+      <table class="mitte">
+        <thead><tr><th colspan="2" style="height:2.9em"></th></tr><tr><th>MgK</th><th>Abl</th></tr></thead>
+        <tbody>
+          <tr><td>190°</td><td>+2°</td></tr><tr><td>200°</td><td>+1°</td></tr><tr><td>210°</td><td>−1°</td></tr><tr><td>220°</td><td>−2°</td></tr><tr><td>230°</td><td>−3°</td></tr><tr><td>240°</td><td>−4°</td></tr><tr><td>250°</td><td>−5°</td></tr><tr><td>260°</td><td>−6°</td></tr><tr><td>270°</td><td>−8°</td></tr><tr><td>280°</td><td>−9°</td></tr><tr><td>290°</td><td>−9°</td></tr><tr><td>300°</td><td>−10°</td></tr><tr><td>310°</td><td>−10°</td></tr><tr><td>320°</td><td>−9°</td></tr><tr><td>330°</td><td>−8°</td></tr><tr><td>340°</td><td>−6°</td></tr><tr><td>350°</td><td>−4°</td></tr><tr><td>360°</td><td>−2°</td></tr>
+        </tbody>
+      </table>
+      <table class="mitte steuer">
+        <thead><tr><th colspan="2">Steuertafel<br><small>Karte → Kompass</small></th></tr><tr><th>mwK</th><th>Abl</th></tr></thead>
+        <tbody>
+          <tr><td>000°</td><td>−2°</td></tr><tr><td>010°</td><td>+1°</td></tr><tr><td>020°</td><td>+3°</td></tr><tr><td>030°</td><td>+5°</td></tr><tr><td>040°</td><td>+6°</td></tr><tr><td>050°</td><td>+7°</td></tr><tr><td>060°</td><td>+8°</td></tr><tr><td>070°</td><td>+9°</td></tr><tr><td>080°</td><td>+10°</td></tr><tr><td>090°</td><td>+10°</td></tr><tr><td>100°</td><td>+10°</td></tr><tr><td>110°</td><td>+9°</td></tr><tr><td>120°</td><td>+8°</td></tr><tr><td>130°</td><td>+7°</td></tr><tr><td>140°</td><td>+6°</td></tr><tr><td>150°</td><td>+5°</td></tr><tr><td>160°</td><td>+5°</td></tr><tr><td>170°</td><td>+3°</td></tr><tr><td>180°</td><td>+2°</td></tr>
+        </tbody>
+      </table>
+      <table class="mitte steuer">
+        <thead><tr><th colspan="2" style="height:2.9em"></th></tr><tr><th>mwK</th><th>Abl</th></tr></thead>
+        <tbody>
+          <tr><td>190°</td><td>+2°</td></tr><tr><td>200°</td><td>+1°</td></tr><tr><td>210°</td><td>−1°</td></tr><tr><td>220°</td><td>−2°</td></tr><tr><td>230°</td><td>−3°</td></tr><tr><td>240°</td><td>−4°</td></tr><tr><td>250°</td><td>−6°</td></tr><tr><td>260°</td><td>−7°</td></tr><tr><td>270°</td><td>−9°</td></tr><tr><td>280°</td><td>−10°</td></tr><tr><td>290°</td><td>−10°</td></tr><tr><td>300°</td><td>−10°</td></tr><tr><td>310°</td><td>−9°</td></tr><tr><td>320°</td><td>−8°</td></tr><tr><td>330°</td><td>−7°</td></tr><tr><td>340°</td><td>−5°</td></tr><tr><td>350°</td><td>−3°</td></tr><tr><td>360°</td><td>−2°</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kap neu">
+    <p class="kicker">Anhang C</p>
+    <h2>Lösungen der Übungen</h2>
+    <div class="uebung"><span class="n">N1</span><div><strong>Leuchtfeuer Trstenik:</strong> 44°40'06"N / 14°35'00"E, in Dezimalminuten 44°40,1'N / 14°35,0'E.</div></div>
+    <div class="uebung"><span class="n">N2</span><div><strong>Ankerplatz Stara Novalja</strong> auf der Insel Pag.</div></div>
+    <div class="uebung"><span class="n">N3</span><div><strong>4,8 sm</strong> von Trstenik nach Dolfin.</div></div>
+    <div class="uebung"><span class="n">N4</span><div>Trstenik nach Dolfin <strong>073°</strong>, Dolfin nach Trstenik <strong>253°</strong>.</div></div>
+    <div class="uebung"><span class="n">N5</span><div>Ost: 2°30' + 6 × 6' = 3°06'E, abgerundet <strong>+3°</strong>. West: 1°10' + 8 × 3' = 1°34'W, aufgerundet <strong>−2°</strong>.</div></div>
+    <div class="uebung"><span class="n">N6</span><div>Ost: 125° + 3° = <strong>128°</strong>. West: 125° − 2° = <strong>123°</strong>.</div></div>
+    <div class="uebung"><span class="n">N7</span><div>Mw 2012: 2°15' + 3 × 4' = 2°27'E, abgerundet +2°. Ablenkungstafel bei 130°: +6°.
+      <table class="rechnung"><tbody><tr><td>MgK</td><td>130°</td></tr><tr><td>Abl</td><td>+06°</td></tr><tr><td>mwK</td><td>136°</td></tr><tr><td>Mw</td><td>+02°</td></tr><tr><td>rwK</td><td><strong>138°</strong></td></tr></tbody></table></div></div>
+    <div class="uebung"><span class="n">N8</span><div>Mw 2014: 1°18' + 7 × 3' = 1°39'W, aufgerundet −2°. Von unten nach oben mit umgedrehten Vorzeichen, Steuertafel bei 099° (gerundet 100°): +10°.
+      <table class="rechnung"><tbody><tr><td>MgK</td><td><strong>089°</strong></td></tr><tr><td>Abl</td><td>+10°</td></tr><tr><td>mwK</td><td>099°</td></tr><tr><td>Mw</td><td>−02°</td></tr><tr><td>rwK</td><td>097°</td></tr></tbody></table></div></div>
+    <div class="uebung"><span class="n">N9</span><div>
+      <ol>
+        <li>Mw 2008: 2°36'E, aufgerundet <strong>+3°</strong>. Kurs West 270°, Kurs Süd 180°.</li>
+        <li>MgK <strong>235°</strong> (rwK 235° − Mw 3° = mwK 232°, Abl −3° umgedreht: + 3°).</li>
+        <li>Koppelort: <strong>44°24'18"N / 14°36'30"E</strong> (44°24,3'N / 14°36,5'E).</li>
+        <li><strong>12 sm</strong> (6 kn × 2 h).</li>
+        <li>Ob: <strong>44°23'48"N / 14°36'48"E</strong> (44°23,8'N / 14°36,8'E).</li>
+        <li>MgK <strong>114°</strong> (rwK 125° − 3° = mwK 122°, Abl +8° umgedreht: − 8°).</li>
+        <li>Wassertiefe <strong>51 m</strong>.</li>
+        <li>Insgesamt <strong>21,1 sm</strong>.</li>
+      </ol>
+    </div></div>
+    <p class="schluss">Wir wünschen dir für deine Törns Mast- und Schotbruch und immer eine Handbreit Wasser unter dem Kiel!</p>
+    <p class="muted copy">Inhaltliche Grundlage: Lernunterlagen von Edwin Dolak, Lizenz für SEGEL PROFI d.o.o. Überarbeitet und neu gesetzt, Ausgabe 2027. Weitergabe und Vervielfältigung nur mit Erlaubnis des Rechteinhabers. Änderungen und Irrtümer vorbehalten.</p>
+  </div>
+</section>
+
+</body>
+</html>
