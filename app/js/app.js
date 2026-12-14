@@ -139,7 +139,7 @@ function start() {
 
   <section class="sec">
     <div class="sec__head"><h2>Als Nächstes auffrischen</h2><a class="link" href="#/wissen">Alle ${WISSEN.length}</a></div>
-    <ul class="rows">${(offen.length ? offen : WISSEN).slice(0, 3).map(zeileThema).join('')}</ul>
+    <ul class="kacheln kacheln--themen">${(offen.length ? offen : WISSEN).slice(0, 4).map(kachelThema).join('')}</ul>
   </section>
 
   <section class="sec kacheln">
@@ -158,12 +158,6 @@ function start() {
   }).catch(() => { $('#wind-jetzt').innerHTML = '<p class="muted">Wetter gerade nicht erreichbar.</p>'; });
 }
 
-const zeileThema = w => `
-  <li><a class="row row--thema" href="#/wissen/${w.id}">
-    <span class="row__bild"><img src="img/klein/${w.bild}" alt="" loading="lazy"><span>${w.nr}</span></span>
-    <span class="row__name">${esc(w.titel)}<small>${esc(w.kurz)} · ${w.min} Min.</small></span>
-    <span class="row__state">${S.gelesen[w.id] ? '<span class="tick" title="aufgefrischt">✓</span>' : icon('pfeil')}</span>
-  </a></li>`;
 
 const kachelThema = w => `
   <li><a class="kachel kachel--thema" href="#/wissen/${w.id}">
