@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 396" width="400" height="396" font-family="'SP Inter', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#1d2530">
+<defs>
+  <marker id="pf" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1d2530"/></marker>
+  <marker id="pfo" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#ef7c00"/></marker>
+</defs>
+
+<!-- Wasser und Grund -->
+<rect x="0" y="90" width="400" height="240" fill="#e3eef5"/>
+<rect x="0" y="330" width="400" height="22" fill="#f7f5f1"/>
+<line x1="0" y1="330" x2="400" y2="330" stroke="#1d2530" stroke-width="1.5"/>
+<g stroke="#7a828d" stroke-width="1">
+  <path d="M10,340 l8,8 M40,338 l8,8 M70,341 l8,8 M100,338 l8,8 M130,340 l8,8 M160,338 l8,8 M190,341 l8,8 M220,338 l8,8 M250,340 l8,8 M280,338 l8,8 M310,341 l8,8 M340,338 l8,8 M370,340 l8,8"/>
+</g>
+<text x="8" y="322" font-size="12" fill="#7a828d">Grund</text>
+
+<!-- Schallkegel -->
+<path d="M95,110 L58,330 L132,330 Z" fill="#ef7c00" fill-opacity="0.16"/>
+<g fill="none" stroke="#ef7c00" stroke-width="1.2" stroke-dasharray="3 3">
+  <path d="M84,175 Q95,181 106,175"/>
+  <path d="M77,225 Q95,233 113,225"/>
+  <path d="M69,275 Q95,285 121,275"/>
+</g>
+<text x="6" y="166" font-size="12">Schallimpuls</text>
+<text x="6" y="181" font-size="12">und Echo</text>
+
+<!-- Bezugslinien (hinter dem Rumpf) -->
+<g stroke="#7a828d" stroke-width="1" stroke-dasharray="4 3">
+  <line x1="102" y1="110" x2="272" y2="110"/>
+  <line x1="150" y1="162" x2="378" y2="162"/>
+</g>
+
+<!-- Boot -->
+<rect x="98" y="48" width="66" height="18" rx="5" fill="#ffffff" stroke="#1d2530" stroke-width="1.5"/>
+<path d="M36,60 L234,64 C230,84 222,100 205,106 L104,106 C72,104 48,88 36,60 Z" fill="#ffffff" stroke="#1d2530" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M126,106 L162,106 L158,158 Q157,162 152,162 L138,162 Q133,162 133,157 Z" fill="#1d2530"/>
+<path d="M206,105 L216,103 L214,140 L208,140 Z" fill="#1d2530"/>
+<rect x="88" y="104" width="14" height="6" rx="2" fill="#ef7c00" stroke="#1d2530" stroke-width="1"/>
+<line x1="84" y1="121" x2="91" y2="112" stroke="#1d2530" stroke-width="1"/>
+<text x="82" y="132" text-anchor="end" font-weight="bold">Geber</text>
+
+<!-- Wasserlinie -->
+<path d="M0,90 q5,-3 10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0" fill="none" stroke="#2c5877" stroke-width="1.5"/>
+<text x="396" y="84" text-anchor="end" font-size="12" fill="#2c5877">Wasserlinie</text>
+
+<!-- Anzeige -->
+<rect x="282" y="6" width="110" height="60" rx="7" fill="#1d2530"/>
+<rect x="289" y="13" width="96" height="46" rx="3" fill="#e3eef5"/>
+<text x="296" y="28" font-size="11" font-weight="bold" letter-spacing="0.5">TIEFE</text>
+<text x="378" y="52" text-anchor="end" font-size="24" font-weight="bold">4,2 m</text>
+<text x="274" y="26" text-anchor="end" font-size="12">Anzeige mit</text>
+<text x="274" y="41" text-anchor="end" font-size="12">Offset auf Kiel</text>
+
+<!-- Maßlinie 1: gemessene Tiefe ab Geber -->
+<line x1="265" y1="111" x2="265" y2="329" stroke="#ef7c00" stroke-width="1.5" marker-start="url(#pfo)" marker-end="url(#pfo)"/>
+<text transform="translate(260,220) rotate(-90)" text-anchor="middle" font-weight="bold" fill="#ef7c00">gemessene Tiefe ab Geber</text>
+<text transform="translate(279,220) rotate(-90)" text-anchor="middle" fill="#ef7c00">5,5 m</text>
+
+<!-- Maßlinie 2: Wassertiefe ab Wasserlinie -->
+<line x1="318" y1="91" x2="318" y2="329" stroke="#1d2530" stroke-width="1.5" marker-start="url(#pf)" marker-end="url(#pf)"/>
+<text transform="translate(313,210) rotate(-90)" text-anchor="middle">Wassertiefe ab Wasserlinie</text>
+<text transform="translate(332,210) rotate(-90)" text-anchor="middle">6,0 m</text>
+
+<!-- Maßlinie 3: Tiefgang und Wasser unter dem Kiel -->
+<line x1="368" y1="91" x2="368" y2="161" stroke="#1d2530" stroke-width="1.5" marker-start="url(#pf)" marker-end="url(#pf)"/>
+<text transform="translate(363,126) rotate(-90)" text-anchor="middle" font-size="12">Tiefgang</text>
+<text transform="translate(382,126) rotate(-90)" text-anchor="middle">1,8 m</text>
+<line x1="368" y1="163" x2="368" y2="329" stroke="#2f7d4f" stroke-width="1.5" marker-start="url(#pf)" marker-end="url(#pf)"/>
+<text transform="translate(363,246) rotate(-90)" text-anchor="middle" font-weight="bold" fill="#2f7d4f">Wasser unter dem Kiel</text>
+<text transform="translate(382,246) rotate(-90)" text-anchor="middle" fill="#2f7d4f">4,2 m</text>
+
+<!-- Offset-Erklärung -->
+<text x="6" y="370" font-size="12"><tspan font-weight="bold">Offset +0,5 m</tspan> (Geber bis Wasserlinie): Wassertiefe</text>
+<text x="6" y="388" font-size="12"><tspan font-weight="bold">Offset -1,3 m</tspan> (Geber bis Kiel): Wasser unter dem Kiel</text>
+</svg>

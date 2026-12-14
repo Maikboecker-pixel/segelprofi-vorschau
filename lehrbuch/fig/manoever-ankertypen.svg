@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280" font-family="'SP Inter', Inter, 'Liberation Sans', sans-serif" font-size="19" fill="#1d2530" text-anchor="middle">
+  <defs>
+    <g id="ring"><circle r="8" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5"/><circle r="3.5" fill="#fff" stroke="#1d2530" stroke-width="1.2"/></g>
+  </defs>
+  <g stroke="#1d2530" stroke-width="1.5" stroke-linejoin="round" fill="#e2e4e8">
+    <!-- Danforth-Anker -->
+    <g transform="translate(87.5,0)">
+      <path d="M-6,178 L-50,178 L-10,70 Z"/>
+      <path d="M6,178 L50,178 L10,70 Z"/>
+      <rect x="-4" y="32" width="8" height="140"/>
+      <rect x="-12" y="164" width="24" height="24" rx="2"/>
+      <rect x="-64" y="180" width="128" height="7" rx="3.5"/>
+      <use href="#ring" y="24"/>
+    </g>
+    <!-- Pflugscharanker -->
+    <g transform="translate(262.5,0)">
+      <path d="M-4,32 L4,32 L6,142 L-6,142 Z"/>
+      <path d="M0,202 L-48,138 Q-40,121 -20,126 L0,146 L20,126 Q40,121 48,138 Z"/>
+      <path d="M0,146 L0,202" fill="none"/>
+      <use href="#ring" y="24"/>
+    </g>
+    <!-- Stockanker -->
+    <g transform="translate(437.5,0)">
+      <rect x="-4" y="30" width="8" height="160"/>
+      <path d="M-52,130 Q-50,194 0,194 Q50,194 52,130" fill="none" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-52,130 Q-50,194 0,194 Q50,194 52,130" fill="none" stroke="#e2e4e8" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-49,152 L-66,110 L-40,116 Z"/>
+      <path d="M49,152 L66,110 L40,116 Z"/>
+      <rect x="-64" y="46" width="128" height="7" rx="3.5"/>
+      <circle cx="-66" cy="49.5" r="5.5"/>
+      <circle cx="66" cy="49.5" r="5.5"/>
+      <use href="#ring" y="22"/>
+    </g>
+    <!-- Draggen (Klappdraggen) -->
+    <g transform="translate(612.5,0)">
+      <g stroke="#7a828d" fill="#f4f5f7">
+        <path d="M0,184 Q-22,186 -26,152" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M0,184 Q22,186 26,152" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="-27" cy="142" rx="5" ry="11"/>
+        <ellipse cx="27" cy="142" rx="5" ry="11"/>
+      </g>
+      <rect x="-4" y="32" width="8" height="150"/>
+      <path d="M0,186 Q-46,188 -52,140" fill="none" stroke-width="8" stroke-linecap="round"/>
+      <path d="M0,186 Q46,188 52,140" fill="none" stroke-width="8" stroke-linecap="round"/>
+      <path d="M0,186 Q-46,188 -52,140" fill="none" stroke="#e2e4e8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M0,186 Q46,188 52,140" fill="none" stroke="#e2e4e8" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="-55" cy="126" rx="6" ry="14" transform="rotate(-12 -55 126)"/>
+      <ellipse cx="55" cy="126" rx="6" ry="14" transform="rotate(12 55 126)"/>
+      <rect x="-8" y="140" width="16" height="10" rx="2"/>
+      <circle cx="0" cy="186" r="7"/>
+      <use href="#ring" y="24"/>
+    </g>
+  </g>
+  <g font-weight="600">
+    <text x="87.5" y="238">Danforth-Anker</text>
+    <text x="262.5" y="238">Pflugscharanker</text>
+    <text x="437.5" y="238">Stock- oder</text>
+    <text x="437.5" y="261">Admiralsanker</text>
+    <text x="612.5" y="238">Draggen</text>
+  </g>
+  <g fill="#4a5462">
+    <text x="87.5" y="261">(Plattenanker)</text>
+    <text x="262.5" y="261">(CQR, Delta)</text>
+    <text x="612.5" y="261">(Klappdraggen)</text>
+  </g>
+</svg>
