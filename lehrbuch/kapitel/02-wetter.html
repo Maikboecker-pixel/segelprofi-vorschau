@@ -99,7 +99,7 @@
 <h2>Die Beaufort-Skala</h2>
 <p>Die Windstärke wird in <b>Beaufort</b> (Bft) von 0 bis 12 angegeben. Die Tabelle zeigt zu jeder Stufe die Windgeschwindigkeit, die Wirkung auf die See und die typische Wellenhöhe.</p>
 <table>
-<thead><tr><th class="z" style="width:9%">Fieder</th><th class="z" style="width:5%">Bft</th><th style="width:15%">Bezeichnung</th><th class="z" style="width:12%">m/s</th><th class="z" style="width:9%">kn</th><th style="width:20%">Auswirkung auf die See</th><th class="z" style="width:17%">Wellenhöhe in m wahrscheinlich (max.)</th><th class="z">Seegang nach Petersen</th></tr></thead>
+<thead><tr><th class="z" style="width:9%">Fieder</th><th class="z" style="width:5%">Bft</th><th style="width:15%">Bezeichnung</th><th class="z" style="width:12%">m/s</th><th class="z" style="width:9%">kn</th><th style="width:20%">Auswirkung auf die See</th><th class="z" style="width:17%">Wellenhöhe in m wahrscheinlich (max.)</th><th class="z">Seegang*</th></tr></thead>
 <tbody>
 <tr><td class="z"><img src="../fig/wetter-bft-0.svg" alt="Kreis"></td><td class="z">0</td><td>Windstille</td><td class="z">0–0,2</td><td class="z">&lt; 1</td><td>glatte See</td><td class="z">0</td><td class="z">0</td></tr>
 <tr><td class="z"><img src="../fig/wetter-bft-1.svg" alt="ein halber Strich"></td><td class="z">1</td><td>leiser Zug</td><td class="z">0,3–1,5</td><td class="z">1–3</td><td>sehr ruhige See</td><td class="z">0,1 (0,1)</td><td class="z">1</td></tr>
@@ -115,7 +115,7 @@
 <tr><td class="z"><img src="../fig/wetter-bft-11.svg" alt="ein Dreieck und ein halber Strich"></td><td class="z">11</td><td>orkanartiger Sturm</td><td class="z">28,5–32,6</td><td class="z">56–63</td><td>schwere bis äußerst schwere See</td><td class="z">11,5 (16)</td><td class="z">9</td></tr>
 <tr><td class="z"><img src="../fig/wetter-bft-12.svg" alt="ein Dreieck und ein ganzer Strich"></td><td class="z">12</td><td>Orkan</td><td class="z">ab 32,7</td><td class="z">ab 64</td><td>äußerst schwere See</td><td class="z">14 und mehr</td><td class="z">9</td></tr>
 </tbody>
-<caption>Wellenhöhen nach der Beaufort-Skala der WMO. Sie gelten für die offene See. In Landnähe und bei ablandigem Wind sind die Wellen niedriger, dafür oft kürzer und steiler. Quelle: Met Office, Beaufort wind force scale.</caption>
+<caption>* Seegang nach der Petersen-Skala. Wellenhöhen nach der Beaufort-Skala der WMO. Sie gelten für die offene See. In Landnähe und bei ablandigem Wind sind die Wellen niedriger, dafür oft kürzer und steiler. Quelle: Met Office, Beaufort wind force scale.</caption>
 </table>
 <aside class="tipp"><h4>Prüfungstipp</h4>
 <p>Merken Sie sich einige Eckwerte: <b>4 Bft</b> sind 11 bis 16 kn, <b>6 Bft</b> (starker Wind) beginnen bei 22 kn, <b>8 Bft</b> (stürmischer Wind) bei 34 kn, ab <b>12 Bft</b> (Orkan) sind es 64 kn und mehr.</p></aside>
@@ -137,8 +137,6 @@
 <dt>Landwind</dt><dd>In klaren Nächten kühlt das Land stärker ab als das Wasser. Jetzt steigt die wärmere Luft über dem Meer auf, und vom Land strömt Luft nach: Es weht ein <b>Landwind</b>.</dd>
 <dt>Ablandiger Wind</dt><dd>Ablandigen Wind spüren Sie im geschützten Hafen meist nur schwach. Draußen im freien Seeraum ist er deutlich stärker, und die Wellen nehmen mit dem Abstand zur Küste zu. Unterschätzen Sie ihn beim Auslaufen nicht.</dd>
 </dl>
-<aside class="achtung"><h4>Achtung</h4>
-<p>Vor Steilküsten ist bei ablandigem Wind, besonders im Mittelmeer, mit heftigen <b>Fallböen</b> zu rechnen. Die Lee einer hohen Küste bietet dann oft keinen Schutz.</p></aside>
 <h3>Düseneffekt und Kap-Effekt</h3>
 <p>Zwischen zwei Inseln wird der Wind in der Durchfahrt gebündelt und beschleunigt: der <b>Düseneffekt</b>. An einem Kap ändern sich Windrichtung und Windstärke oft schlagartig: der <b>Kap-Effekt</b>. Reffen Sie rechtzeitig, bevor Sie eine Durchfahrt oder ein Kap erreichen.</p>
 <div class="fig-grid" style="--n:2">
@@ -152,6 +150,8 @@
 </figure>
 </div>
 
+<aside class="achtung"><h4>Achtung</h4>
+<p>Vor Steilküsten ist bei ablandigem Wind, besonders im Mittelmeer, mit heftigen <b>Fallböen</b> zu rechnen. Die Lee einer hohen Küste bietet dann oft keinen Schutz.</p></aside>
 <h2>Abdrift und Strom</h2>
 <h3>Windabdrift</h3>
 <p>Der Wind schiebt das Boot seitlich nach Lee. Diese Versetzung durch den Wind heißt <b>Abdrift</b>. Als Richtwerte gelten auf <b>Am-Wind-Kurs bis 10°</b> und auf <b>Halbwind-Kurs bis 5°</b>.</p>
@@ -238,7 +238,7 @@
 <li>Ein Maestral, der erst am Nachmittag einsetzt, kündigt oft eine Wetterbesserung an.</li>
 </ul>
 <aside class="info"><h4>Gut zu wissen</h4>
-<p>Der <b>Mistral</b> ist ein anderer Wind: ein kalter Nordwind in Südfrankreich. In der Adria spricht man nur vom <b>Maestral</b>.</p></aside>
+<p>Der <b>Mistral</b> ist ein anderer Wind: ein kalter, trockener Wind aus N bis NW in Südfrankreich. In der Adria spricht man nur vom <b>Maestral</b>.</p></aside>
 
 <h4>Burin</h4>
 <p>Der Burin ist ein <b>nächtlicher Landwind</b>, der nur in Schönwetterperioden der warmen Jahreszeit auftritt. Er entsteht durch den Temperaturunterschied zwischen Land und Meer: Am Abend weht der Wind zunächst noch auf das Land zu und dreht etwa ab Mitternacht vom Land auf die See hinaus. Meist ist der Burin schwach, in manchen Gebieten, z. B. bei der Insel Brač, erreicht er bis 5 Bft.</p>
@@ -263,7 +263,6 @@
 </tbody>
 </table>
 
-<div class="seitenumbruch"></div>
 <h2>Gewitter und Nebel</h2>
 <h3>Gewitter</h3>
 <p>Gewitter gibt es in der Adria vor allem von <b>Juni bis September</b>, am häufigsten im Juli. Die Nordadria hat im Schnitt etwa 5 Gewittertage in jedem Sommermonat, die Südadria nur 2 bis 3. Die Schwankungen sind groß.</p>
@@ -320,7 +319,5 @@
 
 <h3>Hafenhandbücher und Revierführer</h3>
 <p>Für die meisten Küsten Europas gibt es Hafenhandbücher und Revierführer privater Verlage. Sie enthalten äußerst wertvolle Angaben zu Häfen, Buchten, Küsten, Gefahren und Leuchtfeuern. Zu einer guten Törnplanung gehört ein guter Revierführer. Für Kroatien empfehlen wir "888 Häfen und Buchten" von Karl-Heinz Beständig. Sie können ihn bei uns bestellen.</p>
-<aside class="merke"><h4>Merke</h4>
-<p>Wetterbericht vor jedem Auslaufen, Barometer regelmäßig ablesen, für jede Etappe einen Schutzhafen kennen: So bleiben Sie auch bei Bora und Jugo auf der sicheren Seite.</p></aside>
 <p class="quelle">Quellen: Met Office, Beaufort wind force scale (WMO); Državni hidrometeorološki zavod (DHMZ), meteo.hr, Seewetterbericht Jadran; Hrvatski hidrografski institut (HHI), Tablice morskih mijena 2026; IHO, Definition des Kartennulls (LAT).</p>
 </section>

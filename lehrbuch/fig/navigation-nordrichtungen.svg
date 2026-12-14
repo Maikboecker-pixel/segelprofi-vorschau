@@ -13,11 +13,11 @@
 <path d="M189.6,105.5 A228,228 0 0 1 212.8,110.8" fill="none" stroke="#c8312b" stroke-width="1.5"/>
 <text x="220.8" y="115.8" fill="#c8312b">Abl +6°</text>
 <path d="M150.0,135.0 A195,195 0 0 1 333.2,263.3" fill="none" stroke="#1d2530" stroke-width="1.5"/>
-<text x="278.0" y="206.0" fill="#1d2530" text-anchor="middle">rwK 070°</text>
+<text x="335.2" y="282.3" fill="#1d2530">rwK 070°</text>
 <path d="M176.0,182.3 A150,150 0 0 1 291.0,278.7" fill="none" stroke="#2c5877" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="246.2" y="237.8" fill="#2c5877" text-anchor="middle">mwK 060°</text>
+<text x="293.0" y="297.7" fill="#2c5877">mwK 060°</text>
 <path d="M178.9,229.1 A105,105 0 0 1 248.7,294.1" fill="none" stroke="#c8312b" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="214.3" y="269.7" fill="#c8312b" text-anchor="middle">MgK 054°</text>
+<text x="250.7" y="313.1" fill="#c8312b">MgK 054°</text>
 <circle cx="150" cy="330" r="3.5" fill="#1d2530"/>
 <rect x="438" y="230" width="128" height="110" rx="6" fill="#fbf3ea" stroke="#ef7c00" stroke-width="1"/>
 <text x="450" y="250" fill="#c8312b" font-weight="bold">MgK</text><text x="550" y="250" fill="#1d2530" text-anchor="end">054°</text>
