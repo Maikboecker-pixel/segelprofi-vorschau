@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" width="840" height="320" font-family="'SP Inter', Inter, 'Liberation Sans', sans-serif" font-size="13" fill="#1d2530">
+  <defs>
+    <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2c5877"/></marker>
+  </defs>
+
+  <!-- ============ Links: Saildrive (Bug rechts) ============ -->
+  <g>
+    <rect x="0" y="150" width="410" height="170" fill="#e3eef5"/>
+    <rect x="0" y="34" width="410" height="116" fill="#fff"/>
+    <line x1="0" y1="150" x2="410" y2="150" stroke="#1d2530" stroke-width="2.2"/>
+    <line x1="0" y1="144" x2="410" y2="144" stroke="#1d2530" stroke-width="1"/>
+    <!-- Motor und Getriebegehäuse -->
+    <rect x="200" y="80" width="18" height="64" fill="#e2e4e8" stroke="#4a5462" stroke-width="1"/>
+    <rect x="300" y="80" width="18" height="64" fill="#e2e4e8" stroke="#4a5462" stroke-width="1"/>
+    <rect x="184" y="56" width="150" height="72" rx="8" fill="#f4f5f7" stroke="#1d2530" stroke-width="1.5"/>
+    <path d="M140,80 L184,76 L184,124 L176,144 L138,144 Q136,112 140,80 Z" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Unterwasserteil (Bein und Getriebegondel) -->
+    <path d="M136,150 L178,150 Q184,190 180,234 L200,238 Q212,249 200,260 L96,262 Q88,256 88,249 Q88,240 96,236 L132,236 Q130,190 136,150 Z" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Kühlwassereinlass -->
+    <g fill="#1d2530"><rect x="172" y="176" width="7" height="2.5" rx="1"/><rect x="172" y="184" width="7" height="2.5" rx="1"/><rect x="172" y="192" width="7" height="2.5" rx="1"/><rect x="172" y="200" width="7" height="2.5" rx="1"/><rect x="172" y="208" width="7" height="2.5" rx="1"/></g>
+    <line x1="206" y1="194" x2="186" y2="194" stroke="#2c5877" stroke-width="1.8" marker-end="url(#mb)"/>
+    <!-- Dichtmanschette -->
+    <rect x="128" y="141" width="58" height="12" rx="4" fill="#ffe6cc" stroke="#ef7c00" stroke-width="1.5"/>
+    <!-- Propeller -->
+    <path d="M88,243 L74,249 L88,256 Z" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5" stroke-linejoin="round"/>
+    <ellipse cx="82" cy="220" rx="6" ry="24" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5"/>
+    <ellipse cx="82" cy="278" rx="6" ry="24" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5"/>
+    <rect x="78" y="240" width="10" height="18" rx="3" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5"/>
+
+    <g stroke="#7a828d" stroke-width="0.8" fill="none">
+      <path d="M238,176 L186,149"/>
+      <path d="M238,218 L180,206"/>
+      <path d="M238,256 L204,250"/>
+      <path d="M118,300 L88,292"/>
+      <path d="M60,120 L60,144"/>
+    </g>
+    <g fill="#7a828d"><circle cx="186" cy="149" r="1.8"/><circle cx="180" cy="206" r="1.8"/><circle cx="204" cy="250" r="1.8"/><circle cx="88" cy="292" r="1.8"/><circle cx="60" cy="144" r="1.8"/></g>
+    <text x="205" y="20" text-anchor="middle" font-size="14" font-weight="600">Saildrive</text>
+    <text x="259" y="97" text-anchor="middle" font-weight="600">Motor</text>
+    <text x="60" y="114" text-anchor="middle" fill="#4a5462">Rumpf</text>
+    <text x="242" y="180">Dichtmanschette</text>
+    <text x="242" y="196">(Dichtlippe)</text>
+    <text x="242" y="222">Kühlwassereinlass</text>
+    <text x="242" y="254">Unterwasserteil</text>
+    <text x="242" y="270">mit Winkelgetriebe</text>
+    <text x="122" y="304">Propeller</text>
+  </g>
+
+  <line x1="420" y1="34" x2="420" y2="316" stroke="#e2e4e8" stroke-width="1"/>
+
+  <!-- ============ Rechts: Wellenantrieb (Bug rechts) ============ -->
+  <g transform="translate(430,0)">
+    <path d="M0,118 L410,150.8 L410,320 L0,320 Z" fill="#e3eef5"/>
+    <path d="M0,34 L410,34 L410,150.8 L0,118 Z" fill="#fff"/>
+    <path d="M0,118 L410,150.8" stroke="#1d2530" stroke-width="2.2"/>
+    <path d="M0,112 L410,144.8" stroke="#1d2530" stroke-width="1"/>
+    <!-- Motor mit Getriebe, schräg eingebaut -->
+    <rect x="262" y="120" width="14" height="20" fill="#e2e4e8" stroke="#4a5462" stroke-width="1"/>
+    <rect x="338" y="104" width="14" height="42" fill="#e2e4e8" stroke="#4a5462" stroke-width="1"/>
+    <g transform="rotate(-12 310 85)">
+      <rect x="250" y="56" width="120" height="60" rx="8" fill="#f4f5f7" stroke="#1d2530" stroke-width="1.5"/>
+      <rect x="222" y="78" width="30" height="34" rx="3" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5"/>
+      <text x="310" y="91" text-anchor="middle" font-weight="600">Motor</text>
+    </g>
+    <!-- Welle -->
+    <line x1="227" y1="118" x2="66" y2="152.2" stroke="#4a5462" stroke-width="4" stroke-linecap="round"/>
+    <!-- Stopfbuchse -->
+    <rect x="164" y="124" width="26" height="12" rx="3" fill="#ffe6cc" stroke="#ef7c00" stroke-width="1.5" transform="rotate(-12 177 130)"/>
+    <!-- Wellenbock mit Wellenlager -->
+    <path d="M97,125.8 L115,127.2 L110,140 L101,141 Z" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="95" y="139" width="20" height="10" rx="3" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5" transform="rotate(-12 105 144)"/>
+    <!-- Propeller -->
+    <path d="M66,146 L56,152 L66,158 Z" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5" stroke-linejoin="round"/>
+    <ellipse cx="72" cy="140" rx="5" ry="12" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5"/>
+    <ellipse cx="72" cy="166" rx="5" ry="14" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5"/>
+    <rect x="67" y="145" width="10" height="14" rx="3" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5" transform="rotate(-12 72 152)"/>
+    <!-- Ruder -->
+    <path d="M16,119 L44,121 L46,206 Q46,212 40,212 L22,212 Q14,212 14,204 Z" fill="#e2e4e8" stroke="#1d2530" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="30" y1="60" x2="30" y2="122" stroke="#4a5462" stroke-width="3"/>
+
+    <g stroke="#7a828d" stroke-width="0.8" fill="none">
+      <path d="M150,72 L174,126"/>
+      <path d="M190,184 L152,135"/>
+      <path d="M130,212 L106,149"/>
+      <path d="M78,250 L74,182"/>
+      <path d="M30,232 L30,212"/>
+    </g>
+    <g fill="#7a828d"><circle cx="174" cy="126" r="1.8"/><circle cx="152" cy="135" r="1.8"/><circle cx="106" cy="149" r="1.8"/><circle cx="74" cy="182" r="1.8"/><circle cx="30" cy="212" r="1.8"/></g>
+    <text x="205" y="20" text-anchor="middle" font-size="14" font-weight="600">Wellenantrieb</text>
+    <text x="150" y="52" text-anchor="middle">Stopfbuchse</text>
+    <text x="150" y="68" text-anchor="middle">(Wellendichtung)</text>
+    <text x="192" y="192">Welle</text>
+    <text x="132" y="222">Wellenlager</text>
+    <text x="132" y="238">(Wellenbock)</text>
+    <text x="80" y="264" text-anchor="middle">Propeller</text>
+    <text x="30" y="246" text-anchor="middle">Ruder</text>
+  </g>
+</svg>
