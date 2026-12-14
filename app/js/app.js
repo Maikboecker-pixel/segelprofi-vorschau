@@ -1,6 +1,7 @@
 import { WISSEN } from './wissen.js';
 import { lichterListe } from './lichter.js';
 import { themaPikto, hafenPikto } from './piktos.js';
+import { FUNK, UEBUNGEN, ALPHABET } from './funk.js';
 import { REGIONEN, HAEFEN, TYPEN, KUECHE, YACHTEN, YACHTTYP, AUSGANGSHAEFEN } from './revier.js';
 import { planeToern, windName, windLage, sm } from './planer.js';
 import { CHARTER } from './charter-adapter.js';
@@ -11,7 +12,7 @@ import { GUTSCHEIN, KURSE, ZAHLUNG, gutscheinWert, gutscheinTitel, bestellen } f
 /* ---------- Zustand (nur auf dem Gerät) ---------- */
 const KEY = 'segelprofi-app-v2';
 const S = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
-S.gelesen ||= {}; S.quiz ||= {}; S.ausgang ||= 'rogoznica';
+S.gelesen ||= {}; S.quiz ||= {}; S.funk ||= {}; S.ausgang ||= 'rogoznica';
 const speichern = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -89,6 +90,9 @@ const routes = [
   [/^#\/charter\/(\w+)$/, yachtDetail, 'charter'],
   [/^#\/revier$/, revier, 'revier'],
   [/^#\/hafen\/(\w+)$/, hafenDetail, 'revier'],
+  [/^#\/funk$/, funkListe, 'funk'],
+  [/^#\/funk\/uebungen$/, funkUebungen, 'funk'],
+  [/^#\/funk\/(\w+)$/, funkKapitel, 'funk'],
   [/^#\/gutschein$/, gutschein, 'start']
 ];
 let karte = null;
@@ -146,6 +150,7 @@ function start() {
   <section class="sec kacheln">
     <a class="kachel" href="#/toern"><img src="img/cockpit-bucht.webp" alt=""><span><strong>Törnplaner</strong>Route für eine Woche, nach Wetter und Geschmack</span></a>
     <a class="kachel" href="#/charter"><img src="img/yacht-marina.webp" alt=""><span><strong>Yacht chartern</strong>Segelyacht, Katamaran oder Motorboot</span></a>
+    <a class="kachel kachel--breit" href="#/funk"><img src="img/funk.webp" alt=""><span><strong>Funk</strong>Notruf, Kanäle und Funksprüche zum Mitsprechen, nach dem SRC-Skript</span></a>
     <a class="kachel kachel--breit" href="#/gutschein"><img src="img/sonnenuntergang.webp" alt=""><span><strong>Kurs verschenken</strong>Gutschein für einen Kurs oder einen Betrag, 5 Jahre gültig</span></a>
   </section>`;
 
@@ -193,6 +198,7 @@ function wissenThema(id) {
   </header>
   ${w.abschnitte.map(([t, punkte]) => `<section class="abschnitt"><h2>${esc(t)}</h2><ul>${punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul></section>`).join('')}
   ${w.id === 'lichter' ? lichterListe() : ''}
+  ${w.id === 'funk' ? `<a class="card pdfall" href="#/funk">${themaPikto('funkregeln').replace('class="pikto"', 'class="ic"')}<span><strong>Mehr im Bereich Funk</strong><small>${FUNK.length} Kapitel, Funksprüche zum Mitsprechen und ${UEBUNGEN.length} Prüfungsübungen</small></span></a>` : ''}
   <aside class="tipp"><p class="tipp__kopf">Tipp vom Ausbilder</p><p>${esc(w.tipp)}</p></aside>
   <section class="quiz" id="quiz"><h2>Drei Fragen zur Kontrolle</h2>
     ${w.quiz.map(([f, opts, ok], qi) => `<fieldset class="frage" data-ok="${ok}"><legend>${qi + 1}. ${esc(f)}</legend>
@@ -219,6 +225,101 @@ function wissenThema(id) {
       }
     });
   });
+}
+
+/* ---------- Funk ---------- */
+const funkKachel = k => `
+  <li><a class="kachel kachel--thema" href="#/funk/${k.id}">
+    <span class="kachel__bild kachel__bild--pikto">${themaPikto(k.id)}${S.funk[k.id] ? '<span class="kachel__tick" title="gelernt">✓</span>' : ''}</span>
+    <span class="kachel__text"><strong>${esc(k.titel)}</strong>${esc(k.kurz)} · ${k.min} Min.</span>
+  </a></li>`;
+
+function funkListe() {
+  const n = FUNK.filter(k => S.funk[k.id]).length;
+  view.innerHTML = `
+  <figure class="themabild"><img src="img/funk.webp" alt=""></figure>
+  <header class="pagehead pagehead--tight">
+    <h1>Funk</h1>
+    <p class="lead">Alles für das Short Range Certificate und den Ernstfall an Bord: Kanäle, Notruf und die Funksprüche zum Mitsprechen.</p>
+    <div class="progress" role="progressbar" aria-valuenow="${n}" aria-valuemax="${FUNK.length}"><span style="width:${n / FUNK.length * 100}%"></span></div>
+    <p class="muted small">${n} von ${FUNK.length} Kapiteln gelernt</p>
+  </header>
+  <a class="notfallkarte" href="#/funk/mayday"><strong>Im Notfall</strong><span>Distress-Taste drücken, dann auf Kanal 16: MAYDAY ×3, THIS IS, Schiffsname ×3, Position, was passiert ist, welche Hilfe, OVER.</span><span class="notfallkarte__nr">Kroatien: Telefon 195</span></a>
+  <ul class="kacheln kacheln--themen">${FUNK.map(funkKachel).join('')}
+    <li><a class="kachel kachel--thema" href="#/funk/uebungen">
+      <span class="kachel__bild kachel__bild--pikto">${themaPikto('uebungen')}</span>
+      <span class="kachel__text"><strong>Prüfungsübungen</strong>${UEBUNGEN.length} Fälle zum Üben</span>
+    </a></li>
+  </ul>`;
+}
+
+const spruchZeile = z => z.startsWith('—') ? `<li class="spruch__trenner">${esc(z.replace(/—/g, '').trim())}</li>`
+  : `<li>${esc(z).replace(/\[([^\]]+)\]/g, '<em>$1</em>')}</li>`;
+const spruch = sp => `<figure class="spruch">
+  <figcaption><strong>${esc(sp.titel)}</strong><span class="spruch__meta"><span class="spruch__kanal">Kanal ${esc(sp.kanal)}</span>${sp.dsc ? `<span>DSC: ${esc(sp.dsc)}</span>` : ''}</span></figcaption>
+  <ol>${sp.zeilen.map(spruchZeile).join('')}</ol></figure>`;
+const tabelle = t => `<section class="abschnitt"><h2>${esc(t.titel)}</h2><div class="tabelle"><table>
+  <thead><tr>${t.kopf.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+  <tbody>${t.zeilen.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+const abschnitte = l => (l || []).map(([t, punkte]) => `<section class="abschnitt"><h2>${esc(t)}</h2><ul>${punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul></section>`).join('');
+
+function funkKapitel(id) {
+  const k = FUNK.find(x => x.id === id);
+  if (!k) return location.replace('#/funk');
+  const i = FUNK.indexOf(k), next = FUNK[i + 1];
+  view.innerHTML = `
+  <a class="back" href="#/funk">${icon('zurueck')}Funk</a>
+  <div class="kapitelpikto">${themaPikto(k.id)}</div>
+  <header class="pagehead pagehead--tight">
+    <p class="kicker">Funk · Kapitel ${i + 1} von ${FUNK.length} · ${k.min} Min.</p>
+    <h1>${esc(k.titel)}</h1>
+  </header>
+  ${abschnitte(k.abschnitte)}
+  ${(k.tabellen || []).map(tabelle).join('')}
+  ${abschnitte(k.abschnitte2)}
+  ${k.sprueche ? `<section class="abschnitt"><h2>Zum Mitsprechen</h2><p class="muted small">Kursiv steht, was du einsetzt. Alles andere sprichst du genau so.</p>${k.sprueche.map(spruch).join('')}</section>` : ''}
+  ${(k.tabellen2 || []).map(tabelle).join('')}
+  ${k.alphabet ? `<section class="abschnitt"><h2>Internationale Buchstabiertafel</h2><ul class="alphabet">${ALPHABET.map(([b, w]) => `<li><b>${b}</b>${w}</li>`).join('')}</ul></section>` : ''}
+  <aside class="tipp"><p class="tipp__kopf">Tipp vom Ausbilder</p><p>${esc(k.tipp)}</p></aside>
+  <section class="quiz" id="quiz"><h2>Drei Fragen zur Kontrolle</h2>
+    ${k.quiz.map(([f, opts, ok], qi) => `<fieldset class="frage" data-ok="${ok}"><legend>${qi + 1}. ${esc(f)}</legend>
+      ${opts.map((o, oi) => `<button type="button" class="antwort" data-i="${oi}">${esc(o)}</button>`).join('')}</fieldset>`).join('')}
+    <p class="quiz__ergebnis" aria-live="polite"></p>
+  </section>
+  <div class="aktionen">
+    ${next ? `<a class="btn btn--primary" href="#/funk/${next.id}">Weiter: ${esc(next.titel)}</a>` : `<a class="btn btn--primary" href="#/funk/uebungen">Zu den Prüfungsübungen</a>`}
+  </div>`;
+  let richtig = 0, beantwortet = 0;
+  view.querySelectorAll('.frage').forEach(fs => fs.addEventListener('click', e => {
+    const b = e.target.closest('.antwort');
+    if (!b || fs.dataset.done) return;
+    fs.dataset.done = 1; beantwortet++;
+    const ok = +fs.dataset.ok;
+    fs.querySelectorAll('.antwort').forEach(x => { x.disabled = true; if (+x.dataset.i === ok) x.classList.add('is-ok'); });
+    if (+b.dataset.i === ok) richtig++; else b.classList.add('is-falsch');
+    if (beantwortet === k.quiz.length) {
+      if (richtig === k.quiz.length) { S.funk[k.id] = true; speichern(); }
+      $('.quiz__ergebnis').textContent = richtig === k.quiz.length ? 'Alle drei richtig. Kapitel abgehakt.' : `${richtig} von ${k.quiz.length} richtig. Die richtigen Antworten sind grün markiert.`;
+      if (richtig < k.quiz.length) $('.quiz__ergebnis').insertAdjacentHTML('afterend', `<button type="button" class="btn btn--secondary" onclick="location.reload()">Quiz wiederholen</button>`);
+    }
+  }));
+}
+
+function funkUebungen() {
+  view.innerHTML = `
+  <a class="back" href="#/funk">${icon('zurueck')}Funk</a>
+  <div class="kapitelpikto">${themaPikto('uebungen')}</div>
+  <header class="pagehead pagehead--tight">
+    <p class="kicker">Funk · Prüfungsübungen</p>
+    <h1>${UEBUNGEN.length} Fälle zum Üben</h1>
+    <p class="lead">Lies den Fall und überleg: Welche Art von Meldung ist das, und welchen Kanal nimmst du? Dann sprich den Funkspruch laut und tipp auf „Lösung“.</p>
+  </header>
+  <ol class="uebungen">${UEBUNGEN.map(([kopf, lage, art, weg], i) => `<li class="uebung">
+    <p class="uebung__kopf"><span>${i + 1}</span>${esc(kopf)}</p>
+    <p>${esc(lage)}</p>
+    <details><summary>Lösung</summary><p><strong class="art art--${art.split(' ')[0].toLowerCase()}">${esc(art)}</strong> ${esc(weg)}</p></details>
+  </li>`).join('')}</ol>
+  <p class="small muted">Fälle aus den Segelprofi-Lernunterlagen zum SRC. Uhrzeiten in MEZ oder MESZ rechnest du für den Funkspruch in UTC um.</p>`;
 }
 
 /* ---------- Törnplaner ---------- */

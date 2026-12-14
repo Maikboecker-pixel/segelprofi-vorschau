@@ -15,6 +15,20 @@ const THEMA = {
   funk: `<rect x="20" y="18" width="20" height="38" rx="4"/><path d="M26 18V6"/><rect x="25" y="24" width="10" height="8" rx="1.5"/><path d="M26 40h8M26 46h8M46 14c3 3 3 9 0 12M51 10c5 5 5 15 0 20"/>`,
   wetter: `<path d="M19 32a8 8 0 0 1 1-16 11 11 0 0 1 21-2 8 8 0 0 1 4 18z"/><path d="M8 42h30a5 5 0 1 0-5-5M14 51h24a5 5 0 1 1-5 5"/>`,
   uebernahme: `<rect x="14" y="10" width="36" height="46" rx="4"/><rect x="24" y="6" width="16" height="8" rx="2"/><path d="M21 27l3 3 6-6M34 27h10M21 41l3 3 6-6M34 41h10"/>`,
+  funkregeln: `<path d="M10 12h44v28H30l-10 9v-9H10z"/><path d="M19 21h4M19 27h4M19 33h4M28 21h17M28 27h17M28 33h11"/>`,
+  kanaele: `<rect x="8" y="16" width="48" height="32" rx="5"/><text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="600" font-size="20" fill="currentColor" stroke="none">16</text>`,
+  geraet: `<rect x="6" y="18" width="52" height="30" rx="4"/><circle cx="19" cy="33" r="7"/><path d="M19 33l3-5"/><rect x="31" y="25" width="20" height="10" rx="1.5"/><path d="M32 42h4M40 42h4M48 42h3M44 18l6-10"/>`,
+  gmdss: `<rect x="26" y="20" width="12" height="12" rx="1.5"/><path d="M8 22h14v8H8zM42 22h14v8H42zM22 26h4M38 26h4M32 32v6"/><path d="M24 46c5 4 11 4 16 0M19 52c8 6 18 6 26 0"/>`,
+  mayday: `<path d="M32 7l26 46H6z"/><path d="M32 23v14"/><circle cx="32" cy="44" r="2.2" fill="currentColor"/>`,
+  relay: `<path d="M10 54l6-28 6 28M12 44h8M42 54l6-28 6 28M44 44h8"/><circle cx="16" cy="22" r="2.5"/><circle cx="48" cy="22" r="2.5"/><path d="M24 22h16M35 17l5 5-5 5M10 14c-3 3-3 9 0 12M54 14c3 3 3 9 0 12"/>`,
+  fehlalarm: `<path d="M20 44V30a12 12 0 0 1 24 0v14l4 4H16zM28 52a4 4 0 0 0 8 0M32 14v4"/><path d="M10 10l44 44"/>`,
+  panpan: `<circle cx="32" cy="32" r="23"/><path d="M27 18h10v9h9v10h-9v9H27v-9h-9V27h9z"/>`,
+  securite: `<circle cx="32" cy="32" r="23"/><path d="M32 29v15"/><circle cx="32" cy="21" r="2.2" fill="currentColor"/>`,
+  routine: `<path d="M6 12h32v20H20l-8 7v-7H6z"/><path d="M26 32v6h18l8 7v-7h6V20H38"/>`,
+  buchstabieren: `<rect x="6" y="16" width="52" height="32" rx="5"/><text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="600" font-size="17" fill="currentColor" stroke="none">ABC</text>`,
+  englisch: `<path d="M8 12h48v30H30l-10 9v-9H8z"/><text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="600" font-size="16" fill="currentColor" stroke="none" dy="-5">EN</text>`,
+  abkuerzungen: `<path d="M32 16c-6-4-14-5-22-4v36c8-1 16 0 22 4 6-4 14-5 22-4V12c-8-1-16 0-22 4zM32 16v36"/>`,
+  uebungen: `<rect x="24" y="6" width="16" height="30" rx="8"/><path d="M16 28a16 16 0 0 0 32 0M32 44v12M24 56h16"/>`,
   kroatien: `<path d="M14 58V6M14 9h34l-7 9 7 9H14"/><path d="M24 13h6v5h-6zM30 18h6v5h-6z" fill="currentColor" stroke="none"/><path d="M8 58h12"/>`
 };
 
