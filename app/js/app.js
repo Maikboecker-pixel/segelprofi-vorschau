@@ -250,7 +250,9 @@ function funkListe() {
       <span class="kachel__bild kachel__bild--pikto">${themaPikto('uebungen')}</span>
       <span class="kachel__text"><strong>Prüfungsübungen</strong>${UEBUNGEN.length} Fälle zum Üben</span>
     </a></li>
-  </ul>`;
+  </ul>
+  <a class="card pdfall" href="pdf/Segelprofi-Funk-Karte.pdf" download>${icon('pdf')}<span><strong>Funk-Karte zum Ausdrucken</strong><small>2 Seiten für neben das Funkgerät: MAYDAY, PAN PAN, SECURITE, Kanäle, Notrufnummern, Buchstabiertafel</small></span></a>
+  <a class="card pdfall pdfall--eng" href="pdf/Segelprofi-Funk.pdf" download>${icon('pdf')}<span><strong>Ganzes Funk-Heft als PDF</strong><small>Alle ${FUNK.length} Kapitel und ${UEBUNGEN.length} Prüfungsübungen mit Lösung, 17 Seiten</small></span></a>`;
 }
 
 const spruchZeile = z => z.startsWith('—') ? `<li class="spruch__trenner">${esc(z.replace(/—/g, '').trim())}</li>`

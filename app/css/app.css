@@ -366,3 +366,4 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .art--pan { background: #f3ecd9; color: #7a5b12; }
 .art--securite { background: #e4ecf1; color: var(--accent); }
 .art--routine, .art--fehlalarm { background: var(--surface); color: var(--ink); }
+.pdfall--eng { margin-top: 10px; }
