@@ -13,10 +13,5 @@
 .titel .foto { position: absolute; left: 0; top: 169.7mm; width: 210mm; height: 113.6mm; object-fit: cover; }
 .titel .kontakt { position: absolute; left: 0; right: 0; bottom: 4.6mm; font: 400 8.6pt "Red Hat Text", sans-serif; color: #fff; }
 .titel .zeile2 { font-size: 30pt; font-weight: 900; line-height: 1.08; }
-.titel.fb .logo { width: 66mm; top: 7mm; }
-.titel.fb .titelblock { top: 66mm; z-index: 2; }
-.titel.fb .zeile1 { font-size: 27pt; }
-.titel.fb .zum { font-size: 14pt; margin-top: 1mm; }
-.titel.fb .zeile2 { font-size: 25pt; line-height: 1.06; }
-.titel.fb .ausgabe { margin-top: 2.5mm; }
-.titel.fb .foto { top: 125mm; height: 159mm; }
+.titel.fb .titelblock { top: 108mm; }
+.titel.fb .foto { top: 164.4mm; height: 119.6mm; }
